@@ -295,3 +295,22 @@ def test_isolated_alias_back_and_forth_in_one_series():
 def test_isolated_alias_not_applied_to_refined_text():
     config.set_language("fr")
     assert TextProcessor("fr").process("Poids", keep_case=True) == "Poids"
+
+
+# Lectures de « virgule » dit seul relevées au banc : « virgile » (modèle léger, voix siwis-medium) et « un virgule ».
+def test_isolated_alias_turns_lone_virgile_and_un_virgule_into_comma():
+    assert fmt("fr", "virgile").strip() == ","
+    assert fmt("fr", "un virgule").strip() == ","
+
+
+def test_isolated_alias_leaves_virgile_and_un_virgule_inside_a_sentence():
+    assert fmt("fr", "bonjour virgile") == "Bonjour virgile"
+    assert fmt("fr", "un virgule cinq") == "Un, cinq"
+
+
+def test_isolated_alias_new_readings_back_and_forth_in_one_series():
+    assert fmt("fr", "virgile").strip() == ","
+    assert fmt("fr", "bonjour virgile") == "Bonjour virgile"
+    assert fmt("fr", "un virgule").strip() == ","
+    assert fmt("fr", "poids").strip() == "."
+    assert fmt("fr", "virgile").strip() == ","
