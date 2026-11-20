@@ -386,3 +386,33 @@ def test_wake_discard_window_drops_audio_buffered_before_transition(monkeypatch)
     t.join(timeout=2.0)
 
     assert _drain(text_q) == []  # rien remonté pendant la fenêtre
+
+
+class HookRec(FakeRec):
+    """Faux recognizer dont le script peut aussi exécuter une action entre deux blocs audio."""
+
+    def AcceptWaveform(self, data):
+        if self.i < len(self.script) and self.script[self.i][0] == "hook":
+            self.script[self.i][1]()
+            self.i += 1
+            self.step = ("partial", {"partial": ""})
+            return False
+        return super().AcceptWaveform(data)
+
+
+def test_wake_accepted_again_after_unobserved_round_trip(monkeypatch):
+    # La dictée démarre puis s'arrête avant que la boucle ait vu l'état DICTÉE
+    # (arrêt par commande juste après le réveil) : le réveil vocal suivant doit
+    # rester possible, le verrou du réveil précédent est levé par la transition.
+    monkeypatch.setattr(__import__(__name__), "FakeRec", HookRec)
+    high = [{"word": "active", "conf": 0.97}, {"word": "dictée", "conf": 0.95}]
+    wake = ("final", {"text": "active dictée", "result": high})
+
+    def round_trip():
+        runtime_state.set_state(STATE_DICTATING)
+        runtime_state.set_state(STATE_LISTENING)
+        runtime_state._last_transition = 0.0
+
+    script = [wake, ("hook", round_trip), wake]
+    _text, ctrl, _fake = _run_thread(script, STATE_LISTENING, monkeypatch, feed=6)
+    assert _drain(ctrl).count("DICTATION_ON") == 2

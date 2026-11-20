@@ -38,6 +38,10 @@ class RuntimeState:
         # Horodatage de la dernière transition d'état, pour l'anti-rebond des
         # déclenchements vocaux.
         self._last_transition = 0.0
+        # Nombre de transitions d'état : une transition que le thread de
+        # reconnaissance n'a pas observée (aller-retour plus court que son tour
+        # de boucle) change ce compteur.
+        self._transitions = 0
         # Instant où chaque commande est venue d'un raccourci pynput.
         self._last_hotkey = {}
         # Finition des énoncés (src/refine) : énoncés affinés, repli sur le
@@ -52,6 +56,11 @@ class RuntimeState:
             self.state = state
             if changed:
                 self._last_transition = time.monotonic()
+                self._transitions += 1
+
+    def transitions(self) -> int:
+        with self._lock:
+            return self._transitions
 
     def note_hotkey(self, command: str):
         """Note l'instant où un raccourci pynput a posé `command` dans la file."""

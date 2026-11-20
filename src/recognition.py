@@ -322,6 +322,9 @@ def recognition_thread(
     # l'état ait réellement changé (évite les demandes en rafale, le temps que
     # le thread UI traite la control_queue).
     pending_wake = False
+    # Transition comptée par runtime_state quand la demande part : toute
+    # transition ensuite la lève, vue ou non par cette boucle.
+    request_epoch = 0
     # Recognizer d'arrêt (None hors DICTÉE ou si désactivé) et verrou
     # anti-rafale symétrique de pending_wake.
     stop_rec = None
@@ -346,9 +349,10 @@ def recognition_thread(
                 pass
 
     def request_wake():
-        nonlocal pending_wake
+        nonlocal pending_wake, request_epoch
         try:
             control_queue.put_nowait("DICTATION_ON")
+            request_epoch = runtime_state.transitions()
             pending_wake = True
         except queue.Full:
             print(
@@ -373,9 +377,10 @@ def recognition_thread(
             stop_rec = None
 
     def request_stop():
-        nonlocal pending_stop
+        nonlocal pending_stop, request_epoch
         try:
             control_queue.put_nowait("FINALIZE_SESSION")
+            request_epoch = runtime_state.transitions()
             pending_stop = True
         except queue.Full:
             print(
@@ -542,6 +547,12 @@ def recognition_thread(
                 rebuild_for(last_state)
                 rebuild_stop_rec(last_state)
             continue
+
+        if (
+            pending_wake or pending_stop
+        ) and runtime_state.transitions() != request_epoch:
+            pending_wake = False
+            pending_stop = False
 
         # Suivi des transitions d'état pour l'échange de grammaire.
         state = runtime_state.state
