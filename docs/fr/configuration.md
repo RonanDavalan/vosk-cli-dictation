@@ -158,6 +158,7 @@ Cette section contient des paramètres spécifiques à une langue. La configurat
 -   **`punctuation`**: Un dictionnaire pour insérer automatiquement la ponctuation, organisé en groupes logiques. Les caractères `¿` et `¡` espagnols ne sont insérés que par des commandes explicites (`"abrir interrogación"`, `"abrir exclamación"`), et jamais automatiquement.
 -   **`typography`**: règles de sortie spécifiques à chaque langue — voir ci-dessous.
 -   **`recognition_aliases`**: Corrige les erreurs de reconnaissance courantes provenant de Vosk. Le tableau fourni contient uniquement des corrections génériques et non controversées (par exemple, `"de points": "deux points"`); le tableau français fournit aussi les homophones du tiret `"tirer"`, `"tirés"`, `"tirait"`, `"tirez"` (tous mappés vers `"tiret"`), car le petit modèle français rend la commande de tiret ainsi. Les corrections spécifiques au corpus se trouvent dans `config/config.example.yaml`, à copier et à adapter.
+-   **`isolated_aliases`**: Comme `recognition_aliases`, mais appliqué seulement quand l'énoncé entier est ce mot seul. Le tableau français fournit `"poids": "point"` et `"gueule": "virgule"` : le modèle français complet entend « poids » pour un « point » dit seul et « gueule » pour une « virgule » dite seule, alors que « le poids » dans une phrase reste intact. `isolated_aliases: {}` le désactive.
 -   **`custom_vocabulary`**: Un dictionnaire pour les corrections sensibles à la casse, appliquées après les alias (par exemple, `"ia": "IA"`).
 
 ```yaml

@@ -69,6 +69,12 @@ class TextProcessor:
         self.sorted_aliases = sorted(
             aliases.items(), key=lambda kv: len(kv[0]), reverse=True
         )
+        # Mot que le modèle entend à la place d'une commande dite seule : il ne
+        # compte que si l'énoncé entier est ce mot (« le poids » reste intact).
+        self.isolated_aliases = {
+            _strip_accents(k): v
+            for k, v in (self.settings.get("isolated_aliases", {}) or {}).items()
+        }
 
     def reset_state(self):
         """Réinitialise l'état du processeur, p. ex. pour une nouvelle session."""
@@ -83,6 +89,9 @@ class TextProcessor:
         """
         # ÉTAPE 0 : prétraitement des erreurs d'espacement courantes de Vosk.
         text = re.sub(r"\s+([,.?)!\];»…])", r"\1", raw_text)
+
+        if not keep_case:
+            text = self.isolated_aliases.get(_strip_accents(text.strip()), text)
 
         # ÉTAPE 1 : appliquer les alias de reconnaissance
         text = self._apply_aliases(text if keep_case else text.lower(), keep_case)

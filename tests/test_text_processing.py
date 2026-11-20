@@ -270,3 +270,28 @@ def test_finished_text_keeps_a_url_in_one_piece():
     config.set_language("fr")
     out = TextProcessor("fr").process("voir https://example.org/a", keep_case=True)
     assert "https://example.org/a" in out
+
+
+# Énoncé d'un seul mot : le modèle complet entend « poids » pour « point » dit seul.
+def test_isolated_alias_turns_lone_poids_into_period():
+    assert fmt("fr", "poids").strip() == "."
+    assert fmt("fr", "gueule").strip() == ","
+
+
+def test_isolated_alias_leaves_poids_inside_a_sentence():
+    assert fmt("fr", "le poids de la valise") == "Le poids de la valise"
+    assert fmt("fr", "bonjour gueule demain") == "Bonjour gueule demain"
+
+
+def test_isolated_alias_back_and_forth_in_one_series():
+    # Aller-retour : l'alias se déclenche, cesse de se déclencher, puis se redéclenche.
+    assert fmt("fr", "poids").strip() == "."
+    assert fmt("fr", "le poids") == "Le poids"
+    assert fmt("fr", "poids").strip() == "."
+    assert fmt("fr", "virgule").strip() == ","
+    assert fmt("fr", "point").strip() == "."
+
+
+def test_isolated_alias_not_applied_to_refined_text():
+    config.set_language("fr")
+    assert TextProcessor("fr").process("Poids", keep_case=True) == "Poids"

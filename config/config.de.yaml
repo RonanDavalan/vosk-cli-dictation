@@ -201,6 +201,7 @@ language_settings:
       quote_open: "\""
       quote_close: "\""
     recognition_aliases: {}
+    isolated_aliases: {}
     custom_vocabulary:
       "vosk": "Vosk"
       "py audio": "PyAudio"
@@ -257,6 +258,12 @@ language_settings:
       "tirés": "tiret"
       "tirait": "tiret"
       "tirez": "tiret"
+    # Le modèle complet entend « poids » pour « point » dit seul, et « gueule »
+    # pour « virgule ». Ces correspondances ne valent que si l'énoncé entier est
+    # ce mot : « le poids » reste « le poids ». `isolated_aliases: {}` les coupe.
+    isolated_aliases:
+      "poids": "point"
+      "gueule": "virgule"
     custom_vocabulary:
       "vosk": "Vosk"
       "gemini": "Gemini"
@@ -301,6 +308,7 @@ language_settings:
       quote_open: "„"
       quote_close: "“"
     recognition_aliases: {}
+    isolated_aliases: {}
     custom_vocabulary:
       "vosk": "Vosk"
 
@@ -351,6 +359,7 @@ language_settings:
       quote_open: "\""
       quote_close: "\""
     recognition_aliases: {}
+    isolated_aliases: {}
     custom_vocabulary:
       "vosk": "Vosk"
 

@@ -157,6 +157,7 @@ Esta sección contiene configuraciones específicas para un idioma. La configura
 -   **`punctuation`**: Un diccionario para insertar automáticamente la puntuación, organizado en grupos lógicos. Los signos `¿` y `¡` en español solo se insertan mediante comandos explícitos (`"abrir interrogación"`, `"abrir exclamación"`), nunca automáticamente.
 -   **`typography`**: Reglas de salida específicas para cada idioma; véase más abajo.
 -   **`recognition_aliases`**: Corrige errores de reconocimiento comunes de Vosk. La tabla incluida contiene solo correcciones genéricas y no controvertidas (por ejemplo, `"de points": "deux points"`); la tabla francesa también incluye los homófonos de la raya `"tirer"`, `"tirés"`, `"tirait"`, `"tirez"` (todos mapeados a `"tiret"`), porque el pequeño modelo francés transcribe así el comando de la raya. Las correcciones específicas del corpus se encuentran en `config/config.example.yaml`, para copiar y adaptar.
+-   **`isolated_aliases`**: Como `recognition_aliases`, pero solo se aplica cuando toda la frase es esa única palabra. La tabla francesa incluye `"poids": "point"` y `"gueule": "virgule"`: el modelo francés completo entiende «poids» cuando se dice «point» solo y «gueule» cuando se dice «virgule» solo, mientras que «le poids» dentro de una frase no cambia. `isolated_aliases: {}` lo desactiva.
 -   **`custom_vocabulary`**: Un diccionario para correcciones sensibles a mayúsculas y minúsculas, aplicado después de los alias (por ejemplo, `"ia": "IA"`).
 
 ```yaml
