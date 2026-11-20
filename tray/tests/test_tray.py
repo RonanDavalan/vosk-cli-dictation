@@ -512,3 +512,75 @@ def test_launch_detached_writes_header_in_log(monkeypatch, tmp_path):
     pid = launcher.launch_detached(launcher.Command(["true"]))
     text = launcher.log_path().read_text()
     assert "=== " in text and "pid %d" % pid in text
+
+
+def _attendre_zombie(pid):
+    """Attend que le processus `pid` soit terminé sans que son parent l'ait attendu."""
+    import time
+
+    for _ in range(200):
+        with open("/proc/%d/stat" % pid) as f:
+            if f.read().rsplit(")", 1)[1].split()[0] == "Z":
+                return
+        time.sleep(0.01)
+    raise AssertionError("le processus n'est pas devenu zombie")
+
+
+def test_running_pid_ignores_zombie(monkeypatch, tmp_path):
+    import subprocess
+
+    from vosk_cli_dictation_tray import launcher
+
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))
+    zombie = subprocess.Popen(["true"])
+    _attendre_zombie(zombie.pid)
+    launcher.lock_path().write_text(
+        "%d %d\n" % (zombie.pid, launcher._birth_ticks(zombie.pid))
+    )
+    assert launcher.running_pid() is None
+    zombie.wait()
+
+
+def test_launch_detached_reaps_finished_daemon(monkeypatch, tmp_path):
+    import os
+    import time
+
+    from vosk_cli_dictation_tray import launcher
+
+    pid = launcher.launch_detached(launcher.Command(["true"]))
+    for _ in range(200):
+        if not os.path.exists("/proc/%d" % pid):
+            break
+        time.sleep(0.01)
+    assert not os.path.exists("/proc/%d" % pid)
+
+
+def test_click_after_daemon_exit_launches_without_waiting_for_next_poll(make, monkeypatch):
+    # Le pid mémorisé par le dernier sondage peut être celui d'un démon déjà sorti : le clic relit le verrou.
+    tray, client, _ = make()
+    import itertools
+
+    pids = itertools.chain([4242], itertools.repeat(None))
+    monkeypatch.setattr(
+        "vosk_cli_dictation_tray.launcher.running_pid", lambda: next(pids)
+    )
+    tray.on_info(None)
+    assert tray.alive_pid == 4242
+    killed, launched = [], []
+    monkeypatch.setattr("os.kill", lambda pid, sig: killed.append((pid, sig)))
+    monkeypatch.setattr(
+        "vosk_cli_dictation_tray.launcher.launch_detached",
+        lambda command: launched.append(command),
+    )
+    monkeypatch.setattr(
+        "vosk_cli_dictation_tray.launcher.dictation_command",
+        lambda override=None: launcher_command(),
+    )
+    tray.a_launch.trigger()
+    assert killed == [] and len(launched) == 1
+
+
+def launcher_command():
+    from vosk_cli_dictation_tray import launcher
+
+    return launcher.Command(["true"])

@@ -413,13 +413,15 @@ class DictationTray(QSystemTrayIcon):
     def _toggle_process(self) -> None:
         if self.info is not None:
             self._client.send("quit")
-        elif self.alive_pid is not None:
+        else:
+            pid = launcher.running_pid()
+            if pid is None:
+                self.launch_dictation()
+                return
             try:
-                os.kill(self.alive_pid, signal.SIGTERM)
+                os.kill(pid, signal.SIGTERM)
             except OSError:
                 pass
-        else:
-            self.launch_dictation()
 
     def _choose_lang(self, code: str) -> None:
         installed = set((self.info or {}).get("langs", []))

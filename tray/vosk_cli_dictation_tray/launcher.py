@@ -4,6 +4,7 @@ import os
 import shlex
 import shutil
 import subprocess
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -63,6 +64,8 @@ def launch_detached(command: Command) -> int:
             start_new_session=True,
         )
         out.write(("pid %d\n" % process.pid).encode())
+    # Le démon est un enfant de l'icône : sans wait(), sa sortie le laisse zombie.
+    threading.Thread(target=process.wait, daemon=True).start()
     return process.pid
 
 
@@ -78,16 +81,23 @@ def lock_path() -> Path:
     return Path(base) / LOCK_NAME
 
 
-def _birth_ticks(pid: int) -> int:
+def _proc_stat(pid: int) -> list:
+    """Champs de /proc/<pid>/stat après le nom : [0] état, [19] date de naissance."""
     with open("/proc/%d/stat" % pid) as f:
-        return int(f.read().rsplit(")", 1)[1].split()[19])
+        return f.read().rsplit(")", 1)[1].split()
+
+
+def _birth_ticks(pid: int) -> int:
+    return int(_proc_stat(pid)[19])
 
 
 def running_pid():
     """Pid du démon vivant qui tient le verrou d'instance, ou None. Ne prend jamais le verrou."""
     try:
         pid, born = (int(x) for x in lock_path().read_text().split())
-        return pid if _birth_ticks(pid) == born else None
+        fields = _proc_stat(pid)
+        # Un zombie a fini : il n'est plus un démon, même si son parent ne l'a pas encore récolté.
+        return pid if int(fields[19]) == born and fields[0] != "Z" else None
     except (OSError, ValueError):
         return None
 
