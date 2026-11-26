@@ -54,10 +54,9 @@ recognition:
   # below the threshold.
   # Overridable per language via language_settings.<lang>.restricted_stop_in_dictation.
   restricted_stop_in_dictation: false
-  # After a wake ("start dictation"), duration during which audio queued
-  # before switching to DICTATION is discarded without being decoded -- it
-  # only contains the tail of the wake phrase and silence. Overridable per
-  # language.
+  # After a wake ("start dictation"), duration counted from the switch to
+  # DICTATION during which audio is discarded without being decoded -- tail of
+  # the wake phrase and start of the sound cue. Overridable per language.
   wake_discard_ms: 300
   # In DICTATION, how long the end of an utterance announced by Vosk must
   # hold before its text is typed. Too short, and the full model loses a word

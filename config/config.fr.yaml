@@ -53,10 +53,9 @@ recognition:
   # (confidence_threshold ci-dessus) et l'absorption sous le seuil.
   # Surchargeable par langue via language_settings.<lang>.restricted_stop_in_dictation.
   restricted_stop_in_dictation: false
-  # Après un réveil (« active dictée »), durée pendant laquelle l'audio mis en
-  # file avant la bascule en DICTÉE est jeté sans être décodé -- il ne
-  # contient que la fin de la phrase de réveil et du silence. Surchargeable
-  # par langue.
+  # Après un réveil (« active dictée »), durée comptée à partir du passage en
+  # DICTÉE pendant laquelle l'audio est jeté sans être décodé -- fin de la
+  # phrase de réveil et début du signal sonore. Surchargeable par langue.
   wake_discard_ms: 300
   # En DICTÉE, durée pendant laquelle la fin d'énoncé annoncée par Vosk doit
   # tenir avant que le texte soit tapé. Trop courte, le modèle complet perd un

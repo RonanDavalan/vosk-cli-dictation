@@ -58,10 +58,9 @@ recognition:
   # dem Schwellenwert.
   # Pro Sprache überschreibbar via language_settings.<lang>.restricted_stop_in_dictation.
   restricted_stop_in_dictation: false
-  # Nach einem Aufwecken ("diktat starten") die Dauer, während der die vor dem
-  # Wechsel zu DIKTAT eingereihte Audiospur verworfen wird, ohne dekodiert zu
-  # werden -- sie enthält nur das Ende des Weckrufs und Stille. Pro Sprache
-  # überschreibbar.
+  # Nach einem Aufwecken ("diktat starten") die ab dem Wechsel zu DIKTAT
+  # gezählte Dauer, während der Audio verworfen wird, ohne dekodiert zu werden
+  # -- Ende des Weckrufs und Beginn des Signaltons. Pro Sprache überschreibbar.
   wake_discard_ms: 300
   # Im DIKTAT: wie lange das von Vosk gemeldete Äußerungsende anhalten muss,
   # bevor der Text getippt wird. Zu kurz, und das vollständige Modell verliert

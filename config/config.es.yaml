@@ -56,10 +56,9 @@ recognition:
   # completo (confidence_threshold arriba) y la absorción bajo el umbral.
   # Configurable por idioma vía language_settings.<lang>.restricted_stop_in_dictation.
   restricted_stop_in_dictation: false
-  # Tras un despertar ("iniciar dictado"), duración durante la cual el audio
-  # encolado antes de pasar a DICTADO se descarta sin decodificar -- solo
-  # contiene el final de la frase de activación y silencio. Configurable
-  # por idioma.
+  # Tras un despertar ("iniciar dictado"), duración contada desde el paso a
+  # DICTADO durante la cual el audio se descarta sin decodificar -- final de
+  # la frase de activación e inicio de la señal sonora. Configurable por idioma.
   wake_discard_ms: 300
   # En DICTADO, tiempo que debe mantenerse el fin de enunciado que anuncia Vosk
   # antes de escribir el texto. Demasiado corto, y el modelo completo pierde una
