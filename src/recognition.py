@@ -48,8 +48,21 @@ REFINE_PREROLL_S = 0.8
 # En DICTÉE, durée pendant laquelle la fin d'énoncé annoncée par Vosk doit tenir
 # avant que le texte soit pris. Sans elle, le modèle complet coupe l'énoncé alors
 # qu'un mot dit après une courte pause (« point ») est encore en cours de
-# décodage, et ce mot n'apparaît dans aucun énoncé.
+# décodage, et ce mot n'apparaît dans aucun énoncé. Un énoncé fait des seuls mots
+# de ponctuation n'est pas retenu : des signes dits un à un se colleraient
+# (« point » puis « virgule » deviendrait « point virgule »).
 ENDPOINT_HOLD_MS = 750
+
+
+def punctuation_words(lang: str) -> set:
+    """Mots dont sont faites les commandes de ponctuation de la langue, lectures
+    isolées comprises."""
+    settings = config.language_settings.get(lang, {})
+    phrases = list(settings.get("isolated_aliases") or {})
+    for section in (settings.get("punctuation") or {}).values():
+        if isinstance(section, dict):
+            phrases.extend(section)
+    return {token for phrase in phrases for token in normalize_tokens(phrase)}
 
 
 def force_c_numeric_locale():
@@ -311,6 +324,7 @@ def recognition_thread(
     )
     # Blocs consécutifs pour lesquels Vosk annonce la fin de l'énoncé.
     endpoint_chunks = 0
+    command_words = punctuation_words(config.current_lang)
     # Détecteur d'arrêt à grammaire restreinte en DICTÉE.
     stop_tokens = phrase_tokens(config.STOP_PHRASE)
     restricted_stop_enabled = bool(
@@ -509,6 +523,11 @@ def recognition_thread(
             guard=lambda refined: not is_command_utterance(refined),
         )
 
+    def worth_holding() -> bool:
+        """L'énoncé en cours porte-t-il autre chose que de la ponctuation ?"""
+        partial = json.loads(recognizer.PartialResult()).get("partial", "")
+        return any(t not in command_words for t in normalize_tokens(partial))
+
     def finish_utterance():
         """Décode l'audio déjà en file et rend l'énoncé en cours."""
         nonlocal utterance_open, endpoint_chunks
@@ -540,7 +559,7 @@ def recognition_thread(
         relus, les recognizers refaits sur le nouveau modèle."""
         nonlocal model, recognizer, current_mode, stop_rec, pending_wake, pending_stop
         nonlocal _, in_progress_label, conf_threshold, wake_tokens, wake_discard_ms
-        nonlocal endpoint_hold_s, endpoint_chunks
+        nonlocal endpoint_hold_s, endpoint_chunks, command_words
         nonlocal \
             stop_tokens, \
             restricted_stop_enabled, \
@@ -564,6 +583,7 @@ def recognition_thread(
             config.recognition_setting("endpoint_hold_ms", ENDPOINT_HOLD_MS) / 1000.0
         )
         endpoint_chunks = 0
+        command_words = punctuation_words(config.current_lang)
         interaction_mode = config.interaction_mode
         silence_timeout_s = (
             config.interaction_setting("silence_timeout_ms", 700) / 1000.0
@@ -704,7 +724,9 @@ def recognition_thread(
 
             if is_final and state == STATE_DICTATING:
                 endpoint_chunks += 1
-                is_final = (endpoint_chunks - 1) * chunk_audio_s >= endpoint_hold_s
+                is_final = (
+                    endpoint_chunks - 1
+                ) * chunk_audio_s >= endpoint_hold_s or not worth_holding()
                 if is_final:
                     endpoint_chunks = 0
             else:

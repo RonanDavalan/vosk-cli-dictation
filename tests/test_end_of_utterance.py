@@ -21,7 +21,7 @@ PARTIAL = ("partial", {"partial": "phrase"})
 
 
 def _final(text):
-    return ("final", {"text": text, "result": []})
+    return ("final", {"text": text, "partial": text, "result": []})
 
 
 class FakeRec:
@@ -91,6 +91,12 @@ def test_end_of_utterance_not_held_long_enough_gives_nothing(monkeypatch):
 def test_zero_hold_takes_the_first_final(monkeypatch):
     texts = _recognize(FakeRec([_final("fin")]), monkeypatch, 1, hold_ms=0)
     assert texts == ["fin"]
+
+
+@pytest.mark.parametrize("said", ["point", "point d'interrogation", "poids"])
+def test_punctuation_said_alone_is_not_held(monkeypatch, said):
+    script = [_final(said), _final("virgule")]
+    assert _recognize(FakeRec(script), monkeypatch, 2) == [said, "virgule"]
 
 
 def test_flush_returns_the_open_utterance(monkeypatch):
