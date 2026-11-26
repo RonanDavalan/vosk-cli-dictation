@@ -15,6 +15,7 @@ import datetime
 from vosk import Model, KaldiRecognizer
 from config.config import config
 from src.i18n import get_translation
+from src.silence_flush import SilenceFlush
 from src.runtime_state import (
     runtime_state,
     STATE_DICTATING,
@@ -325,6 +326,7 @@ def recognition_thread(
     # Blocs consécutifs pour lesquels Vosk annonce la fin de l'énoncé.
     endpoint_chunks = 0
     command_words = punctuation_words(config.current_lang)
+    silence_flush = SilenceFlush(chunk_audio_s)
     # Détecteur d'arrêt à grammaire restreinte en DICTÉE.
     stop_tokens = phrase_tokens(config.STOP_PHRASE)
     restricted_stop_enabled = bool(
@@ -632,6 +634,7 @@ def recognition_thread(
             if state != STATE_DICTATING:
                 pending_stop = False
             forget_utterance_audio()
+            silence_flush.forget()
             endpoint_chunks = 0
             # Entrée en DICTÉE -> jeter l'audio capté avant la fin de la fenêtre
             # d'ignorance. Les blocs en file sont les derniers captés : ceux qui
@@ -736,6 +739,18 @@ def recognition_thread(
                     endpoint_chunks = 0
             else:
                 endpoint_chunks = 0
+
+            # Mot entendu, silence, aperçu vide : Vosk ne le rendrait que bien
+            # plus tard, ou d'un bloc avec le mot suivant.
+            silence_flush.hear(data)
+            if (
+                state == STATE_DICTATING
+                and not is_final
+                and silence_flush.due()
+                and not json.loads(recognizer.PartialResult()).get("partial")
+            ):
+                silence_flush.forget()
+                is_final = True
 
             if is_final:
                 utterance_open = False
