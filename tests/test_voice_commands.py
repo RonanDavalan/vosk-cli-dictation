@@ -6,7 +6,6 @@ from src.voice_commands import (
     normalize_tokens,
     phrase_tokens,
     find_phrase,
-    ends_with_phrase,
     is_doubled,
     strip_one_repetition,
     remove_phrase_and_after,
@@ -14,7 +13,6 @@ from src.voice_commands import (
 )
 
 STOP = phrase_tokens("stop dictée")
-WAKE = phrase_tokens("active dictée")
 
 
 # --- correspondance sur phrase entière, jamais sur sous-chaîne ----------------
@@ -47,14 +45,6 @@ def test_punctuation_between_words_is_ignored():
 def test_substring_word_does_not_match():
     # "antistop" ne contient pas le token "stop".
     assert find_phrase(normalize_tokens("antistop dictée"), STOP) == -1
-
-
-# --- réveil sur les partiels (fin de suite de tokens) -----------------------
-
-
-def test_ends_with_phrase_true_only_at_the_tail():
-    assert ends_with_phrase(normalize_tokens("bla bla active dictée"), WAKE)
-    assert not ends_with_phrase(normalize_tokens("active dictée bla"), WAKE)
 
 
 # --- échappatoire littérale : phrase dite deux fois -------------------------

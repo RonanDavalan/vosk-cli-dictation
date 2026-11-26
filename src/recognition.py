@@ -45,6 +45,12 @@ DECODE_ERROR_MAX_CONSECUTIVE = 5
 REFINE_MAX_AUDIO_S = 30.0
 REFINE_PREROLL_S = 0.8
 
+# En DICTÉE, durée pendant laquelle la fin d'énoncé annoncée par Vosk doit tenir
+# avant que le texte soit pris. Sans elle, le modèle complet coupe l'énoncé alors
+# qu'un mot dit après une courte pause (« point ») est encore en cours de
+# décodage, et ce mot n'apparaît dans aucun énoncé.
+ENDPOINT_HOLD_MS = 750
+
 
 def force_c_numeric_locale():
     """Vosk/Kaldi sérialise les flottants de `SetWords(True)` avec le
@@ -251,6 +257,7 @@ def recognition_thread(
     wake_event,
     switch=None,
     refiner=None,
+    flush=None,
 ):
     """
     Décode l'audio et pilote la sémantique des commandes vocales.
@@ -271,6 +278,9 @@ def recognition_thread(
       est gardé depuis la fin du précédent (30 s au plus) ; quand Vosk le
       termine, le texte part à la file de finition, qui le rend dans l'ordre,
       affiné ou repris tel quel. Sans moteur actif, rien n'est gardé.
+    - `flush` (runtime_state.UtteranceFlush) : avant un arrêt demandé par
+      raccourci, socket ou icône, l'audio en file est décodé et l'énoncé en
+      cours est rendu.
     """
     _ = get_translation()
     last_partial_length = 0
@@ -296,10 +306,15 @@ def recognition_thread(
     # pendant cette courte fenêtre.
     wake_discard_ms = config.recognition_setting("wake_discard_ms", 300)
     discard_until = 0.0
+    endpoint_hold_s = (
+        config.recognition_setting("endpoint_hold_ms", ENDPOINT_HOLD_MS) / 1000.0
+    )
+    # Blocs consécutifs pour lesquels Vosk annonce la fin de l'énoncé.
+    endpoint_chunks = 0
     # Détecteur d'arrêt à grammaire restreinte en DICTÉE.
     stop_tokens = phrase_tokens(config.STOP_PHRASE)
     restricted_stop_enabled = bool(
-        config.recognition_setting("restricted_stop_in_dictation", True)
+        config.recognition_setting("restricted_stop_in_dictation", False)
     )
 
     # Mode silence — arrêt automatique en DICTÉE après silence_timeout_ms
@@ -494,12 +509,38 @@ def recognition_thread(
             guard=lambda refined: not is_command_utterance(refined),
         )
 
+    def finish_utterance():
+        """Décode l'audio déjà en file et rend l'énoncé en cours."""
+        nonlocal utterance_open, endpoint_chunks
+        force_c_numeric_locale()
+        # La file continue de se remplir : seuls les blocs déjà présents comptent.
+        for _i in range(audio_queue.qsize()):
+            try:
+                data = audio_queue.get_nowait()
+            except queue.Empty:
+                break
+            if time.monotonic() < discard_until:
+                continue
+            if refine_wanted():
+                keep_audio(data)
+            if recognizer.AcceptWaveform(data):
+                result = json.loads(recognizer.Result())
+                if result.get("text"):
+                    hand_over_text(result["text"], result.get("result", []))
+        result = json.loads(recognizer.FinalResult())
+        utterance_open = False
+        endpoint_chunks = 0
+        clear_partial()
+        if result.get("text"):
+            hand_over_text(result["text"], result.get("result", []))
+
     def swap_point():
         """Prend le modèle que `switch` a fini de charger, à condition qu'aucun
         énoncé ne soit en cours. Les réglages qui dépendent de la langue sont
         relus, les recognizers refaits sur le nouveau modèle."""
         nonlocal model, recognizer, current_mode, stop_rec, pending_wake, pending_stop
         nonlocal _, in_progress_label, conf_threshold, wake_tokens, wake_discard_ms
+        nonlocal endpoint_hold_s, endpoint_chunks
         nonlocal \
             stop_tokens, \
             restricted_stop_enabled, \
@@ -517,8 +558,12 @@ def recognition_thread(
         wake_discard_ms = config.recognition_setting("wake_discard_ms", 300)
         stop_tokens = phrase_tokens(config.STOP_PHRASE)
         restricted_stop_enabled = bool(
-            config.recognition_setting("restricted_stop_in_dictation", True)
+            config.recognition_setting("restricted_stop_in_dictation", False)
         )
+        endpoint_hold_s = (
+            config.recognition_setting("endpoint_hold_ms", ENDPOINT_HOLD_MS) / 1000.0
+        )
+        endpoint_chunks = 0
         interaction_mode = config.interaction_mode
         silence_timeout_s = (
             config.interaction_setting("silence_timeout_ms", 700) / 1000.0
@@ -567,6 +612,7 @@ def recognition_thread(
             if state != STATE_DICTATING:
                 pending_stop = False
             forget_utterance_audio()
+            endpoint_chunks = 0
             # Entrée en DICTÉE -> jeter l'audio d'avant la transition et ouvrir
             # une fenêtre d'ignorance des résultats.
             if state == STATE_DICTATING and last_state == STATE_LISTENING:
@@ -581,6 +627,19 @@ def recognition_thread(
                 last_dictation_result_ts = time.monotonic()
                 word_captured_in_session = False
             last_state = state
+
+        if flush is not None and flush.pending():
+            try:
+                if state == STATE_DICTATING and not pending_stop:
+                    finish_utterance()
+            except Exception as e:
+                print(
+                    f"\n{config.color_error}"
+                    f"{_('Recognition error on a frame (recovering):')} {e}"
+                    f"{config.RESET}"
+                )
+            finally:
+                flush.complete()
 
         try:
             data = audio_queue.get(timeout=0.1)
@@ -642,6 +701,14 @@ def recognition_thread(
                     clear_partial()
                     request_stop()
                     continue
+
+            if is_final and state == STATE_DICTATING:
+                endpoint_chunks += 1
+                is_final = (endpoint_chunks - 1) * chunk_audio_s >= endpoint_hold_s
+                if is_final:
+                    endpoint_chunks = 0
+            else:
+                endpoint_chunks = 0
 
             if is_final:
                 utterance_open = False

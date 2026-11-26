@@ -45,13 +45,6 @@ def find_phrase(tokens: list, needle: list) -> int:
     return -1
 
 
-def ends_with_phrase(tokens: list, needle: list) -> bool:
-    """La phrase-clé est-elle exactement la fin de la suite de tokens ?"""
-    if not needle or len(needle) > len(tokens):
-        return False
-    return tokens[-len(needle) :] == needle
-
-
 def is_doubled(tokens: list, needle: list) -> bool:
     """Échappatoire littérale : la phrase-clé est dite deux fois de suite
     (« stop dictée stop dictée ») -> on la tape une fois au lieu de déclencher."""

@@ -142,7 +142,9 @@ Allemand
 Espagnol
 :   **"iniciar dictado"** / **"terminar dictado"**.
 
-Une phrase de déclenchement n'est activée que lorsque la moyenne de la confiance de reconnaissance de ses mots dépasse `recognition.confidence_threshold` (valeur par défaut `0.55`, surchargeable par langue). Une phrase d'arrêt entendue sous le seuil est absorbée — ni exécutée, ni écrite dans le document — et un indice est affiché ; répétez-la, ou utilisez `--finalize`. Pendant la dictée, un second reconnaisseur léger restreint à la phrase d'arrêt fournit un arrêt de haute confiance indépendant de ce seuil (`recognition.restricted_stop_in_dictation`, actif par défaut, surchargeable par langue). Prononcer une phrase deux fois de suite la transcrit littéralement plutôt que de déclencher une action.
+Une phrase de déclenchement n'est activée que lorsque la moyenne de la confiance de reconnaissance de ses mots dépasse `recognition.confidence_threshold` (valeur par défaut `0.55`, surchargeable par langue). Une phrase d'arrêt entendue sous le seuil est absorbée — ni exécutée, ni écrite dans le document — et un indice est affiché ; répétez-la, ou utilisez `--finalize`. Pendant la dictée, un second reconnaisseur léger restreint à la phrase d'arrêt fournit un arrêt de haute confiance indépendant de ce seuil (`recognition.restricted_stop_in_dictation`, inactif par défaut, surchargeable par langue). Prononcer une phrase deux fois de suite la transcrit littéralement plutôt que de déclencher une action.
+
+Pendant la dictée, le texte d'un énoncé est tapé quand sa fin a tenu `recognition.endpoint_hold_ms` (valeur par défaut `750`), pour qu'un mot dit après une courte pause ne se perde pas. Un arrêt par raccourci, icône ou sous-commande tape ce qui est déjà dit.
 
 La ponctuation et la mise en forme sont également déterminées par la voix ; la liste complète, spécifique à chaque langue, est définie dans `language_settings.<lang>.punctuation` du fichier de configuration, et est affichée par le programme au démarrage.
 

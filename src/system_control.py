@@ -121,11 +121,6 @@ def injection_backend_available() -> bool:
     return _detect_caps()["key_backend"] is not None
 
 
-def ydotool_disponible() -> bool:
-    """Vrai si ydotool est présent et son démon joignable (voir _detect_caps())."""
-    return _detect_caps()["ydotool"]
-
-
 # --------------------------------------------------------------------------- #
 # Utilitaires                                                                 #
 # --------------------------------------------------------------------------- #

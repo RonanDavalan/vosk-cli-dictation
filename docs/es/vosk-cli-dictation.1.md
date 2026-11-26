@@ -150,9 +150,14 @@ de sus palabras supera el umbral `recognition.confidence_threshold` (valor prede
 descarta — ni se ejecuta ni se escribe en el documento — y se muestra una indicación;
 repítala o use `--finalize`. Durante el dictado, un segundo reconocedor ligero
 restringido a la frase de parada proporciona una parada de alta confianza independiente
-de ese umbral (`recognition.restricted_stop_in_dictation`, activo de forma predeterminada,
+de ese umbral (`recognition.restricted_stop_in_dictation`, inactivo de forma predeterminada,
 redefinible por idioma). Decir una frase dos veces consecutivas la transcribe
 literalmente en lugar de activarla.
+
+Durante el dictado, el texto de un enunciado se escribe cuando su final se ha
+mantenido `recognition.endpoint_hold_ms` (valor predeterminado `750`), para que no
+se pierda una palabra dicha tras una breve pausa. Una parada por atajo, icono o
+subcomando escribe lo ya dicho.
 
 La puntuación y la disposición también se dictan mediante la voz; la lista completa, específica para cada idioma, se define en `language_settings.<lang>.punctuation` en el archivo de configuración, y se imprime por el propio programa al iniciarse.
 

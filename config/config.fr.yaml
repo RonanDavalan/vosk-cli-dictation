@@ -58,6 +58,11 @@ recognition:
   # contient que la fin de la phrase de réveil et du silence. Surchargeable
   # par langue.
   wake_discard_ms: 300
+  # En DICTÉE, durée pendant laquelle la fin d'énoncé annoncée par Vosk doit
+  # tenir avant que le texte soit tapé. Trop courte, le modèle complet perd un
+  # mot dit après une courte pause (« point »). 0 : tapé à la première annonce.
+  # Surchargeable par langue.
+  endpoint_hold_ms: 750
 
 interaction:
   # Mode de déclenchement de la dictée :

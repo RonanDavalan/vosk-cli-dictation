@@ -100,13 +100,15 @@ Parameter für die Vosk-Spracherkennungsengine.
 
 -   **`confidence_threshold`** (float, 0.0-1.0, Standardwert `0.55`): Eine Sprachauslösephrase (Start oder Stopp) wird nur berücksichtigt, wenn die durchschnittliche Konfidenz ihrer Wörter diesen Wert erreicht. Darunter wird eine Startphrase als normaler Text behandelt; eine **Stopp**phrase wird verschluckt — weder ausgeführt noch in das Dokument eingegeben — und ein Hinweis wird ausgegeben. Pro Sprache mit einem gleichnamigen Schlüssel unter `language_settings.<lang>` überschreibbar.
 -   **`restricted_grammar_in_listening`** (boolean, Standardwert: `true`): Während des Lauschens nach der Startphrase, wird die Spracherkennung mit einer Kaldi-Grammatik durchgeführt, die auf diese Phrase beschränkt ist. Der CPU-Verbrauch sinkt deutlich, allerdings wird beim Start die vollständige Spracherkennung neu aufgebaut. Setzen Sie den Wert auf `false`, um die vollständige Spracherkennung im "Listening"-Modus aktiv zu halten. Pro Sprache unter `language_settings.<lang>` überschreibbar — die Werkskonfiguration deaktiviert es für `es`, wo das kleine Modell die beschränkte Grammatik langsamer decodiert als die vollständige.
--   **`restricted_stop_in_dictation`** (boolean, Standardwert: `true`): Während des Diktierens läuft ein zweiter, auf die Stoppphrase beschränkter Erkenner neben dem vollständigen. Er liefert ein Stoppsignal mit hoher Konfidenz, unabhängig von `confidence_threshold` — derselbe Mechanismus wie für die Startphrase im Lauschzustand. Pro Sprache unter `language_settings.<lang>` überschreibbar; auf `false` setzen auf Hardware, wo die zusätzliche beschränkte Decodierung pro Audioblock zu teuer ist (sie ist etwa 5× günstiger als die vollständige Decodierung).
+-   **`restricted_stop_in_dictation`** (boolean, Standardwert: `false`, experimentell): Während des Diktierens läuft ein zweiter, auf die Stoppphrase beschränkter Erkenner neben dem vollständigen. Er liefert ein Stoppsignal mit hoher Konfidenz, unabhängig von `confidence_threshold` — derselbe Mechanismus wie für die Startphrase im Lauschzustand. Pro Sprache unter `language_settings.<lang>` überschreibbar; auf `false` setzen auf Hardware, wo die zusätzliche beschränkte Decodierung pro Audioblock zu teuer ist (sie ist etwa 5× günstiger als die vollständige Decodierung).
+-   **`endpoint_hold_ms`** (ganze Zahl, Standardwert: `750`): Während des Diktierens, wie lange das von Vosk gemeldete Äußerungsende anhalten muss, bevor der Text getippt wird. Ohne diese Verzögerung verliert das vollständige Modell ein nach kurzer Pause gesprochenes Wort, typischerweise einen abschließenden „Punkt“. Ein größerer Wert behält mehr späte Wörter und tippt später; `0` tippt bei der ersten Meldung. Pro Sprache überschreibbar. Ein Stopp per Tastenkürzel, Symbol oder Unterbefehl tippt das bereits Gesagte, ohne zu warten.
 
 ```yaml
 recognition:
   confidence_threshold: 0.55
   restricted_grammar_in_listening: true
-  restricted_stop_in_dictation: true
+  restricted_stop_in_dictation: false
+  endpoint_hold_ms: 750
 ```
 
 ### `sleep`
@@ -157,7 +159,7 @@ Dieser Abschnitt enthält Einstellungen, die für eine bestimmte Sprache gelten.
 -   **`punctuation`**: Ein Wörterbuch, um automatisch Satzzeichen einzufügen, das in logische Gruppen organisiert ist. Spanische Satzzeichen `¿` und `¡` werden nur durch explizite Befehle (`"abrir interrogación"`, `"abrir exclamación"`) eingefügt, niemals automatisch.
 -   **`typography`**: Sprachspezifische Ausgaberegeln – siehe unten.
 -   **`recognition_aliases`**: Korrigiert häufige Erkennungsfehler von Vosk. Die mitgelieferte Tabelle enthält nur allgemeine, unumstrittene Korrekturen (z. B. `"de points": "deux points"`); die französische Tabelle enthält außerdem die Gedankenstrich-Homophone `"tirer"`, `"tirés"`, `"tirait"`, `"tirez"` (alle auf `"tiret"` abgebildet), weil das kleine französische Modell den Gedankenstrich-Befehl so ausgibt. Korpus-spezifische Korrekturen befinden sich in `config/config.example.yaml`, zum Kopieren und Anpassen.
--   **`isolated_aliases`**: Wie `recognition_aliases`, gilt aber nur, wenn die ganze Äußerung genau dieses eine Wort ist. Die französische Tabelle enthält `"poids": "point"` und `"gueule": "virgule"`: Das vollständige französische Modell versteht „poids“ für ein einzeln gesprochenes „point“ und „gueule“ für ein einzeln gesprochenes „virgule“, während „le poids“ innerhalb eines Satzes unverändert bleibt. Mit `isolated_aliases: {}` wird die Funktion abgeschaltet.
+-   **`isolated_aliases`**: Wie `recognition_aliases`, gilt aber nur, wenn die ganze Äußerung genau dieses eine Wort ist. Die französische Tabelle enthält `"poids": "point"` und `"gueule": "virgule"`: Das vollständige französische Modell versteht „poids“ für ein einzeln gesprochenes „point“ und „gueule“ für ein einzeln gesprochenes „virgule“, während „le poids“ innerhalb eines Satzes unverändert bleibt. Mit `isolated_aliases: {}` wird die Funktion abgeschaltet. Eine Konfigurationsdatei ohne den Schlüssel `isolated_aliases` für eine Sprache verwendet die mitgelieferte Tabelle.
 -   **`custom_vocabulary`**: Ein Wörterbuch für korrektursensible Korrekturen, die nach Aliasen angewendet werden (z. B. `"ia": "IA"`).
 
 ```yaml

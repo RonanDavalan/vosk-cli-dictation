@@ -763,8 +763,8 @@ msgstr ""
 "hotkey / --finalize."
 
 #: src/ui.py:244
-msgid "Warning: xdotool failed. Switching to log-only mode."
-msgstr "Warning: xdotool failed. Switching to log-only mode."
+msgid "Warning: typing failed; the text stays in the session buffer."
+msgstr "Warning: typing failed; the text stays in the session buffer."
 
 #: src/ui.py:250
 msgid "Typed:"

@@ -100,13 +100,15 @@ Parámetros para el motor de reconocimiento de Vosk.
 
 -   **`confidence_threshold`** (flotante, 0.0-1.0, valor predeterminado `0.55`): Una frase de activación de voz (activar o detener) solo se procesa cuando la confianza promedio de sus palabras alcanza este valor. Por debajo, una frase de activación se interpreta como texto normal; una frase de **parada** se descarta — ni se ejecuta ni se escribe en el documento — y se muestra una indicación. Redefinible por idioma con una clave del mismo nombre bajo `language_settings.<lang>`.
 -   **`restricted_grammar_in_listening`** (booleano, valor predeterminado `true`): mientras se escucha la frase de activación, decodifica utilizando una gramática de Kaldi restringida a esa frase. El consumo de CPU se reduce significativamente, pero a costa de reconstruir el reconocedor completo al activar. Establece en `false` para mantener el reconocedor completo en funcionamiento en el estado de escucha. Redefinible por idioma bajo `language_settings.<lang>` — la configuración de fábrica lo desactiva para `es`, donde el modelo pequeño decodifica la gramática restringida más despacio que la completa.
--   **`restricted_stop_in_dictation`** (booleano, valor predeterminado `true`): durante el dictado, ejecuta un segundo reconocedor ligero restringido a la frase de parada, junto al completo. Proporciona una señal de parada de alta confianza independiente de `confidence_threshold` — el mismo mecanismo usado para la frase de activación durante la escucha. Redefinible por idioma bajo `language_settings.<lang>`; ponlo en `false` en hardware donde la decodificación restringida adicional por bloque de audio sea demasiado costosa (es unas 5× más barata que la decodificación completa).
+-   **`restricted_stop_in_dictation`** (booleano, valor predeterminado `false`, experimental): durante el dictado, ejecuta un segundo reconocedor ligero restringido a la frase de parada, junto al completo. Proporciona una señal de parada de alta confianza independiente de `confidence_threshold` — el mismo mecanismo usado para la frase de activación durante la escucha. Redefinible por idioma bajo `language_settings.<lang>`; ponlo en `false` en hardware donde la decodificación restringida adicional por bloque de audio sea demasiado costosa (es unas 5× más barata que la decodificación completa).
+-   **`endpoint_hold_ms`** (entero, valor predeterminado `750`): durante el dictado, tiempo que debe mantenerse el fin de enunciado que anuncia Vosk antes de escribir el texto. Sin esta espera, el modelo completo pierde una palabra dicha tras una breve pausa, típicamente un «punto» final. Un valor mayor conserva más palabras tardías y escribe más tarde; `0` escribe al primer aviso. Redefinible por idioma. Una parada por atajo, icono o subcomando escribe lo ya dicho sin esperar.
 
 ```yaml
 recognition:
   confidence_threshold: 0.55
   restricted_grammar_in_listening: true
-  restricted_stop_in_dictation: true
+  restricted_stop_in_dictation: false
+  endpoint_hold_ms: 750
 ```
 
 ### `sleep`
@@ -157,7 +159,7 @@ Esta sección contiene configuraciones específicas para un idioma. La configura
 -   **`punctuation`**: Un diccionario para insertar automáticamente la puntuación, organizado en grupos lógicos. Los signos `¿` y `¡` en español solo se insertan mediante comandos explícitos (`"abrir interrogación"`, `"abrir exclamación"`), nunca automáticamente.
 -   **`typography`**: Reglas de salida específicas para cada idioma; véase más abajo.
 -   **`recognition_aliases`**: Corrige errores de reconocimiento comunes de Vosk. La tabla incluida contiene solo correcciones genéricas y no controvertidas (por ejemplo, `"de points": "deux points"`); la tabla francesa también incluye los homófonos de la raya `"tirer"`, `"tirés"`, `"tirait"`, `"tirez"` (todos mapeados a `"tiret"`), porque el pequeño modelo francés transcribe así el comando de la raya. Las correcciones específicas del corpus se encuentran en `config/config.example.yaml`, para copiar y adaptar.
--   **`isolated_aliases`**: Como `recognition_aliases`, pero solo se aplica cuando toda la frase es esa única palabra. La tabla francesa incluye `"poids": "point"` y `"gueule": "virgule"`: el modelo francés completo entiende «poids» cuando se dice «point» solo y «gueule» cuando se dice «virgule» solo, mientras que «le poids» dentro de una frase no cambia. `isolated_aliases: {}` lo desactiva.
+-   **`isolated_aliases`**: Como `recognition_aliases`, pero solo se aplica cuando toda la frase es esa única palabra. La tabla francesa incluye `"poids": "point"` y `"gueule": "virgule"`: el modelo francés completo entiende «poids» cuando se dice «point» solo y «gueule» cuando se dice «virgule» solo, mientras que «le poids» dentro de una frase no cambia. `isolated_aliases: {}` lo desactiva. Un archivo de configuración sin la clave `isolated_aliases` para un idioma usa la tabla incluida.
 -   **`custom_vocabulary`**: Un diccionario para correcciones sensibles a mayúsculas y minúsculas, aplicado después de los alias (por ejemplo, `"ia": "IA"`).
 
 ```yaml

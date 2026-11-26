@@ -101,13 +101,15 @@ Paramètres pour le moteur de reconnaissance Vosk.
 
 -   **`confidence_threshold`** (float, 0.0-1.0, valeur par défaut `0.55`) : une phrase de déclenchement vocal (d'activation ou d'arrêt) n'est prise en compte que lorsque la confiance moyenne de ses mots atteint cette valeur. En dessous, une phrase d'activation est traitée comme du texte ordinaire ; une phrase d'**arrêt** est absorbée — ni exécutée, ni écrite dans le document — et un indice est affiché. Surchargeable par langue avec une clé du même nom sous `language_settings.<lang>`.
 -   **`restricted_grammar_in_listening`** (booléen, valeur par défaut `true`): Pendant l'écoute de la phrase d'activation, utilisez une grammaire Kaldi restreinte à cette phrase. La consommation du processeur est considérablement réduite, mais cela se fait au prix de la reconstruction complète du reconnaisseur lors de l'activation. Définissez sur `false` pour maintenir le reconnaisseur complet en état d'écoute. Surchargeable par langue sous `language_settings.<lang>` — la config par défaut la désactive pour `es`, où le petit modèle décode la grammaire restreinte plus lentement que la grammaire complète.
--   **`restricted_stop_in_dictation`** (booléen, valeur par défaut `true`): pendant la dictée, exécute un second reconnaisseur léger restreint à la phrase d'arrêt, en parallèle du reconnaisseur complet. Il fournit un signal d'arrêt de haute confiance indépendant de `confidence_threshold` — le même mécanisme que celui utilisé pour la phrase d'activation pendant l'écoute. Surchargeable par langue sous `language_settings.<lang>` ; mettez `false` sur un matériel où le décodage restreint supplémentaire par bloc audio est trop coûteux (il est environ 5× moins cher que le décodage complet).
+-   **`restricted_stop_in_dictation`** (booléen, valeur par défaut `false`, expérimental): pendant la dictée, exécute un second reconnaisseur léger restreint à la phrase d'arrêt, en parallèle du reconnaisseur complet. Il fournit un signal d'arrêt de haute confiance indépendant de `confidence_threshold` — le même mécanisme que celui utilisé pour la phrase d'activation pendant l'écoute. Surchargeable par langue sous `language_settings.<lang>` ; mettez `false` sur un matériel où le décodage restreint supplémentaire par bloc audio est trop coûteux (il est environ 5× moins cher que le décodage complet).
+-   **`endpoint_hold_ms`** (entier, valeur par défaut `750`) : pendant la dictée, durée pendant laquelle la fin d'énoncé annoncée par Vosk doit tenir avant que le texte soit tapé. Sans cette retenue, le modèle complet perd un mot dit après une courte pause, typiquement un « point » final. Une valeur plus grande garde davantage de mots tardifs et tape plus tard ; `0` tape à la première annonce. Surchargeable par langue. Un arrêt par raccourci, icône ou sous-commande tape ce qui est déjà dit sans attendre.
 
 ```yaml
 recognition:
   confidence_threshold: 0.55
   restricted_grammar_in_listening: true
-  restricted_stop_in_dictation: true
+  restricted_stop_in_dictation: false
+  endpoint_hold_ms: 750
 ```
 
 ### `sleep`
@@ -158,7 +160,7 @@ Cette section contient des paramètres spécifiques à une langue. La configurat
 -   **`punctuation`**: Un dictionnaire pour insérer automatiquement la ponctuation, organisé en groupes logiques. Les caractères `¿` et `¡` espagnols ne sont insérés que par des commandes explicites (`"abrir interrogación"`, `"abrir exclamación"`), et jamais automatiquement.
 -   **`typography`**: règles de sortie spécifiques à chaque langue — voir ci-dessous.
 -   **`recognition_aliases`**: Corrige les erreurs de reconnaissance courantes provenant de Vosk. Le tableau fourni contient uniquement des corrections génériques et non controversées (par exemple, `"de points": "deux points"`); le tableau français fournit aussi les homophones du tiret `"tirer"`, `"tirés"`, `"tirait"`, `"tirez"` (tous mappés vers `"tiret"`), car le petit modèle français rend la commande de tiret ainsi. Les corrections spécifiques au corpus se trouvent dans `config/config.example.yaml`, à copier et à adapter.
--   **`isolated_aliases`**: Comme `recognition_aliases`, mais appliqué seulement quand l'énoncé entier est ce mot seul. Le tableau français fournit `"poids": "point"` et `"gueule": "virgule"` : le modèle français complet entend « poids » pour un « point » dit seul et « gueule » pour une « virgule » dite seule, alors que « le poids » dans une phrase reste intact. `isolated_aliases: {}` le désactive.
+-   **`isolated_aliases`**: Comme `recognition_aliases`, mais appliqué seulement quand l'énoncé entier est ce mot seul. Le tableau français fournit `"poids": "point"` et `"gueule": "virgule"` : le modèle français complet entend « poids » pour un « point » dit seul et « gueule » pour une « virgule » dite seule, alors que « le poids » dans une phrase reste intact. `isolated_aliases: {}` le désactive. Un fichier de configuration sans clé `isolated_aliases` pour une langue utilise la table livrée.
 -   **`custom_vocabulary`**: Un dictionnaire pour les corrections sensibles à la casse, appliquées après les alias (par exemple, `"ia": "IA"`).
 
 ```yaml

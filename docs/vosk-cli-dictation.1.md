@@ -175,9 +175,14 @@ swallowed — neither acted on nor typed into the document — and a hint is
 printed; repeat it, or use `--finalize`. While dictating, a second
 lightweight recogniser restricted to the stop phrase provides a
 high-confidence stop independent of that threshold
-(`recognition.restricted_stop_in_dictation`, on by default, overridable per
+(`recognition.restricted_stop_in_dictation`, off by default, overridable per
 language). Saying a phrase twice in immediate succession types it literally
 rather than triggering.
+
+While dictating, the text of an utterance is typed once its end has held for
+`recognition.endpoint_hold_ms` (default `750`), so that a word said after a
+short pause is not lost. A stop by shortcut, icon or subcommand types what has
+already been said.
 
 Punctuation and layout words (comma, period, new line, and so on) are
 dictated by voice as well; the full, per-language list is defined under

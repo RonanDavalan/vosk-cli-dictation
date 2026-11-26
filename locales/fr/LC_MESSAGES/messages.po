@@ -787,8 +787,8 @@ msgstr ""
 "utilisez le raccourci d'arrêt / --finalize."
 
 #: src/ui.py:244
-msgid "Warning: xdotool failed. Switching to log-only mode."
-msgstr "Attention : xdotool a échoué. Passage en mode journal uniquement."
+msgid "Warning: typing failed; the text stays in the session buffer."
+msgstr "Attention : la frappe a échoué ; le texte reste dans le tampon de la session."
 
 #: src/ui.py:250
 msgid "Typed:"

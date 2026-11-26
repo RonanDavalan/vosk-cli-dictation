@@ -151,9 +151,14 @@ Schwellenwert erkannt wird, wird verschluckt — weder ausgeführt noch in das D
 eingegeben — und ein Hinweis wird ausgegeben; wiederholen Sie sie oder verwenden Sie
 `--finalize`. Während des Diktierens liefert ein zweiter, auf die Stoppphrase
 beschränkter Erkenner ein Stoppsignal mit hoher Konfidenz, unabhängig von diesem
-Schwellenwert (`recognition.restricted_stop_in_dictation`, standardmäßig aktiv, pro
+Schwellenwert (`recognition.restricted_stop_in_dictation`, standardmäßig inaktiv, pro
 Sprache überschreibbar). Wenn eine Phrase zweimal hintereinander ausgesprochen wird,
 wird sie wörtlich eingegeben, anstatt einen Auslöser zu aktivieren.
+
+Während des Diktierens wird der Text einer Äußerung getippt, sobald ihr Ende
+`recognition.endpoint_hold_ms` (Standardwert `750`) angehalten hat, damit ein nach
+kurzer Pause gesprochenes Wort nicht verloren geht. Ein Stopp per Tastenkürzel,
+Symbol oder Unterbefehl tippt das bereits Gesagte.
 
 Die Zeichensetzung und Anordnung von Wörtern (Komma, Punkt, Zeilenumbruch usw.) werden ebenfalls durch Sprache vorgegeben; die vollständige, sprachspezifische Liste ist unter `language_settings.<lang>.punctuation` in der Konfigurationsdatei definiert und wird vom Programm selbst beim Start ausgegeben.
 

@@ -555,7 +555,9 @@ def test_launch_detached_reaps_finished_daemon(monkeypatch, tmp_path):
     assert not os.path.exists("/proc/%d" % pid)
 
 
-def test_click_after_daemon_exit_launches_without_waiting_for_next_poll(make, monkeypatch):
+def test_click_after_daemon_exit_launches_without_waiting_for_next_poll(
+    make, monkeypatch
+):
     # Le pid mémorisé par le dernier sondage peut être celui d'un démon déjà sorti : le clic relit le verrou.
     tray, client, _ = make()
     import itertools

@@ -201,6 +201,21 @@ class TextProcessor:
         """Séparateur placé avant un symbole listé dans typography.space_before."""
         return " " if self.thin_space else " "
 
+    def separator_before(self, previous: str, text: str) -> str:
+        """Ce qui sépare le texte déjà tapé de la session (`previous`) d'un
+        nouvel énoncé mis en forme : un signe dit seul s'écrit comme s'il avait
+        été dit dans la phrase."""
+        if not previous or previous.endswith((" ", "\n", "\u202f")):
+            return ""
+        if previous.endswith(tuple(self.no_space_after)):
+            return ""
+        first = text[:1]
+        if first in self.space_before:
+            return self._lead_separator()
+        if first in self.no_space_before or first in ("\n", " ", "\u202f"):
+            return ""
+        return " "
+
     def _format_parts(self, parts: list) -> str:
         """Assemble mots et ponctuation selon les règles typographiques et l'état."""
         output_str = ""

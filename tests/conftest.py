@@ -24,3 +24,17 @@ def _no_real_clipboard():
     yield
     if module is not None and original is not None:
         module.ensure_clipboard_text = original
+
+
+@pytest.fixture(autouse=True)
+def _final_pris_immediatement():
+    """Les faux décodeurs annoncent une fin d'énoncé sur un seul bloc : la suite
+    la prend aussitôt. La retenue a ses propres tests."""
+    from config.config import config
+
+    section = config.data.setdefault("recognition", {})
+    shipped = dict(section)
+    section["endpoint_hold_ms"] = 0
+    yield
+    section.clear()
+    section.update(shipped)

@@ -61,6 +61,11 @@ recognition:
   # contiene el final de la frase de activación y silencio. Configurable
   # por idioma.
   wake_discard_ms: 300
+  # En DICTADO, tiempo que debe mantenerse el fin de enunciado que anuncia Vosk
+  # antes de escribir el texto. Demasiado corto, y el modelo completo pierde una
+  # palabra dicha tras una breve pausa («punto»). 0: se escribe al primer aviso.
+  # Redefinible por idioma.
+  endpoint_hold_ms: 750
 
 interaction:
   # Modo de activación del dictado:

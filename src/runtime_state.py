@@ -23,6 +23,23 @@ _HOTKEY_ECHO_S = 1.0  # fenêtre où une commande de socket identique à un racc
 _DEBOUNCE_S = 0.5  # anti-rebond après une transition d'état (un déclenchement vocal immédiat serait un faux positif)
 
 
+class UtteranceFlush:
+    """Demande de clôture de l'énoncé en cours : l'interface la pose avant un
+    arrêt, le fil de reconnaissance rend le texte déjà dit puis la lève."""
+
+    def __init__(self):
+        self._requested = threading.Event()
+
+    def request(self):
+        self._requested.set()
+
+    def pending(self) -> bool:
+        return self._requested.is_set()
+
+    def complete(self):
+        self._requested.clear()
+
+
 class RuntimeState:
     def __init__(self):
         self._lock = threading.Lock()

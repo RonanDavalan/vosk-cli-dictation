@@ -40,9 +40,11 @@ from src.voice_commands import (
 # le vide s'en aperçoive vite.
 SLEEP_REMINDER_INTERVAL_S = 30.0
 
-# Commandes qui ferment la dictée ou la session : avec une finition en cours,
-# elles attendent que les énoncés déjà dits soient tapés, sinon leur texte
-# arriverait hors dictée et serait perdu.
+# Commandes qui ferment la dictée ou la session : elles attendent que les
+# énoncés déjà dits soient rendus et tapés (celui que Vosk n'a pas encore clos,
+# ceux que la finition tient), sinon leur texte serait perdu.
+# Attente maximale du fil de reconnaissance avant d'exécuter la commande.
+FLUSH_TIMEOUT_S = 3.0
 DRAIN_FIRST = (
     "FINALIZE_SESSION",
     "TOGGLE_RECORDING",
@@ -61,10 +63,11 @@ def ui_thread(
     sleep_event,
     wake_event,
     refiner=None,
+    flush=None,
 ):
     recording = False
     full_text_log = ""
-    xdotool_failed_once = False
+    typing_failure_reported = False
 
     # Détection tokenisée de la phrase d'arrêt. Le réveil (phrase de réveil en
     # ÉCOUTE) est piloté par le thread de reconnaissance, qui a accès aux
@@ -85,7 +88,7 @@ def ui_thread(
         conf_threshold = config.recognition_setting("confidence_threshold", 0.55)
 
     def start_recording():
-        nonlocal recording, full_text_log, xdotool_failed_once
+        nonlocal recording, full_text_log, typing_failure_reported
         _ = get_translation()
         # Une demande de dictée pendant la VEILLE sort d'abord de veille
         # (rouvre le micro) AVANT de démarrer, sinon on ouvre une DICTÉE
@@ -102,7 +105,7 @@ def ui_thread(
         runtime_state.set_state(STATE_DICTATING)
         display_partials_event.set()
         full_text_log = ""
-        xdotool_failed_once = False
+        typing_failure_reported = False
         processor.reset_state()
         # Couleurs du thème depuis la configuration
         # Sur une sortie de veille implicite, une seule ligne cohérente au lieu
@@ -283,37 +286,28 @@ def ui_thread(
             print(f"\n{config.color_warning}{msg}{config.RESET}")
 
     def process_and_type(raw_text: str, keep_case: bool = False):
-        nonlocal full_text_log, xdotool_failed_once
+        nonlocal full_text_log, typing_failure_reported
         _ = get_translation()
 
         processed_text = processor.process(raw_text, keep_case)
         if not processed_text:
             return
 
-        string_to_type = ""
-        if full_text_log and not full_text_log.endswith((" ", "\n", "\u202f", "« ")):
-            if not processed_text.startswith(("\u202f", ",", ".", ")", "]")):
-                string_to_type = " "
+        string_to_type = processor.separator_before(full_text_log, processed_text)
         string_to_type += processed_text
 
-        # Couleurs du thème depuis la configuration
-        if not xdotool_failed_once and not type_text(string_to_type):
-            xdotool_failed_once = True
-            msg = _("Warning: xdotool failed. Switching to log-only mode.")
+        # Chaque énoncé est tenté : un échec passager (presse-papiers occupé) ne
+        # coupe pas la frappe du reste de la session.
+        typed = type_text(string_to_type)
+        if not typed and not typing_failure_reported:
+            typing_failure_reported = True
+            msg = _("Warning: typing failed; the text stays in the session buffer.")
             print(f"\n{config.color_warning}{msg}{config.RESET}")
 
         full_text_log += string_to_type
         display_repr = repr(string_to_type.strip())
-        if not xdotool_failed_once:
-            msg = _("Typed:")
-            print(
-                f"\r{config.color_success}{msg} {display_repr}{config.RESET}{' ' * 20}"
-            )
-        else:
-            msg = _("[Degraded Mode] Added:")
-            print(
-                f"\r{config.color_success}{msg} {display_repr}{config.RESET}{' ' * 20}"
-            )
+        msg = _("Typed:") if typed else _("[Degraded Mode] Added:")
+        print(f"\r{config.color_success}{msg} {display_repr}{config.RESET}{' ' * 20}")
 
     def handle_command(command: str):
         if command == "TOGGLE_RECORDING":
@@ -347,8 +341,35 @@ def ui_thread(
     held = []
     held_until = 0.0
 
-    def refinement_in_flight() -> bool:
-        return refiner is not None and (refiner.pending() > 0 or not text_queue.empty())
+    def text_in_flight() -> bool:
+        if flush is not None and flush.pending():
+            return True
+        if refiner is not None and refiner.pending() > 0:
+            return True
+        return (flush is not None or refiner is not None) and not text_queue.empty()
+
+    def hold_or_handle(command: str):
+        nonlocal held_until
+        if held:
+            held.append(command)
+            return
+        if command not in DRAIN_FIRST:
+            handle_command(command)
+            return
+        ask_flush = recording and flush is not None
+        if ask_flush:
+            flush.request()
+            # Le texte rendu peut finir la session de lui-même : la bascule
+            # demandée pendant la dictée reste un arrêt.
+            if command == "TOGGLE_RECORDING":
+                command = "DICTATION_OFF"
+        if not ask_flush and not text_in_flight():
+            handle_command(command)
+            return
+        held_until = time.monotonic() + (FLUSH_TIMEOUT_S if ask_flush else 0.5)
+        if refiner is not None:
+            held_until += refiner.timeout_s
+        held.append(command)
 
     try:
         while not stop_event.is_set():
@@ -356,18 +377,12 @@ def ui_thread(
                 refresh_language()
             _ = get_translation()
             maybe_sleep_reminder()
-            if held and (not refinement_in_flight() or time.monotonic() > held_until):
+            if held and (not text_in_flight() or time.monotonic() > held_until):
                 for command in held:
                     handle_command(command)
                 held.clear()
             try:
-                command = control_queue.get_nowait()
-                if held or (command in DRAIN_FIRST and refinement_in_flight()):
-                    if not held:
-                        held_until = time.monotonic() + refiner.timeout_s + 0.5
-                    held.append(command)
-                else:
-                    handle_command(command)
+                hold_or_handle(control_queue.get_nowait())
             except queue.Empty:
                 pass
             try:

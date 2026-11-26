@@ -59,6 +59,11 @@ recognition:
   # only contains the tail of the wake phrase and silence. Overridable per
   # language.
   wake_discard_ms: 300
+  # In DICTATION, how long the end of an utterance announced by Vosk must
+  # hold before its text is typed. Too short, and the full model loses a word
+  # said after a short pause ("period"). 0 types at the first announcement.
+  # Overridable per language.
+  endpoint_hold_ms: 750
 
 interaction:
   # Dictation trigger mode:

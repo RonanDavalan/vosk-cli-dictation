@@ -63,6 +63,11 @@ recognition:
   # werden -- sie enthält nur das Ende des Weckrufs und Stille. Pro Sprache
   # überschreibbar.
   wake_discard_ms: 300
+  # Im DIKTAT: wie lange das von Vosk gemeldete Äußerungsende anhalten muss,
+  # bevor der Text getippt wird. Zu kurz, und das vollständige Modell verliert
+  # ein nach kurzer Pause gesprochenes Wort („Punkt“). 0: sofort tippen.
+  # Pro Sprache überschreibbar.
+  endpoint_hold_ms: 750
 
 interaction:
   # Auslösemodus des Diktats:

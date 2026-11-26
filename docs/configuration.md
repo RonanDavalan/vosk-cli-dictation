@@ -132,13 +132,15 @@ Parameters for the Vosk recognition engine.
 
 -   **`confidence_threshold`** (float, 0.0-1.0, default `0.55`): a voice trigger phrase (wake or stop) is only acted on when the average confidence of its words reaches this value. Below it, a wake phrase is treated as ordinary text; a **stop** phrase is swallowed — neither acted on nor typed into the document — and a hint is printed. Can be overridden per language with a key of the same name under `language_settings.<lang>`.
 -   **`restricted_grammar_in_listening`** (boolean, default `true`): while listening for the wake phrase, decode with a Kaldi grammar restricted to that phrase. CPU at rest drops sharply for most models, at the cost of rebuilding the full recognizer on wake. Set to `false` to keep the full recognizer running in the listening state. Can be overridden per language with a key of the same name under `language_settings.<lang>` — the factory config disables it for `es`, where the small model decodes the restricted grammar more slowly than the full one.
--   **`restricted_stop_in_dictation`** (boolean, default `true`): while dictating, run a second lightweight recognizer restricted to the stop phrase, alongside the full one. It provides a high-confidence stop signal independent of `confidence_threshold` — the same mechanism used for the wake phrase while listening. Overridable per language under `language_settings.<lang>`; set to `false` on hardware where the extra restricted decode per audio block is too costly (it is roughly 5× cheaper than the full decode).
+-   **`restricted_stop_in_dictation`** (boolean, default `false`, experimental): while dictating, run a second lightweight recognizer restricted to the stop phrase, alongside the full one. It provides a high-confidence stop signal independent of `confidence_threshold` — the same mechanism used for the wake phrase while listening. Overridable per language under `language_settings.<lang>`; set to `false` on hardware where the extra restricted decode per audio block is too costly (it is roughly 5× cheaper than the full decode).
+-   **`endpoint_hold_ms`** (integer, default `750`): while dictating, how long the end of an utterance announced by Vosk must hold before its text is typed. Without this delay the full model loses a word said after a short pause, typically a final "period". A larger value keeps more late words and types later; `0` types at the first announcement. Overridable per language. A stop by shortcut, icon or subcommand types what has already been said without waiting.
 
 ```yaml
 recognition:
   confidence_threshold: 0.55
   restricted_grammar_in_listening: true
-  restricted_stop_in_dictation: true
+  restricted_stop_in_dictation: false
+  endpoint_hold_ms: 750
 ```
 
 ### `sleep`
@@ -190,7 +192,7 @@ configuration ships four: `en`, `fr`, `de`, `es`.
 -   **`punctuation`**: A dictionary to automatically insert punctuation, organized into logical groups. Spanish `¿` and `¡` are inserted only by explicit commands (`"abrir interrogación"`, `"abrir exclamación"`), never automatically. Two optional keys, set per language under `language_settings.<lang>.punctuation`, control the recognition mode: **`mode`** (`"inline"` by default, or `"explicit"`) and **`trigger`** (the word that gates punctuation in `explicit` mode, e.g. `"ponctuation"` for French, `"punctuation"` for English). In `explicit` mode a punctuation command is only converted when the `trigger` immediately precedes it — the trigger is then consumed and never typed; otherwise the words are typed literally (`"ponctuation virgule"` → `,`, but a bare `"virgule"` stays a word). The trigger word is only consumed when a known command follows it, so it can still be dictated as an ordinary word elsewhere. Use `explicit` when you dictate prose that mentions punctuation by name; keep `inline` for fast formal dictation.
 -   **`typography`**: per-language output rules — see below.
 -   **`recognition_aliases`**: Corrects common recognition errors from Vosk. The shipped table holds only generic, uncontroversial fixes (e.g. `"de points": "deux points"`); the French table also ships the dash homophones `"tirer"`, `"tirés"`, `"tirait"`, `"tirez"` (all mapping to `"tiret"`), because the small French model renders the dash command that way. Corpus-specific corrections live in `config/config.example.yaml`, to copy and adapt.
--   **`isolated_aliases`**: Like `recognition_aliases`, but applied only when the whole utterance is that single word. The French table ships `"poids": "point"` and `"gueule": "virgule"`: the full French model hears "poids" for a lone "point" and "gueule" for a lone "virgule", while "le poids" inside a sentence is left alone. Set `isolated_aliases: {}` to switch it off.
+-   **`isolated_aliases`**: Like `recognition_aliases`, but applied only when the whole utterance is that single word. The French table ships `"poids": "point"` and `"gueule": "virgule"`: the full French model hears "poids" for a lone "point" and "gueule" for a lone "virgule", while "le poids" inside a sentence is left alone. Set `isolated_aliases: {}` to switch it off. A configuration file with no `isolated_aliases` key for a language uses the shipped table.
 -   **`custom_vocabulary`**: A dictionary for case-sensitive corrections, applied after aliases (e.g., `"ia": "IA"`).
 
 #### Per-language overrides of `recognition.*`
@@ -206,6 +208,7 @@ uses this for `es` (`restricted_grammar_in_listening: false`).
 | `restricted_grammar_in_listening` | restricted-grammar decoding while listening |
 | `restricted_stop_in_dictation` | experimental second stop recogniser while dictating |
 | `wake_discard_ms` | audio discarded right after a wake, to drop a stray word |
+| `endpoint_hold_ms` | delay before the text of a finished utterance is typed |
 
 ```yaml
 language_settings:

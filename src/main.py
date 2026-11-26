@@ -41,6 +41,7 @@ from src.recognition import (  # noqa: E402
 )
 from src.refine.control import RefineController, settings as refine_settings  # noqa: E402
 from src.ui import ui_thread  # noqa: E402
+from src.runtime_state import UtteranceFlush  # noqa: E402
 from src.keyboard_listener import keyboard_listener_thread  # noqa: E402
 from src.text_processing import TextProcessor  # noqa: E402
 from src.engine_switch import EngineSwitch  # noqa: E402
@@ -454,15 +455,15 @@ def main():
     model, recognizer, loaded_model_name = load_model(ui_lang, selected)
 
     if not recognizer:
-        default_model_name = config.default_model_name
-        if ui_lang != default_model_name:
+        default_lang = config.default_model
+        if ui_lang != default_lang:
             print_status(
                 _("Failed. Attempting to load default model: {model_name}").format(
-                    model_name=default_model_name
+                    model_name=default_lang
                 ),
                 config.color_info,
             )
-            model, recognizer, loaded_model_name = load_model(default_model_name)
+            model, recognizer, loaded_model_name = load_model(default_lang)
 
     if not recognizer and sys.stdin.isatty():
         answer = input(
@@ -524,6 +525,7 @@ def main():
         refine_settings(),
         load_selection().get("refine"),
     )
+    flush = UtteranceFlush()
     switch = EngineSwitch(
         config.current_lang,
         loaded_model_name,
@@ -546,6 +548,7 @@ def main():
                 wake_event,
                 switch,
                 refine.pipeline,
+                flush,
             ),
         ),
         threading.Thread(
@@ -566,6 +569,7 @@ def main():
                 sleep_event,
                 wake_event,
                 refine.pipeline,
+                flush,
             ),
         ),
     ]

@@ -36,6 +36,11 @@ class Config:
         # Posé par _load_config quand une surcharge sœur config_local.yaml est appliquée.
         self.local_config_path = None
         self.data = self._load_config()
+        is_user_file = os.path.abspath(self.config_path) == os.path.abspath(
+            self._user_config_path()
+        )
+        if is_user_file:
+            self._fill_isolated_aliases(self.data)
 
         # Initialise les couleurs du thème depuis le fichier de configuration.
         self._initialize_theme()
@@ -49,8 +54,7 @@ class Config:
         # place) ou une surcharge VOSK_CONFIG explicite -- seul le fichier
         # utilisateur XDG réel est concerné par la notice de démarrage.
         self.config_is_outdated = (
-            os.path.abspath(self.config_path)
-            == os.path.abspath(self._user_config_path())
+            is_user_file
             and self.data.get("config_version", 0) < self.CURRENT_CONFIG_VERSION
         )
 
@@ -141,6 +145,38 @@ class Config:
                 return user_config
 
         return None
+
+    @classmethod
+    def _fill_isolated_aliases(
+        cls, data: dict, template_dirs=("/usr/share/vosk-cli-dictation", None)
+    ) -> None:
+        """Donne à une langue du fichier utilisateur la table `isolated_aliases`
+        du gabarit livré quand il n'en porte aucune. La table suit les lectures
+        du modèle, pas un choix de l'utilisateur : un fichier créé par une
+        version antérieure ne doit pas écrire « Poids » pour « point ». Une
+        table écrite par l'utilisateur, même vide, est gardée telle quelle.
+        `None` désigne les gabarits de cette arborescence ; le fichier n'est
+        jamais réécrit."""
+        bundled = os.path.dirname(os.path.abspath(__file__))
+        for lang, settings in (data.get("language_settings") or {}).items():
+            if lang not in cls.SUPPORTED_CONFIG_LANGS:
+                continue
+            if not isinstance(settings, dict) or "isolated_aliases" in settings:
+                continue
+            for directory in template_dirs:
+                path = os.path.join(directory or bundled, f"config.{lang}.yaml")
+                if not os.path.exists(path):
+                    continue
+                with open(path, "r", encoding="utf-8") as f:
+                    shipped = yaml.safe_load(f) or {}
+                table = (
+                    shipped.get("language_settings", {})
+                    .get(lang, {})
+                    .get("isolated_aliases")
+                )
+                if table is not None:
+                    settings["isolated_aliases"] = table
+                    break
 
     def _load_config(self):
         """Charge config.yaml, puis applique en surcharge un éventuel
@@ -414,11 +450,6 @@ class Config:
             self.default_model_setting,
             self.installed_languages(),
         )
-
-    @property
-    def default_model_name(self) -> str | None:
-        path = self.get_model_path_by_name(self.default_model)
-        return os.path.basename(path) if path else None
 
     @property
     def audio(self) -> dict:

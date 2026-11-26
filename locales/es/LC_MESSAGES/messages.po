@@ -775,8 +775,8 @@ msgstr ""
 " atajo de parada / --finalize."
 
 #: src/ui.py:244
-msgid "Warning: xdotool failed. Switching to log-only mode."
-msgstr "Atención: xdotool ha fallado. Cambiando al modo de solo registro."
+msgid "Warning: typing failed; the text stays in the session buffer."
+msgstr "Atención: la escritura ha fallado; el texto queda en el búfer de la sesión."
 
 #: src/ui.py:250
 msgid "Typed:"
