@@ -79,6 +79,11 @@ class RuntimeState:
         with self._lock:
             return self._transitions
 
+    def last_transition(self) -> float:
+        """Instant `time.monotonic()` de la dernière transition d'état."""
+        with self._lock:
+            return self._last_transition
+
     def note_hotkey(self, command: str):
         """Note l'instant où un raccourci pynput a posé `command` dans la file."""
         with self._lock:

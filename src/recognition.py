@@ -314,9 +314,9 @@ def recognition_thread(
     wake_tokens = phrase_tokens(config.WAKE_PHRASE)
     # Après un réveil ÉCOUTE->DICTÉE, l'audio mis en file pendant la
     # reconstruction du recognizer contient la fin de « active dictée » et du
-    # silence — décodé, il produisait un mot parasite (« Les »). On vide la
-    # file à la transition et on ignore les résultats du recognizer complet
-    # pendant cette courte fenêtre.
+    # silence — décodé, il produisait un mot parasite (« Les »). L'audio est
+    # ignoré jusqu'à wake_discard_ms après la transition, et non après la
+    # reconstruction : sa durée dépend de la machine et amputait la phrase.
     wake_discard_ms = config.recognition_setting("wake_discard_ms", 300)
     discard_until = 0.0
     endpoint_hold_s = (
@@ -633,15 +633,20 @@ def recognition_thread(
                 pending_stop = False
             forget_utterance_audio()
             endpoint_chunks = 0
-            # Entrée en DICTÉE -> jeter l'audio d'avant la transition et ouvrir
-            # une fenêtre d'ignorance des résultats.
+            # Entrée en DICTÉE -> jeter l'audio capté avant la fin de la fenêtre
+            # d'ignorance. Les blocs en file sont les derniers captés : ceux qui
+            # suivent la fin de la fenêtre sont gardés.
             if state == STATE_DICTATING and last_state == STATE_LISTENING:
+                discard_until = (
+                    runtime_state.last_transition() + wake_discard_ms / 1000.0
+                )
+                late_s = time.monotonic() - discard_until
+                keep = max(0, int(late_s / chunk_audio_s)) if chunk_audio_s > 0 else 0
                 try:
-                    while True:
+                    while audio_queue.qsize() > keep:
                         audio_queue.get_nowait()
                 except queue.Empty:
                     pass
-                discard_until = time.monotonic() + wake_discard_ms / 1000.0
                 # Réarmer le minuteur de silence sur une nouvelle session, sans
                 # mot capté tant que le décodeur n'a rien rendu.
                 last_dictation_result_ts = time.monotonic()

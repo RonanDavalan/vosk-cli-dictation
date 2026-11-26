@@ -10,6 +10,8 @@ import queue
 import threading
 import time
 
+import pytest
+
 
 import src.recognition as rec
 from config.config import config
@@ -376,7 +378,6 @@ def test_wake_discard_window_drops_audio_buffered_before_transition(monkeypatch)
         audio_q.put_nowait(b"\x00\x00")
     # Bascule en DICTÉE : le thread doit vider la file et ouvrir la fenêtre.
     runtime_state.set_state(STATE_DICTATING)
-    runtime_state._last_transition = 0.0
     # On alimente encore un peu pendant la fenêtre de 300 ms.
     for _ in range(10):
         audio_q.put_nowait(b"\x00\x00")
@@ -386,6 +387,63 @@ def test_wake_discard_window_drops_audio_buffered_before_transition(monkeypatch)
     t.join(timeout=2.0)
 
     assert _drain(text_q) == []  # rien remonté pendant la fenêtre
+
+
+@pytest.mark.parametrize("retard_s, gardes", [(0.0, 0), (1.33, 8)])
+def test_wake_discard_window_is_counted_from_the_transition(
+    monkeypatch, retard_s, gardes
+):
+    """La fenêtre part de la transition : quand le fil la voit en retard (recognizer
+    long à construire), les blocs captés après elle sont décodés."""
+    config.set_language("fr")
+    monkeypatch.setitem(config.data["recognition"], "wake_discard_ms", 300)
+    decodes = []
+
+    class Compte(FakeRec):
+        def AcceptWaveform(self, data):
+            decodes.append(data)
+            return False
+
+    audio_q = queue.Queue(maxsize=200)
+    blocs = [bytes([n, 0]) for n in range(20)]
+
+    def construire(model, mode):
+        if runtime_state.state == STATE_DICTATING:
+            # 20 blocs en file quand le recognizer finit d'être construit.
+            for bloc in blocs:
+                audio_q.put_nowait(bloc)
+            time.sleep(retard_s)
+        return Compte([])
+
+    monkeypatch.setattr(rec, "build_recognizer", construire)
+    monkeypatch.setattr(rec, "_target_mode", lambda state: state)
+
+    stop = threading.Event()
+    wake = threading.Event()
+    wake.set()
+    runtime_state.set_state(STATE_LISTENING)
+    t = threading.Thread(
+        target=rec.recognition_thread,
+        args=(
+            object(),
+            Compte([]),
+            audio_q,
+            queue.Queue(),
+            queue.Queue(maxsize=32),
+            stop,
+            threading.Event(),
+            wake,
+        ),
+        daemon=True,
+    )
+    t.start()
+    time.sleep(0.25)
+    runtime_state.set_state(STATE_DICTATING)
+    time.sleep(retard_s + 0.5)
+    stop.set()
+    t.join(timeout=2.0)
+
+    assert decodes == blocs[len(blocs) - gardes :]
 
 
 class HookRec(FakeRec):
