@@ -249,14 +249,15 @@ language_settings:
       "tirait": "tiret"
       "tirez": "tiret"
     # Le modèle entend « poids » pour « point » dit seul, et « gueule », « virgile »
-    # ou « un virgule » pour « virgule ». Ces correspondances ne valent que si
-    # l'énoncé entier est ce mot : « le poids » reste « le poids ».
+    # ou « un virgule » pour « virgule », « d'interrogation » pour « point d'interrogation ».
+    # Ces correspondances ne valent que si l'énoncé entier est ce mot : « le poids » reste « le poids ».
     # `isolated_aliases: {}` les coupe.
     isolated_aliases:
       "poids": "point"
       "gueule": "virgule"
       "virgile": "virgule"
       "un virgule": "virgule"
+      "d'interrogation": "point d'interrogation"
     custom_vocabulary:
       "vosk": "Vosk"
       "gemini": "Gemini"

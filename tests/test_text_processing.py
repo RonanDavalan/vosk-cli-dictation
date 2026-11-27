@@ -314,3 +314,11 @@ def test_isolated_alias_new_readings_back_and_forth_in_one_series():
     assert fmt("fr", "un virgule").strip() == ","
     assert fmt("fr", "poids").strip() == "."
     assert fmt("fr", "virgile").strip() == ","
+
+
+# « point d'interrogation » dit après une pause : le modèle ne rend que « d'interrogation ».
+def test_isolated_alias_lone_d_interrogation_back_and_forth_in_one_series():
+    assert fmt("fr", "d'interrogation").strip() == "?"
+    assert fmt("fr", "un point d'interrogation").rstrip().endswith("?")
+    assert fmt("fr", "une marque d'interrogation") == "Une marque d'interrogation"
+    assert fmt("fr", "d'interrogation").strip() == "?"
