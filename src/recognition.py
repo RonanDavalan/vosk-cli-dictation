@@ -407,12 +407,16 @@ def recognition_thread(
         else:
             stop_rec = None
 
-    def request_stop():
-        nonlocal pending_stop, request_epoch
+    # Arrêt demandé par le silence : l'énoncé en cours reste à rendre.
+    stop_keeps_utterance = False
+
+    def request_stop(keep_utterance=False):
+        nonlocal pending_stop, request_epoch, stop_keeps_utterance
         try:
             control_queue.put_nowait("FINALIZE_SESSION")
             request_epoch = runtime_state.transitions()
             pending_stop = True
+            stop_keeps_utterance = keep_utterance
         except queue.Full:
             print(
                 f"\n{config.color_error}"
@@ -430,7 +434,7 @@ def recognition_thread(
             and not pending_stop
             and time.monotonic() - last_dictation_result_ts >= silence_timeout_s
         ):
-            request_stop()
+            request_stop(keep_utterance=True)
 
     def stop_rec_hit(data) -> bool:
         """Alimente le recognizer d'arrêt avec `data` et dit si la phrase d'arrêt
@@ -658,7 +662,9 @@ def recognition_thread(
 
         if flush is not None and flush.pending():
             try:
-                if state == STATE_DICTATING and not pending_stop:
+                if state == STATE_DICTATING and (
+                    not pending_stop or stop_keeps_utterance
+                ):
                     finish_utterance()
             except Exception as e:
                 print(

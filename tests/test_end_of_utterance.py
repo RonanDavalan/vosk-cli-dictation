@@ -232,3 +232,34 @@ def test_shipped_templates_of_this_tree_carry_the_french_table(tmp_path):
     data = {"language_settings": {"fr": {}}}
     Config._fill_isolated_aliases(data, (str(tmp_path / "absent"), None))
     assert data["language_settings"]["fr"]["isolated_aliases"]["poids"] == "point"
+
+
+def test_stop_on_silence_still_returns_a_word_the_preview_never_showed(monkeypatch):
+    # L'arrêt sur silence tombe avant le rattrapage : la demande de clôture de
+    # l'interface doit encore rendre l'énoncé.
+    config.set_language("fr")
+    monkeypatch.setattr(type(config), "interaction_mode", "silence")
+    monkeypatch.setitem(config.data["interaction"], "silence_timeout_ms", 100)
+    fake = FakeRec([_final("bonjour")], last="point")
+    monkeypatch.setitem(config.data["recognition"], "endpoint_hold_ms", 0)
+    monkeypatch.setattr(rec, "build_recognizer", lambda model, mode: fake)
+    audio_q, text_q, ctrl_q = queue.Queue(), queue.Queue(), queue.Queue()
+    stop, display, wake = threading.Event(), threading.Event(), threading.Event()
+    wake.set()
+    flush = UtteranceFlush()
+    runtime_state.set_state(STATE_DICTATING)
+    runtime_state._last_transition = 0.0
+    audio_q.put_nowait(b"\x00\x00")
+    t = threading.Thread(
+        target=rec.recognition_thread,
+        args=(object(), fake, audio_q, text_q, ctrl_q, stop, display, wake),
+        kwargs={"flush": flush},
+        daemon=True,
+    )
+    t.start()
+    assert ctrl_q.get(timeout=2.0) == "FINALIZE_SESSION"
+    flush.request()
+    texts = [text_q.get(timeout=1.0)[0], text_q.get(timeout=1.0)[0]]
+    stop.set()
+    t.join(timeout=2.0)
+    assert texts == ["bonjour", "point"]
