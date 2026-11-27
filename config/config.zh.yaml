@@ -48,7 +48,7 @@ recognition:
   # 这条路径（上面的 confidence_threshold）以及对低置信度口令的吞除。
   # 可按语言覆盖：language_settings.<lang>.restricted_stop_in_dictation。
   restricted_stop_in_dictation: false
-  # 唤醒（“开始听写”）之后，从进入听写状态起算的一段时间内，音频直接丢弃、
+  # 唤醒（“开始输入”）之后，从进入听写状态起算的一段时间内，音频直接丢弃、
   # 不解码——唤醒词的尾音和提示音的开头。可按语言覆盖。
   wake_discard_ms: 300
   # 听写状态下，Vosk 宣告一句话结束后，需要持续多久才输入文字。太短时，
@@ -337,8 +337,8 @@ language_settings:
     # 标点口令按字逐一比较。
     restricted_grammar_in_listening: true
     voice_commands:
-      wake_phrase: "开始 听写"
-      stop_phrase: "停止 听写"
+      wake_phrase: "开始 输入"
+      stop_phrase: "停止 输入"
     punctuation:
       mode: inline            # inline | explicit
       trigger: 标点

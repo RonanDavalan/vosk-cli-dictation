@@ -76,34 +76,34 @@ def test_other_languages_keep_their_spaces():
 
 
 @pytest.mark.parametrize(
-    "heard", ["开始 听写", "开 始 听 写", "开始听写", "好 的 开始 听写"]
+    "heard", ["开始 输入", "开 始 输 入", "开始输入", "好 的 开始 输入"]
 )
 def test_wake_phrase_matches_any_segmentation(heard):
-    assert find_phrase(normalize_tokens(heard), phrase_tokens("开始听写")) != -1
+    assert find_phrase(normalize_tokens(heard), phrase_tokens("开始输入")) != -1
 
 
 def test_confidence_follows_the_words_that_carry_the_characters():
     words = [{"word": "好的", "conf": 0.1}, {"word": "开始", "conf": 0.9},
-             {"word": "听写", "conf": 0.7}]
-    tokens = normalize_tokens("好的 开始 听写")
-    needle = phrase_tokens("开始听写")
+             {"word": "输入", "conf": 0.7}]
+    tokens = normalize_tokens("好的 开始 输入")
+    needle = phrase_tokens("开始输入")
     idx = find_phrase(tokens, needle)
     assert mean_confidence(words, idx, len(needle)) == pytest.approx(0.8)
 
 
 def test_text_before_the_stop_phrase_is_kept():
-    needle = phrase_tokens("停止听写")
+    needle = phrase_tokens("停止输入")
     assert TextProcessor("zh").process(
-        remove_phrase_and_after("今天 很 好 停止 听写", needle)
+        remove_phrase_and_after("今天 很 好 停止 输入", needle)
     ) == "今天很好"
-    assert remove_phrase_and_after("停止听写", needle) == ""
+    assert remove_phrase_and_after("停止输入", needle) == ""
 
 
 def test_stop_phrase_said_twice_is_typed_once():
-    needle = phrase_tokens("停止听写")
-    heard = "停止 听写 停止 听写"
+    needle = phrase_tokens("停止输入")
+    heard = "停止 输入 停止 输入"
     assert is_doubled(normalize_tokens(heard), needle)
-    assert fmt(strip_one_repetition(heard, needle)) == "停止听写"
+    assert fmt(strip_one_repetition(heard, needle)) == "停止输入"
 
 
 def test_punctuation_words_are_characters():
@@ -130,7 +130,7 @@ def test_an_older_user_file_receives_the_chinese_block():
     }
     Config._fill_missing_languages(data, template_dirs=(None,))
     zh = data["language_settings"]["zh"]
-    assert zh["voice_commands"]["wake_phrase"] == "开始 听写"
+    assert zh["voice_commands"]["wake_phrase"] == "开始 输入"
     assert zh["typography"]["word_spacing"] is False
     assert {"name": "zh", "path_relative": "vosk-model/vosk-model-small-cn-0.22"} in data[
         "vosk_models"
@@ -163,7 +163,7 @@ def test_wide_characters_count_as_two_columns():
 
 
 def test_a_chinese_help_line_wraps_within_width():
-    line = "  - " + "说开始听写或按下快捷键" * 8
+    line = "  - " + "说开始输入或按下快捷键" * 8
     wrapped = _wrap_help_line(line)
     assert all(_display_width(part) <= 74 for part in wrapped.splitlines())
     assert wrapped.replace("\n", "").replace(" ", "") == line.replace(" ", "")
@@ -178,4 +178,4 @@ def test_delete_word_removes_one_chinese_character():
 def test_the_loaded_template_carries_the_chinese_phrases():
     # Les phrases gardent une espace entre les mots du vocabulaire du modèle :
     # la grammaire restreinte de Vosk les attend ainsi.
-    assert config.language_settings["zh"]["voice_commands"]["stop_phrase"] == "停止 听写"
+    assert config.language_settings["zh"]["voice_commands"]["stop_phrase"] == "停止 输入"

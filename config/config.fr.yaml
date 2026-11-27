@@ -365,8 +365,8 @@ language_settings:
     # Les commandes de ponctuation se comparent caractère par caractère.
     restricted_grammar_in_listening: true
     voice_commands:
-      wake_phrase: "开始 听写"
-      stop_phrase: "停止 听写"
+      wake_phrase: "开始 输入"
+      stop_phrase: "停止 输入"
     punctuation:
       mode: inline            # inline | explicit
       trigger: 标点

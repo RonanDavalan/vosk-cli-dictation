@@ -999,7 +999,7 @@ msgstr "退出听写"
 
 #: tray/vosk_cli_dictation_tray/tray.py:308
 msgid "Launch dictation"
-msgstr "启动听写"
+msgstr "启用语音听写"
 
 #: tray/vosk_cli_dictation_tray/tray.py:314
 msgid "None"

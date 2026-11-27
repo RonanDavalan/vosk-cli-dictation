@@ -309,14 +309,14 @@ class Config:
         "fr": "active dictée",
         "de": "diktat starten",
         "es": "iniciar dictado",
-        "zh": "开始 听写",
+        "zh": "开始 输入",
     }
     _STOP_PHRASE_FALLBACK = {
         "en": "stop dictation",
         "fr": "stop dictée",
         "de": "diktat stoppen",
         "es": "terminar dictado",
-        "zh": "停止 听写",
+        "zh": "停止 输入",
     }
 
     def set_language(self, lang_code: str):

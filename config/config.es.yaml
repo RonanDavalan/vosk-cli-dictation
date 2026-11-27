@@ -374,8 +374,8 @@ language_settings:
     # modelo. Las órdenes de puntuación se comparan carácter a carácter.
     restricted_grammar_in_listening: true
     voice_commands:
-      wake_phrase: "开始 听写"
-      stop_phrase: "停止 听写"
+      wake_phrase: "开始 输入"
+      stop_phrase: "停止 输入"
     punctuation:
       mode: inline            # inline | explicit
       trigger: 标点
