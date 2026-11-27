@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/RonanDavalan/vosk-cli-dictation/blob/main/LICENSE"><img src="https://img.shields.io/badge/Lizenz-MIT-blue.svg" alt="Lizenz: MIT"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Version-v0.6.0--beta-yellow.svg" alt="Version: v0.6.0-beta"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Version-v0.6.1--beta-yellow.svg" alt="Version: v0.6.1-beta"></a>
   <a href="#"><img src="https://img.shields.io/badge/python-3.12+-blue.svg" alt="Python 3.12+"></a>
   <a href="#"><img src="https://img.shields.io/badge/Linux-Debian_%C2%B7_Fedora_%C2%B7_openSUSE_%C2%B7_Arch-blue.svg" alt="Native Pakete für Debian, Fedora, openSUSE und Arch Linux"></a>
   <a href="#"><img src="https://img.shields.io/badge/Beiträge-Willkommen-brightgreen.svg" alt="Beiträge willkommen"></a>
@@ -51,16 +51,16 @@ virtuelle Umgebung anzulegen:
 
 ```bash
 # Debian 12+ und Ableger (Ubuntu 24.04+, Mint 22+...)
-sudo apt install ./vosk-cli-dictation_0.6.0~beta_all.deb
+sudo apt install ./vosk-cli-dictation_0.6.1~beta_all.deb
 
 # Fedora
-sudo dnf install ./vosk-cli-dictation-0.6.0~beta-1.fc44.noarch.rpm
+sudo dnf install ./vosk-cli-dictation-0.6.1~beta-1.fc44.noarch.rpm
 
 # openSUSE (Leap)
-sudo zypper install ./vosk-cli-dictation-0.6.0~beta-1.leap160.noarch.rpm
+sudo zypper install ./vosk-cli-dictation-0.6.1~beta-1.leap160.noarch.rpm
 
 # Arch Linux
-sudo pacman -U ./vosk-cli-dictation-0.6.0_beta-1-any.pkg.tar.zst
+sudo pacman -U ./vosk-cli-dictation-0.6.1_beta-1-any.pkg.tar.zst
 ```
 
 Bei der ersten Konfiguration des Pakets wird eine private virtuelle Umgebung aufgebaut und die Vosk-Engine darin installiert (dieser Schritt braucht Netzwerkzugriff).
@@ -191,7 +191,7 @@ Fehler: `ERR bad-argument` (unbekanntes Argument), `ERR no-model` (für die Anfr
 
 Vosk zerlegt und zeigt den Text weiter beim Sprechen. Bei eingeschalteter Verfeinerung geht jede beendete Äußerung zusätzlich als Audio an `faster-whisper`, dessen Text mit Groß- und Kleinschreibung und Zeichensetzung den von Vosk unmittelbar vor dem Tippen ersetzt. Ein Befehlssatz (Stopp, Aufwecken) wird nie verfeinert; die Äußerungen werden in der Reihenfolge getippt, in der sie gesprochen wurden; und braucht Whisper nach dem Ende der Äußerung länger als `refine.timeout_ms` (2000 ms) oder liefert nichts Brauchbares, wird stattdessen der Text von Vosk getippt. `vosk-cli-dictation --status` (eine zweite Zeile), `--diagnose` und `--info` zählen diese Rückfälle. Solange `refine.engine` auf `none` steht, dem Werkswert, ändert sich nichts.
 
-**Voraussetzung:** `faster-whisper` in der Python-Umgebung des Diktats: Das optionale Paket `vosk-cli-dictation-whisper` in derselben Version wie das Hauptpaket fügt es hinzu (`sudo apt install ./vosk-cli-dictation-whisper_0.6.0~beta_all.deb`; dieselben Dateinamen mit `-whisper` unter Fedora, openSUSE und Arch), oder `pip install faster-whisper` aus einer Git-Kopie. Ohne es graut das Menü des Symbols den Eintrag mit diesem Grund aus, und `--diagnose` sagt es ebenfalls. Die Gewichte werden beim ersten Gebrauch unter `~/.local/share/vosk-cli-dictation/whisper-models` geladen (etwa 75 MB für `tiny`, 1,6 GB für `large-v3-turbo`); das Symbol kündigt den ersten Download an, und währenddessen wird der Text von Vosk getippt.
+**Voraussetzung:** `faster-whisper` in der Python-Umgebung des Diktats: Das optionale Paket `vosk-cli-dictation-whisper` in derselben Version wie das Hauptpaket fügt es hinzu (`sudo apt install ./vosk-cli-dictation-whisper_0.6.1~beta_all.deb`; dieselben Dateinamen mit `-whisper` unter Fedora, openSUSE und Arch), oder `pip install faster-whisper` aus einer Git-Kopie. Ohne es graut das Menü des Symbols den Eintrag mit diesem Grund aus, und `--diagnose` sagt es ebenfalls. Die Gewichte werden beim ersten Gebrauch unter `~/.local/share/vosk-cli-dictation/whisper-models` geladen (etwa 75 MB für `tiny`, 1,6 GB für `large-v3-turbo`); das Symbol kündigt den ersten Download an, und währenddessen wird der Text von Vosk getippt.
 
 ```yaml
 refine:
@@ -235,13 +235,13 @@ Mit den nativen Paketen ist das Symbol ein zweites Paket in derselben Version wi
 
 ```bash
 # Debian 12+, Ubuntu 24.04+, Mint 22+...
-sudo apt install ./vosk-cli-dictation-tray_0.6.0~beta_all.deb
+sudo apt install ./vosk-cli-dictation-tray_0.6.1~beta_all.deb
 # Fedora
-sudo dnf install ./vosk-cli-dictation-tray-0.6.0~beta-1.fc44.noarch.rpm
+sudo dnf install ./vosk-cli-dictation-tray-0.6.1~beta-1.fc44.noarch.rpm
 # openSUSE Leap
-sudo zypper install ./vosk-cli-dictation-tray-0.6.0~beta-1.leap160.noarch.rpm
+sudo zypper install ./vosk-cli-dictation-tray-0.6.1~beta-1.leap160.noarch.rpm
 # Arch Linux
-sudo pacman -U ./vosk-cli-dictation-tray-0.6.0_beta-1-any.pkg.tar.zst
+sudo pacman -U ./vosk-cli-dictation-tray-0.6.1_beta-1-any.pkg.tar.zst
 ```
 
 Ihre Grafikbibliothek PySide6 wird bei der ersten Konfiguration mit `pip` in eine private virtuelle Umgebung installiert (nur dann ist Netzzugriff nötig); das Paket fügt außerdem einen Menüeintrag und einen Systemeintrag für die Anmeldung hinzu („Symbol beim Anmelden starten“ im Menü abzuwählen entfernt ihn für das eigene Konto). Aus einer Git-Kopie:
