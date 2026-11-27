@@ -8,7 +8,7 @@
 import re
 import unicodedata
 from config.config import config
-from src.cjk import IDEOGRAPH, UNSPACED, join_unspaced
+from src.cjk import UNSPACED, join_unspaced
 
 
 def _strip_accents(s: str) -> str:
@@ -218,13 +218,26 @@ class TextProcessor:
 
     def drop_last_word(self, log: str) -> tuple:
         """Retire le dernier mot tapé : (texte restant, nombre de retours
-        arrière). Sans espacement des mots, un idéogramme à la fois."""
-        if not self.word_spacing and IDEOGRAPH.match(log.rstrip()[-1:]):
-            kept = log.rstrip()[:-1]
-            return kept, len(log) - len(kept)
-        parts = log.rstrip().split(" ")
-        word = parts.pop()
-        return " ".join(parts) + (" " if parts else ""), len(word) + 1
+        arrière), le second étant la différence de longueur. Sans espacement
+        des mots, un idéogramme ou un signe pleine chasse à la fois."""
+        stripped = log.rstrip(" ")
+        if not stripped:
+            return "", len(log)
+        if self.word_spacing:
+            kept = stripped[: -len(stripped.split(" ")[-1])]
+        elif UNSPACED.match(stripped[-1]):
+            kept = stripped[:-1]
+        else:
+            start = len(stripped)
+            while start and not (
+                stripped[start - 1] == " " or UNSPACED.match(stripped[start - 1])
+            ):
+                start -= 1
+            kept = stripped[:start]
+        if log == stripped:
+            # Le séparateur qui précédait le mot part avec lui.
+            kept = kept.rstrip(" ")
+        return kept, len(log) - len(kept)
 
     def _lead_separator(self) -> str:
         """Séparateur placé avant un symbole listé dans typography.space_before."""

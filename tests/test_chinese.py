@@ -190,3 +190,12 @@ def test_the_loaded_template_carries_the_chinese_phrases():
     assert (
         config.language_settings["zh"]["voice_commands"]["stop_phrase"] == "停止 输入"
     )
+
+
+def test_delete_word_never_removes_more_than_it_counts():
+    zh = TextProcessor("zh")
+    assert zh.drop_last_word("你好。") == ("你好", 1)
+    assert zh.drop_last_word("我用Vosk") == ("我用", 4)
+    en = TextProcessor("en")
+    assert en.drop_last_word("hello") == ("", 5)
+    assert en.drop_last_word("one two three") == ("one two", 6)
