@@ -239,15 +239,12 @@ def ui_thread(
             print(f"{config.color_warning}{_('Session canceled.')}{config.RESET}")
         elif cmd_name == "delete-word":
             if full_text_log.strip():
-                log_parts = full_text_log.rstrip().split(" ")
-                if log_parts:
-                    word_to_remove = log_parts.pop()
-                    full_text_log = " ".join(log_parts) + (" " if log_parts else "")
-                    for __ in range(len(word_to_remove) + 1):
-                        press_key("BackSpace")
-                    print(
-                        f"{config.color_warning}{_('Last word deleted (simulation).')}{config.RESET}"
-                    )
+                full_text_log, strokes = processor.drop_last_word(full_text_log)
+                for __ in range(strokes):
+                    press_key("BackSpace")
+                print(
+                    f"{config.color_warning}{_('Last word deleted (simulation).')}{config.RESET}"
+                )
             else:
                 print(f"{config.color_warning}{_('No text to modify.')}{config.RESET}")
         elif cmd_name == "nl":

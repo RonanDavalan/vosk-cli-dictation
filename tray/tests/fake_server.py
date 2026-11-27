@@ -24,7 +24,7 @@ class FakeServer:
         self.state = state
         self.lang = "fr"
         self.lang_source = "config"
-        self.langs = ["fr", "en", "de", "es"]
+        self.langs = ["fr", "en", "de", "es", "zh"]
         self.models = [
             {"folder": "vosk-model-small-fr-0.22", "size": "small"},
             {"folder": "vosk-model-fr-0.22", "size": "big"},

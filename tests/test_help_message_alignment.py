@@ -1,6 +1,6 @@
 # Lisibilité de la sortie de démarrage — la colonne de droite du
 # tableau de ponctuation de print_help_message() est alignée sur une seule
-# abscisse dans les quatre langues. Le calcul de largeur ne se fait pas avec
+# abscisse dans les cinq langues. Le calcul de largeur ne se fait pas avec
 # len() (points de code) : un terminal rend « „ » « — » « … » sur deux
 # cellules, ce qui décalerait la seconde colonne en escalier en de/fr.
 
@@ -29,7 +29,7 @@ def _restore_default_language():
     set_ui_language("fr")
 
 
-@pytest.mark.parametrize("lang", ["en", "fr", "de", "es"])
+@pytest.mark.parametrize("lang", ["en", "fr", "de", "es", "zh"])
 def test_no_help_line_exceeds_80_display_columns(lang, capsys):
     config.set_language(lang)
     set_ui_language(lang)
@@ -42,7 +42,7 @@ def test_no_help_line_exceeds_80_display_columns(lang, capsys):
     assert not over, f"{lang}: lignes > 80 colonnes d'affichage: {over}"
 
 
-@pytest.mark.parametrize("lang", ["en", "fr", "de", "es"])
+@pytest.mark.parametrize("lang", ["en", "fr", "de", "es", "zh"])
 def test_punctuation_right_column_is_aligned(lang, capsys):
     config.set_language(lang)
     set_ui_language(lang)

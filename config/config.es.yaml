@@ -2,7 +2,7 @@
 # añade una sección. Solo sirve para avisar si su archivo personal se ha
 # quedado atrás respecto a las opciones disponibles -- nunca se reescribe
 # automáticamente.
-config_version: 3
+config_version: 4
 
 vosk_models:
   - name: "en"
@@ -13,9 +13,11 @@ vosk_models:
     path_relative: "vosk-model/vosk-model-small-de-0.15"
   - name: "es"
     path_relative: "vosk-model/vosk-model-small-es-0.42"
+  - name: "zh"
+    path_relative: "vosk-model/vosk-model-small-cn-0.22"
 
 # Idioma del dictado: "system" sigue el idioma de la sesión (LC_MESSAGES, si no LANG)
-# si hay un modelo instalado para él, si no el inglés; o fr, en, de, es.
+# si hay un modelo instalado para él, si no el inglés; o fr, en, de, es, zh.
 default_model: system
 
 # Socket de control Unix en $XDG_RUNTIME_DIR: permite gobernar una sesión en
@@ -360,6 +362,52 @@ language_settings:
       capitalize_sentence_start: true
       quote_open: "\""
       quote_close: "\""
+    recognition_aliases: {}
+    isolated_aliases: {}
+    custom_vocabulary:
+      "vosk": "Vosk"
+
+  zh:
+    # Chino (mandarín). Vosk entrega las palabras separadas por espacios: se
+    # quitan al escribir (typography.word_spacing). Las frases de activación y
+    # de parada conservan un espacio entre las palabras del vocabulario del
+    # modelo. Las órdenes de puntuación se comparan carácter a carácter.
+    restricted_grammar_in_listening: true
+    voice_commands:
+      wake_phrase: "开始 听写"
+      stop_phrase: "停止 听写"
+    punctuation:
+      mode: inline            # inline | explicit
+      trigger: 标点
+      simple:
+        "逗号": "，"
+        "句号": "。"
+        "顿号": "、"
+      double:
+        "问号": "？"
+        "感叹号": "！"
+        "冒号": "："
+        "分号": "；"
+      layout:
+        "换行": "\n"
+        "另起一段": "\n\n"
+      special:
+        "左括号": "（"
+        "右括号": "）"
+        "左中括号": "【"
+        "右中括号": "】"
+        "破折号": "——"
+        "省略号": "……"
+        "左引号": "“"
+        "右引号": "”"
+    typography:
+      thin_space: false
+      word_spacing: false
+      space_before: []
+      space_after: []
+      capitalize_sentence_start: false
+      quote_open: "“"
+      quote_close: "”"
     recognition_aliases: {}
     isolated_aliases: {}
     custom_vocabulary:

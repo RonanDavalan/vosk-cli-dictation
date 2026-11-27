@@ -48,6 +48,8 @@ def test_translator_falls_back_to_the_source_string():
 def test_system_language(monkeypatch):
     monkeypatch.setenv("LC_ALL", "es_ES.UTF-8")
     assert system_language() == "es"
+    monkeypatch.setenv("LC_ALL", "zh_CN.UTF-8")
+    assert system_language() == "zh"
     monkeypatch.setenv("LC_ALL", "ja_JP.UTF-8")
     assert system_language() == "en"
 
@@ -60,7 +62,8 @@ def test_size_format():
     assert format_size(1523026348, "de") == "1,5 GB"
     assert format_size(1484681703, "es") == "1,5 GB"
     assert format_size(1523026348, "en") == "1.5 GB"
-    assert len(ARCHIVE_BYTES) == 8
+    assert format_size(1358736686, "zh") == "1.4 GB"
+    assert len(ARCHIVE_BYTES) == 10
 
 
 def test_dictation_command_priority(monkeypatch):

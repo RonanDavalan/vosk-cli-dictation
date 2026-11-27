@@ -17,7 +17,7 @@ from src.i18n import get_translation
 
 BASE_URL = "https://alphacephei.com/vosk/models/"
 
-# Le catalogue : huit archives, clé (langue, taille), taille « small » ou
+# Le catalogue : dix archives, clé (langue, taille), taille « small » ou
 # « big » (Apache 2.0, licence vérifiée sur alphacephei.com/vosk/models —
 # redistribution et téléchargement licites). alphacephei.com ne publie aucune
 # somme officielle : SHA256 et taille en octets sont calculés sur l'archive
@@ -47,6 +47,13 @@ CATALOG = {
         "sha256": "09b239888f633ef2f0b4e09736e3d9936acfd810bc65d53fad45261762c6511f",
         "size": 39817833,
     },
+    ("zh", "small"): {
+        "filename": "vosk-model-small-cn-0.22.zip",
+        "folder": "vosk-model-small-cn-0.22",
+        "sha256": "3af8b0e7e0f835ae9d414ce5df580237a3cfb08d586c9fbbb0f7ff29ad5b14ba",
+        "size": 43898754,
+        "checked": "2026-11-27",
+    },
     ("en", "big"): {
         "filename": "vosk-model-en-us-0.22.zip",
         "folder": "vosk-model-en-us-0.22",
@@ -75,11 +82,18 @@ CATALOG = {
         "size": 1484681703,
         "checked": "2026-11-12",
     },
+    ("zh", "big"): {
+        "filename": "vosk-model-cn-0.22.zip",
+        "folder": "vosk-model-cn-0.22",
+        "sha256": "7f5580bf7ca3d9e8ce8be68337378950ed78ef974df7a7d4ead8dbe32bec2fa1",
+        "size": 1358736686,
+        "checked": "2026-11-27",
+    },
 }
 
 SIZES = ("small", "big")
 
-# Vue des quatre petits modèles par langue, clé historique du catalogue.
+# Vue des cinq petits modèles par langue, clé historique du catalogue.
 MODELS = {lang: info for (lang, size), info in CATALOG.items() if size == "small"}
 
 

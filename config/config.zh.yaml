@@ -1,0 +1,410 @@
+# 本文件的结构版本号：新版本每增加一个段落就递增。只用于在你的个人文件
+# 落后于现有选项时给出提示——从不自动改写。
+config_version: 4
+
+vosk_models:
+  - name: "en"
+    path_relative: "vosk-model/vosk-model-small-en-us-0.15"
+  - name: "fr"
+    path_relative: "vosk-model/vosk-model-small-fr-0.22"
+  - name: "de"
+    path_relative: "vosk-model/vosk-model-small-de-0.15"
+  - name: "es"
+    path_relative: "vosk-model/vosk-model-small-es-0.42"
+  - name: "zh"
+    path_relative: "vosk-model/vosk-model-small-cn-0.22"
+
+# 听写语言："system" 跟随会话语言（LC_MESSAGES，其次 LANG），前提是已安装
+# 该语言的模型，否则用英语；也可以写 fr、en、de、es、zh。
+default_model: system
+
+# $XDG_RUNTIME_DIR 中的 Unix 控制套接字：可以通过命令行子命令（--toggle、
+# --sleep、--status……）控制正在运行的会话，并把它们绑定到任意桌面的全局
+# 快捷键上。
+control_socket: true
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  frames_per_buffer: 4096
+  buffer_size: 2048
+  # 音频队列的最大长度，以 buffer_size 个采样为一块。16 块 ≈ 2 秒。
+  # 超出后丢弃最旧的一块。
+  queue_max_chunks: 16
+
+recognition:
+  # 语音口令（唤醒或停止）只有在口令中各词的平均置信度达到此阈值时才生效。
+  # 这是独立于受限语法的一道保护，听写状态下同样起作用。此阈值只约束完整词表
+  # 这条路径：它保护文档（低于阈值的口令被吞掉，不会输入），并作为后备——
+  # 可靠的停止方式见下面的 restricted_stop_in_dictation。
+  # 可按语言覆盖：language_settings.<lang>.confidence_threshold。
+  confidence_threshold: 0.55
+  # 监听状态下只用仅含唤醒词的 Kaldi 受限语法解码：待机 CPU 占用大幅下降，
+  # 代价是唤醒时要重建完整识别器。false 表示监听时也用完整识别器。
+  restricted_grammar_in_listening: true
+  # 听写状态下再启用一个仅限 [stop_phrase, "[unk]"] 的轻量识别器。实验性功能，
+  # 默认关闭：在实际使用中（真人声音、真实麦克风），受限语法会“强行”给出解释，
+  # 可能在句子中途误触发停止。在有防误报验证流程之前，语音停止依靠完整词表
+  # 这条路径（上面的 confidence_threshold）以及对低置信度口令的吞除。
+  # 可按语言覆盖：language_settings.<lang>.restricted_stop_in_dictation。
+  restricted_stop_in_dictation: false
+  # 唤醒（“开始听写”）之后，从进入听写状态起算的一段时间内，音频直接丢弃、
+  # 不解码——唤醒词的尾音和提示音的开头。可按语言覆盖。
+  wake_discard_ms: 300
+  # 听写状态下，Vosk 宣告一句话结束后，需要持续多久才输入文字。太短时，
+  # 完整模型会丢掉短暂停顿后说出的词（“句号”）。0 表示第一次宣告就输入。
+  # 可按语言覆盖。
+  endpoint_hold_ms: 750
+
+interaction:
+  # 听写触发方式：
+  # - toggle（默认）：一个动作开始，另一个动作停止（语音口令、
+  #   --dictation-on/--dictation-off/--finalize）。
+  # - maintenue：按住说话，只要 hotkeys.push_to_talk 按住就持续听写
+  #   （X11/XWayland 下尽力支持，原生 Wayland 下改用通用命令行子命令）。
+  # - silence：按一次开始，识别到至少一个词之后，连续 silence_timeout_ms
+  #   没有任何解码结果时自动结束并完成会话。
+  # 语音停止口令和 --finalize/--cancel 在三种模式下都作为保险保持有效。
+  mode: toggle
+  # 静音模式下自动结束前的静音时长，单位毫秒。可按语言覆盖：
+  # language_settings.<lang>.silence_timeout_ms，写法与
+  # recognition.confidence_threshold 相同。
+  silence_timeout_ms: 700
+
+sleep:
+  # true：休眠时关闭音频流——释放麦克风、指示灯熄灭，唤醒时约 200 毫秒的
+  #       重新打开延迟。
+  # false：只暂停音频流，设备保持打开，唤醒更快。
+  releases_device: true
+
+refine:
+  # 用第二个神经网络对每句话做精修。说话时仍由 Vosk 断句并显示文字；
+  # 一句话结束后，它的音频交给 faster-whisper（在听写环境中执行
+  # "pip install faster-whisper"），其结果（含大小写和标点）在输入前替换
+  # Vosk 的文字。口令（停止、唤醒）从不精修。
+  # none（默认）：不做任何改变；whisper：开启精修。
+  # 在图标菜单或用 "set-refine" 做出的选择会被记住，优先于本文件；
+  # 菜单中的“恢复为配置文件的设置”可清除它。
+  engine: none
+  # auto：有可用 GPU 时用 large-v3-turbo，仅有处理器时不精修（处理器上没有
+  # 哪种规格能在每句 500 毫秒内完成，而 tiny 和 base 会把文字改坏）。
+  # 否则可选 tiny、base、small、medium 或 large-v3-turbo。
+  model: auto
+  # auto：当 CTranslate2 能看到 GPU 且 libcublas.so.12 可加载时用 cuda
+  # （Debian：apt install libcublas12 libcublaslt12），否则用 cpu。
+  # cpu 或 cuda 强制指定；没有 libcublas 时指定 cuda 会被拒绝并给出解决办法。
+  device: auto
+  # auto：cuda 上用 float16，cpu 上用 int8。int8_float16 节省显存。
+  compute_type: auto
+  # 一句话结束后超过这个时间，就原样输入 Vosk 的文字（--status 和 --diagnose
+  # 会统计这类回退次数）。模型权重首次使用时下载到
+  # ~/.local/share/vosk-cli-dictation/whisper-models。
+  timeout_ms: 2000
+
+clipboard:
+  # 粘贴后恢复用户原来的剪贴板。
+  restore: true
+  # 留给目标应用读取剪贴板内容的最长时间（分小段消耗），之后才恢复。
+  # 如果剪贴板已经被别的程序改写，等待提前结束。
+  restore_delay_ms: 400
+  # true：同一会话的各段之间不恢复剪贴板，只在会话结束时（暂停、--finalize、
+  # 休眠、退出）恢复一次原内容。可避免 Wayland 加 GTK 应用下“粘贴出旧内容”
+  # 的竞争问题，代价是听写期间不恢复剪贴板。见故障排除指南。
+  defer_restore: false
+  # 发送 Ctrl+V 之前，等待确认剪贴板确实包含我们文字的最长时间。
+  confirm_timeout_ms: 500
+
+injection:
+  # 默认粘贴组合键，以及当前窗口是终端时使用的变体（按窗口类识别，仅 X11）。
+  paste_combo: "ctrl+v"
+  terminal_paste_combo: "ctrl+shift+v"
+  terminal_window_classes:
+    - "konsole"
+    - "gnome-terminal-server"
+    - "xterm"
+    - "st"
+    - "alacritty"
+    - "kitty"
+    - "foot"
+  # 仅 ydotool 后备路径使用：Linux 物理键码。若确实用到 ydotool 后备且键盘
+  # 不是 QWERTY 布局，请在此覆盖。
+  ydotool_keycodes: {}
+
+# 两个词的触发口令（wake_phrase / stop_phrase），数据驱动的排版规则
+# （typography 段落），出厂别名表只含通用、无争议的修正。针对某一特定文本
+# 语料的修正放在 config.example.yaml，需要时复制并按自己情况修改。
+language_settings:
+  en:
+    # 监听状态下的 Kaldi 受限语法。覆盖本语言的全局键
+    # recognition.restricted_grammar_in_listening。
+    restricted_grammar_in_listening: true
+    voice_commands:
+      wake_phrase: "start dictation"
+      stop_phrase: "stop dictation"
+    punctuation:
+      mode: inline            # inline | explicit
+      trigger: punctuation    # mode == explicit 时使用
+      simple:
+        "comma": ","
+        "period": "."
+      double:
+        "question mark": "?"
+        "exclamation mark": "!"
+        "colon": ":"
+        "semicolon": ";"
+      layout:
+        "new line": "\n"
+        "new paragraph": "\n\n"
+      special:
+        "open parenthesis": "("
+        "close parenthesis": ")"
+        "open bracket": "["
+        "close bracket": "]"
+        "dash": "–"
+        "ellipsis": "…"
+        "open quote": "\""
+        "close quote": "\""
+    typography:
+      thin_space: false
+      space_before: []
+      space_after: [",", ".", ";", ":", "?", "!"]
+      capitalize_sentence_start: true
+      quote_open: "\""
+      quote_close: "\""
+    recognition_aliases: {}
+    isolated_aliases: {}
+    custom_vocabulary:
+      "vosk": "Vosk"
+      "py audio": "PyAudio"
+
+  fr:
+    restricted_grammar_in_listening: true
+    voice_commands:
+      wake_phrase: "active dictée"
+      stop_phrase: "stop dictée"
+    punctuation:
+      mode: inline            # inline | explicit
+      trigger: ponctuation    # mode == explicit 时使用
+      simple:
+        "virgule": ","
+        "point": "."
+      double:
+        "point d'interrogation": "?"
+        "point d'exclamation": "!"
+        "deux points": ":"
+        "point virgule": ";"
+        "point-virgule": ";"
+      layout:
+        "nouvelle ligne": "\n"
+        "à la ligne": "\n"
+        "nouveau paragraphe": "\n\n"
+      special:
+        "ouvrez la parenthèse": "("
+        "fermez la parenthèse": ")"
+        "ouvrez le crochet": "["
+        "fermez le crochet": "]"
+        "tiret": "–"
+        "trois petits points": "…"
+        "ouvrez les guillemets": "« "
+        "fermez les guillemets": "»"
+    typography:
+      thin_space: true
+      space_before: ["?", "!", ":", ";", "»"]
+      space_after: [",", ".", ";", ":", "?", "!"]
+      capitalize_sentence_start: true
+      quote_open: "« "
+      quote_close: "»"
+    recognition_aliases:
+      "fermer la parenthèse": "fermez la parenthèse"
+      "fermer le crochet": "fermez le crochet"
+      "fermer les guillemets": "fermez les guillemets"
+      "de points": "deux points"
+      # 法语模型在实际使用中把 “tiret”（破折号）听成同音词："tirer"、"tirés"、
+      # "tirait"、"tirez"。默认附带这些修正。"trait" 有意不作为标点口令
+      # （“un trait de génie” 必须保持原样）；"tirée" 在实际使用中未观察到，
+      # 保留在 config.example.yaml 中。
+      "tirer": "tiret"
+      "tirés": "tiret"
+      "tirait": "tiret"
+      "tirez": "tiret"
+    # 单独说出的 “point” 会被模型听成 “poids”，“virgule” 会被听成 “gueule”、
+    # “virgile” 或 “un virgule”，“point d'interrogation” 会被听成 “d'interrogation”。
+    # 这些对应只在整句话就是该词时才生效：“le poids” 仍然是 “le poids”。
+    # `isolated_aliases: {}` 可关闭它们。
+    isolated_aliases:
+      "poids": "point"
+      "gueule": "virgule"
+      "virgile": "virgule"
+      "un virgule": "virgule"
+      "d'interrogation": "point d'interrogation"
+    custom_vocabulary:
+      "vosk": "Vosk"
+      "gemini": "Gemini"
+      "ia": "IA"
+
+  de:
+    restricted_grammar_in_listening: true
+    voice_commands:
+      wake_phrase: "diktat starten"
+      stop_phrase: "diktat stoppen"
+    punctuation:
+      mode: inline            # inline | explicit
+      trigger: satzzeichen    # mode == explicit 时使用
+      simple:
+        "komma": ","
+        "punkt": "."
+      double:
+        "fragezeichen": "?"
+        "ausrufezeichen": "!"
+        "doppelpunkt": ":"
+        "semikolon": ";"
+      layout:
+        "neue zeile": "\n"
+        "neuer absatz": "\n\n"
+      special:
+        "klammer auf": "("
+        "klammer zu": ")"
+        "eckige klammer auf": "["
+        "eckige klammer zu": "]"
+        "gedankenstrich": "–"
+        "auslassungspunkte": "…"
+        "anführungszeichen auf": "„"
+        "anführungszeichen zu": "“"
+    typography:
+      # 德语：? ! : ; 前不加空格；引号用 „ … “；只在句首大写
+      # （没有形态分析器，无法区分普通名词）。
+      thin_space: false
+      space_before: []
+      space_after: [",", ".", ";", ":", "?", "!"]
+      capitalize_sentence_start: true
+      quote_open: "„"
+      quote_close: "“"
+    recognition_aliases: {}
+    isolated_aliases: {}
+    custom_vocabulary:
+      "vosk": "Vosk"
+
+  es:
+    # false：在多台测试机器上（x86 工作站、Raspberry Pi 4、低端 x86），
+    # 使用 vosk-model-small-es-0.42 时受限语法解码比完整语法慢约 2 倍。
+    # 本语言在监听时保留完整识别器；唤醒改由带置信度保护的最终结果触发。
+    restricted_grammar_in_listening: false
+    voice_commands:
+      wake_phrase: "iniciar dictado"
+      stop_phrase: "terminar dictado"
+    punctuation:
+      mode: inline            # inline | explicit
+      trigger: puntuación     # mode == explicit 时使用
+      simple:
+        "coma": ","
+        "punto": "."
+      double:
+        "interrogación": "?"
+        "exclamación": "!"
+        "dos puntos": ":"
+        "punto y coma": ";"
+      layout:
+        "nueva línea": "\n"
+        "nuevo párrafo": "\n\n"
+      special:
+        # 西班牙语的开头标点由显式口令给出：不自动插入 ¿ / ¡，
+        # 那需要分析从句的范围。
+        "abrir interrogación": "¿"
+        "abrir exclamación": "¡"
+        "abrir paréntesis": "("
+        "cerrar paréntesis": ")"
+        "abrir corchete": "["
+        "cerrar corchete": "]"
+        "raya": "–"
+        "puntos suspensivos": "…"
+        "abrir comillas": "\""
+        "cerrar comillas": "\""
+    typography:
+      thin_space: false
+      space_before: []
+      space_after: [",", ".", ";", ":", "?", "!"]
+      capitalize_sentence_start: true
+      quote_open: "\""
+      quote_close: "\""
+    recognition_aliases: {}
+    isolated_aliases: {}
+    custom_vocabulary:
+      "vosk": "Vosk"
+
+  zh:
+    # 中文（普通话）。Vosk 输出的词之间带空格：输入时会删除这些空格
+    # （typography.word_spacing）。唤醒词和停止词在模型词表的词之间保留一个空格。
+    # 标点口令按字逐一比较。
+    restricted_grammar_in_listening: true
+    voice_commands:
+      wake_phrase: "开始 听写"
+      stop_phrase: "停止 听写"
+    punctuation:
+      mode: inline            # inline | explicit
+      trigger: 标点
+      simple:
+        "逗号": "，"
+        "句号": "。"
+        "顿号": "、"
+      double:
+        "问号": "？"
+        "感叹号": "！"
+        "冒号": "："
+        "分号": "；"
+      layout:
+        "换行": "\n"
+        "另起一段": "\n\n"
+      special:
+        "左括号": "（"
+        "右括号": "）"
+        "左中括号": "【"
+        "右中括号": "】"
+        "破折号": "——"
+        "省略号": "……"
+        "左引号": "“"
+        "右引号": "”"
+    typography:
+      thin_space: false
+      word_spacing: false
+      space_before: []
+      space_after: []
+      capitalize_sentence_start: false
+      quote_open: "“"
+      quote_close: "”"
+    recognition_aliases: {}
+    isolated_aliases: {}
+    custom_vocabulary:
+      "vosk": "Vosk"
+
+hotkeys:
+  # pynput 监听 X 服务器：在 Wayland 下只能收到经 XWayland 运行的窗口
+  # （大多数 Electron 和旧应用），收不到原生 Wayland 窗口。只要能连到 X 服务器，
+  # 任何会话类型都会启动监听器。设为 false 则从不启动；要通用地控制，请把命令行
+  # 子命令（--toggle / --finalize / --sleep-toggle）绑定到桌面快捷键。
+  pynput_enabled: true
+  # 仅用于 interaction.mode = maintenue：监听按下和松开的单个按键
+  # （不能用组合键——组合键的松开有歧义）。其他模式下无效。
+  push_to_talk: "ctrl_r"
+  toggle_recording:
+    pynput_keys: ["alt_l", "h"]
+    display_name: "[Alt+H]"
+  finalize_session:
+    pynput_keys: ["alt_l", "s"]
+    display_name: "[Alt+S]"
+  sleep_toggle:
+    pynput_keys: ["alt_l", "w"]
+    display_name: "[Alt+W]"
+
+sound_file: "/usr/share/sounds/freedesktop/stereo/audio-volume-change.oga"
+
+# 颜色只用于强调：各节标题和“就绪”横幅。正文（help_text/info）通过 RESET
+# 使用终端的默认颜色，在浅色和深色主题下都清晰可读。BLUE（ANSI 4）禁止用于
+# 正文：在某些主题下难以辨认或偏紫。
+theme:
+  ready_message: "GREEN"
+  help_text: "RESET"
+  help_title: "CYAN"
+  info: "RESET"
+  success: "GREEN"
+  warning: "YELLOW"
+  error: "RED"

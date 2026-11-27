@@ -48,7 +48,7 @@ def test_shipped_defaults():
 
 
 def test_restricted_stop_shipped_off_for_all_languages():
-    for lang in ("en", "fr", "de", "es"):
+    for lang in ("en", "fr", "de", "es", "zh"):
         assert (
             config.recognition_setting("restricted_stop_in_dictation", None, lang)
             is False

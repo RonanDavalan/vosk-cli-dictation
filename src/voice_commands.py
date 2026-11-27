@@ -10,7 +10,9 @@
 import re
 import unicodedata
 
-_PUNCT_STRIP = '.,;:!?()[]«»"„“…'
+from src.cjk import units
+
+_PUNCT_STRIP = '.,;:!?()[]«»"„“”…，。？！、：；（）【】《》'
 
 
 def fold_word(word: str) -> str:
@@ -22,11 +24,11 @@ def fold_word(word: str) -> str:
 
 
 def normalize_tokens(text: str) -> list:
-    """Découpe en tokens comparables : minuscules, ponctuation ASCII retirée,
-    accents ignorés."""
+    """Découpe en tokens comparables : minuscules, ponctuation retirée, accents
+    ignorés, un token par idéogramme (le découpage d'un modèle chinois varie)."""
     text = (text or "").lower()
-    text = re.sub(r"[.,;:!?()\[\]«»\"„“…]", " ", text)
-    return [fold_word(t) for t in text.split()]
+    text = re.sub("[" + re.escape(_PUNCT_STRIP) + "]", " ", text)
+    return [fold_word(t) for t in units(text)]
 
 
 def phrase_tokens(phrase: str) -> list:
@@ -62,7 +64,7 @@ def strip_one_repetition(text: str, needle: list) -> str:
     n = len(needle)
     if n == 0:
         return text
-    words = text.split()
+    words = units(text)
     low = [fold_word(w.strip(_PUNCT_STRIP)) for w in words]
     idx = find_phrase(low, needle + needle)
     if idx == -1:
@@ -76,7 +78,7 @@ def remove_phrase_and_after(text: str, needle: list) -> str:
     n = len(needle)
     if n == 0:
         return text.strip()
-    words = text.split()
+    words = units(text)
     low = [fold_word(w.strip(_PUNCT_STRIP)) for w in words]
     idx = find_phrase(low, needle)
     if idx == -1:
@@ -95,7 +97,12 @@ def mean_confidence(words: list, start_index: int, length: int) -> float:
     """
     if not words:
         return 1.0
-    span = words[start_index : start_index + length]
+    # Un mot de plusieurs idéogrammes compte pour autant de tokens.
+    per_token = []
+    for w in words:
+        word = w.get("word") if isinstance(w, dict) else None
+        per_token.extend([w] * (len(normalize_tokens(word)) if word else 1))
+    span = per_token[start_index : start_index + length]
     confs = [w.get("conf") for w in span if isinstance(w, dict) and "conf" in w]
     confs = [c for c in confs if isinstance(c, (int, float))]
     if not confs:

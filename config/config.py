@@ -20,13 +20,13 @@ class Config:
     """
 
     # Langues pour lesquelles un gabarit config.<lang>.yaml est livré.
-    SUPPORTED_CONFIG_LANGS = ("en", "fr", "de", "es")
+    SUPPORTED_CONFIG_LANGS = ("en", "fr", "de", "es", "zh")
 
     # Incrémenté chaque fois qu'un gabarit livré gagne une section qu'un
     # fichier utilisateur ancien n'aurait pas ; comparé au config_version du
     # fichier utilisateur pour décider si la notice de démarrage se déclenche
     # (voir config_is_outdated).
-    CURRENT_CONFIG_VERSION = 3
+    CURRENT_CONFIG_VERSION = 4
 
     def __init__(self):
         # --- CHARGEMENT DU FICHIER DE CONFIGURATION ---
@@ -40,6 +40,7 @@ class Config:
             self._user_config_path()
         )
         if is_user_file:
+            self._fill_missing_languages(self.data)
             self._fill_isolated_aliases(self.data)
 
         # Initialise les couleurs du thème depuis le fichier de configuration.
@@ -146,6 +147,49 @@ class Config:
 
         return None
 
+    @staticmethod
+    def _template_directory() -> str:
+        """Dossier des gabarits de cette arborescence."""
+        return os.path.dirname(os.path.abspath(__file__))
+
+    @classmethod
+    def _shipped_templates(cls, lang: str, template_dirs):
+        """Gabarits livrés de `lang`, dans l'ordre des dossiers ; `None` désigne
+        ceux de cette arborescence."""
+        for directory in template_dirs:
+            path = os.path.join(
+                directory or cls._template_directory(), f"config.{lang}.yaml"
+            )
+            if os.path.exists(path):
+                with open(path, "r", encoding="utf-8") as f:
+                    yield yaml.safe_load(f) or {}
+
+    @classmethod
+    def _fill_missing_languages(
+        cls, data: dict, template_dirs=("/usr/share/vosk-cli-dictation", None)
+    ) -> None:
+        """Donne au fichier utilisateur le bloc et le modèle d'une langue qu'il
+        ne porte pas : un fichier créé par une version antérieure doit pouvoir
+        dicter dans une langue ajoutée depuis. Ce que l'utilisateur a écrit est
+        gardé ; le fichier n'est jamais réécrit."""
+        settings = data.get("language_settings")
+        if not isinstance(settings, dict):
+            return
+        for lang in cls.SUPPORTED_CONFIG_LANGS:
+            if lang in settings:
+                continue
+            for shipped in cls._shipped_templates(lang, template_dirs):
+                block = (shipped.get("language_settings") or {}).get(lang)
+                if block is None:
+                    continue
+                settings[lang] = block
+                models = data.setdefault("vosk_models", [])
+                if all(m.get("name") != lang for m in models):
+                    models.extend(
+                        m for m in shipped.get("vosk_models", []) if m["name"] == lang
+                    )
+                break
+
     @classmethod
     def _fill_isolated_aliases(
         cls, data: dict, template_dirs=("/usr/share/vosk-cli-dictation", None)
@@ -157,18 +201,12 @@ class Config:
         table écrite par l'utilisateur, même vide, est gardée telle quelle.
         `None` désigne les gabarits de cette arborescence ; le fichier n'est
         jamais réécrit."""
-        bundled = os.path.dirname(os.path.abspath(__file__))
         for lang, settings in (data.get("language_settings") or {}).items():
             if lang not in cls.SUPPORTED_CONFIG_LANGS:
                 continue
             if not isinstance(settings, dict) or "isolated_aliases" in settings:
                 continue
-            for directory in template_dirs:
-                path = os.path.join(directory or bundled, f"config.{lang}.yaml")
-                if not os.path.exists(path):
-                    continue
-                with open(path, "r", encoding="utf-8") as f:
-                    shipped = yaml.safe_load(f) or {}
+            for shipped in cls._shipped_templates(lang, template_dirs):
                 table = (
                     shipped.get("language_settings", {})
                     .get(lang, {})
@@ -271,12 +309,14 @@ class Config:
         "fr": "active dictée",
         "de": "diktat starten",
         "es": "iniciar dictado",
+        "zh": "开始 听写",
     }
     _STOP_PHRASE_FALLBACK = {
         "en": "stop dictation",
         "fr": "stop dictée",
         "de": "diktat stoppen",
         "es": "terminar dictado",
+        "zh": "停止 听写",
     }
 
     def set_language(self, lang_code: str):
@@ -337,6 +377,8 @@ class Config:
         raw = self.language_settings.get(lang_code, {}).get("typography", {})
         return {
             "thin_space": raw.get("thin_space", False),
+            # false : écriture sans espace entre les mots (chinois).
+            "word_spacing": raw.get("word_spacing", True),
             "space_before": list(raw.get("space_before", [])),
             "space_after": list(raw.get("space_after", [",", ".", ";", ":", "?", "!"])),
             "capitalize_sentence_start": raw.get("capitalize_sentence_start", True),

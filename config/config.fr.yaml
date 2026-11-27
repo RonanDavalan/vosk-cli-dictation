@@ -1,7 +1,7 @@
 # Schéma de ce fichier : incrémenté à chaque section ajoutée par une nouvelle
 # version. Sert uniquement à avertir si votre fichier personnel est en retard
 # sur les options disponibles -- jamais réécrit automatiquement.
-config_version: 3
+config_version: 4
 
 vosk_models:
   - name: "en"
@@ -12,9 +12,11 @@ vosk_models:
     path_relative: "vosk-model/vosk-model-small-de-0.15"
   - name: "es"
     path_relative: "vosk-model/vosk-model-small-es-0.42"
+  - name: "zh"
+    path_relative: "vosk-model/vosk-model-small-cn-0.22"
 
 # Langue de la dictée : "system" suit la langue de la session (LC_MESSAGES, sinon LANG)
-# si un modèle de cette langue est installé, sinon l'anglais ; ou fr, en, de, es.
+# si un modèle de cette langue est installé, sinon l'anglais ; ou fr, en, de, es, zh.
 default_model: system
 
 # Socket de contrôle Unix dans $XDG_RUNTIME_DIR : permet de piloter une
@@ -351,6 +353,52 @@ language_settings:
       capitalize_sentence_start: true
       quote_open: "\""
       quote_close: "\""
+    recognition_aliases: {}
+    isolated_aliases: {}
+    custom_vocabulary:
+      "vosk": "Vosk"
+
+  zh:
+    # Chinois (mandarin). Vosk rend les mots séparés par des espaces : la
+    # frappe les retire (typography.word_spacing). Les phrases de réveil et
+    # d'arrêt gardent une espace entre les mots du vocabulaire du modèle.
+    # Les commandes de ponctuation se comparent caractère par caractère.
+    restricted_grammar_in_listening: true
+    voice_commands:
+      wake_phrase: "开始 听写"
+      stop_phrase: "停止 听写"
+    punctuation:
+      mode: inline            # inline | explicit
+      trigger: 标点
+      simple:
+        "逗号": "，"
+        "句号": "。"
+        "顿号": "、"
+      double:
+        "问号": "？"
+        "感叹号": "！"
+        "冒号": "："
+        "分号": "；"
+      layout:
+        "换行": "\n"
+        "另起一段": "\n\n"
+      special:
+        "左括号": "（"
+        "右括号": "）"
+        "左中括号": "【"
+        "右中括号": "】"
+        "破折号": "——"
+        "省略号": "……"
+        "左引号": "“"
+        "右引号": "”"
+    typography:
+      thin_space: false
+      word_spacing: false
+      space_before: []
+      space_after: []
+      capitalize_sentence_start: false
+      quote_open: "“"
+      quote_close: "”"
     recognition_aliases: {}
     isolated_aliases: {}
     custom_vocabulary:

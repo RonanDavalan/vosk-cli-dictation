@@ -1,0 +1,1094 @@
+# Chinese translations for Projet Vosk.
+# Copyright (C) 2026
+# This file is distributed under the same license as the Projet Vosk
+# project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Projet Vosk\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 17:40+0100\n"
+"PO-Revision-Date: 2026-11-27 17:40+0100\n"
+"Last-Translator: Claude\n"
+"Language: zh\n"
+"Language-Team: Chinese (Simplified)\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: src/audio_capture.py:67
+msgid "Critical error during audio initialization:"
+msgstr "音频初始化时发生严重错误："
+
+#: src/audio_capture.py:71
+msgid "TIP: This can happen if no microphone is connected or selected."
+msgstr "提示：未连接或未选择麦克风时可能出现这种情况。"
+
+#: src/audio_capture.py:74
+msgid "Check your system audio settings (e.g., with pavucontrol)."
+msgstr "请检查系统声音设置（例如用 pavucontrol）。"
+
+#: src/audio_capture.py:131
+msgid "Could not reopen the audio device:"
+msgstr "无法重新打开音频设备："
+
+#: src/audio_capture.py:159
+msgid "Recognition is falling behind; dropping audio."
+msgstr "识别跟不上，正在丢弃音频。"
+
+#: src/audio_capture.py:165
+msgid "Audio read error (IOError):"
+msgstr "音频读取错误（IOError）："
+
+#: src/audio_capture.py:172
+msgid "Unexpected error in audio capture:"
+msgstr "音频采集中出现意外错误："
+
+#: src/control_socket.py:82
+msgid ""
+"A desktop shortcut and the program’s own hotkey fired together; the "
+"second one was ignored. Set hotkeys.pynput_enabled to false if the "
+"desktop owns this key."
+msgstr "桌面快捷键与程序自身的热键同时触发；已忽略第二个。如果这个按键归桌面管理，请将 hotkeys.pynput_enabled 设为 false。"
+
+#: src/diagnose.py:25
+msgid "Environment"
+msgstr "环境"
+
+#: src/diagnose.py:27
+msgid "Session type"
+msgstr "会话类型"
+
+#: src/diagnose.py:31
+msgid "Text-injection backend"
+msgstr "文字注入后端"
+
+#: src/diagnose.py:32
+msgid "none"
+msgstr "无"
+
+#: src/diagnose.py:36
+msgid "Tools"
+msgstr "工具"
+
+#: src/diagnose.py:46 src/refine/control.py:273
+msgid "found"
+msgstr "已找到"
+
+#: src/diagnose.py:46
+msgid "missing"
+msgstr "缺失"
+
+#: src/diagnose.py:53
+#, python-brace-format
+msgid "Access to {path}"
+msgstr "访问 {path}"
+
+#: src/diagnose.py:54
+msgid "no rw access (add your user to the 'input' group)"
+msgstr "没有读写权限（请把你的用户加入 'input' 组）"
+
+#: src/diagnose.py:58
+msgid "Models"
+msgstr "模型"
+
+#: src/diagnose.py:62 src/diagnose.py:78
+msgid "not found"
+msgstr "未找到"
+
+#: src/diagnose.py:65
+msgid "Selected values (value, origin)"
+msgstr "选定的值（值，来源）"
+
+#: src/diagnose.py:69 tray/vosk_cli_dictation_tray/tray.py:190
+msgid "Language"
+msgstr "语言"
+
+#: src/diagnose.py:72 src/diagnose.py:77
+#: tray/vosk_cli_dictation_tray/tray.py:204
+msgid "Model"
+msgstr "模型"
+
+#: src/diagnose.py:80
+msgid "Selection file"
+msgstr "选择记录文件"
+
+#: src/diagnose.py:83 tray/vosk_cli_dictation_tray/tray.py:289
+msgid "Refinement"
+msgstr "精修"
+
+#: src/diagnose.py:90
+msgid "Audio input"
+msgstr "音频输入"
+
+#: src/diagnose.py:110 src/diagnose.py:114
+msgid "Open an input stream"
+msgstr "打开输入流"
+
+#: src/diagnose.py:120
+msgid "Clipboard"
+msgstr "剪贴板"
+
+#: src/diagnose.py:130 src/diagnose.py:135
+msgid "Read / write round-trip"
+msgstr "读写往返"
+
+#: src/diagnose.py:131
+msgid "failed (install wl-clipboard or xclip)"
+msgstr "失败（请安装 wl-clipboard 或 xclip）"
+
+#: src/diagnose.py:138
+msgid "Interaction mode"
+msgstr "交互模式"
+
+#: src/diagnose.py:140
+msgid "Active mode"
+msgstr "当前模式"
+
+#: src/diagnose.py:143
+msgid "Silence timeout"
+msgstr "静音超时"
+
+#: src/diagnose.py:147
+msgid "Push-to-talk key"
+msgstr "按住说话键"
+
+#: src/diagnose.py:148
+msgid "not set"
+msgstr "未设置"
+
+#: src/diagnose.py:152
+msgid "Control socket"
+msgstr "控制套接字"
+
+#: src/diagnose.py:157
+msgid "Socket path"
+msgstr "套接字路径"
+
+#: src/diagnose.py:158
+msgid "Session running"
+msgstr "会话运行中"
+
+#: src/diagnose.py:158
+msgid "yes"
+msgstr "是"
+
+#: src/diagnose.py:158
+msgid "no"
+msgstr "否"
+
+#: src/diagnose.py:172
+msgid "Refinement counters"
+msgstr "精修计数"
+
+#: src/diagnose.py:174
+#, python-brace-format
+msgid ""
+"{done} refined, {timeout} too slow, {error} errors, {rejected} rejected, "
+"{skipped} commands, {ms} ms on average"
+msgstr ""
+"{done} 句已精修，{timeout} 句超时，{error} 个错误，{rejected} 句被拒绝，{skipped} 个口令，平均 "
+"{ms} 毫秒"
+
+#: src/diagnose.py:186
+msgid "Runtime dir writable"
+msgstr "运行时目录可写"
+
+#: src/diagnose.py:189 src/main.py:649
+#, python-brace-format
+msgid "Config file in use: {path}"
+msgstr "使用的配置文件：{path}"
+
+#: src/diagnose.py:195
+msgid "All checks passed."
+msgstr "所有检查通过。"
+
+#: src/diagnose.py:195
+msgid "Some checks failed (see !! above)."
+msgstr "部分检查未通过（见上面的 !!）。"
+
+#: src/engine_switch.py:186 src/recognition.py:208
+msgid "Attempting to load model:"
+msgstr "正在尝试加载模型："
+
+#: src/engine_switch.py:196
+#, python-brace-format
+msgid "Model change failed, keeping the current model: {error}"
+msgstr "更换模型失败，保留当前模型：{error}"
+
+#: src/engine_switch.py:230
+#, python-brace-format
+msgid "Model switched: {model_name}"
+msgstr "已切换模型：{model_name}"
+
+#: src/i18n.py:48
+msgid "i18n"
+msgstr "i18n"
+
+#: src/i18n.py:48
+msgid "UI Language set to"
+msgstr "界面语言设为"
+
+#: src/keyboard_listener.py:44
+msgid ""
+"Global hotkeys via pynput are disabled on this session; use the CLI "
+"subcommands bound to your desktop shortcuts."
+msgstr "本会话中已禁用基于 pynput 的全局热键；请将命令行子命令绑定到桌面快捷键。"
+
+#: src/keyboard_listener.py:53 src/keyboard_listener.py:64
+#: src/keyboard_listener.py:156
+msgid ""
+"Global hotkeys via pynput are not available on this session; use the CLI "
+"subcommands bound to your desktop shortcuts."
+msgstr "本会话中无法使用基于 pynput 的全局热键；请将命令行子命令绑定到桌面快捷键。"
+
+#: src/keyboard_listener.py:74
+msgid ""
+"Global hotkeys via pynput only reach windows running through XWayland; "
+"bind the CLI subcommands to your desktop shortcuts for native Wayland "
+"windows."
+msgstr "基于 pynput 的全局热键只能到达经 XWayland 运行的窗口；对原生 Wayland 窗口，请将命令行子命令绑定到桌面快捷键。"
+
+#: src/keyboard_listener.py:92 src/recognition.py:391 src/recognition.py:419
+msgid "Control queue full; the UI thread is not responding."
+msgstr "控制队列已满；界面线程没有响应。"
+
+#: src/keyboard_listener.py:174
+msgid ""
+"interaction.mode is \"maintenue\" but hotkeys.push_to_talk is missing or "
+"invalid; push-to-talk disabled."
+msgstr "interaction.mode 为 \"maintenue\"，但 hotkeys.push_to_talk 缺失或无效；已禁用按住说话。"
+
+#: src/keyboard_listener.py:197
+msgid "Push-to-talk listener could not start:"
+msgstr "无法启动按住说话监听器："
+
+#: src/main.py:90
+#, python-brace-format
+msgid ""
+"Refinement: {engine} ({device}), {done} refined, {fallbacks} fell back to"
+" Vosk ({timeout} too slow), {skipped} commands left as heard, {ms} ms on "
+"average"
+msgstr ""
+"精修：{engine}（{device}），{done} 句已精修，{fallbacks} 句回退到 Vosk（其中 {timeout} "
+"句超时），{skipped} 个口令保持原样，平均 {ms} 毫秒"
+
+#: src/main.py:177
+#, python-brace-format
+msgid "  - Hold [{key}] to dictate; release to stop and copy."
+msgstr "  - 按住 [{key}] 听写；松开即停止并复制。"
+
+#: src/main.py:181
+#, python-brace-format
+msgid ""
+"  - Say '{stop_phrase}' or run 'vosk-cli-dictation --finalize' to stop "
+"early."
+msgstr "  - 说“{stop_phrase}”或运行 'vosk-cli-dictation --finalize' 可提前停止。"
+
+#: src/main.py:184 src/main.py:199 src/main.py:211
+msgid ""
+"  - Hotkeys reach the focused window and miss native-Wayland windows; use"
+" --finalize."
+msgstr "  - 热键只到达当前焦点窗口，收不到原生 Wayland 窗口；请用 --finalize。"
+
+#: src/main.py:190
+#, python-brace-format
+msgid "  - Say '{wake_phrase}' or press {hotkey} to start."
+msgstr "  - 说“{wake_phrase}”或按 {hotkey} 开始。"
+
+#: src/main.py:194
+#, python-brace-format
+msgid ""
+"  - Stops and copies on its own after {timeout_ms} ms of silence, or say "
+"'{stop_phrase}' / press {hotkey} / run 'vosk-cli-dictation --finalize' to"
+" stop early."
+msgstr ""
+"  - 静音 {timeout_ms} 毫秒后自动停止并复制，也可说“{stop_phrase}”、按 {hotkey} 或运行 'vosk-"
+"cli-dictation --finalize' 提前停止。"
+
+#: src/main.py:204
+#, python-brace-format
+msgid "  - Say '{wake_phrase}' or press {hotkey} to start/stop."
+msgstr "  - 说“{wake_phrase}”或按 {hotkey} 开始/停止。"
+
+#: src/main.py:208
+#, python-brace-format
+msgid ""
+"  - Say '{stop_phrase}', press {hotkey}, or run 'vosk-cli-dictation "
+"--finalize' to stop and copy."
+msgstr "  - 说“{stop_phrase}”、按 {hotkey} 或运行 'vosk-cli-dictation --finalize' 停止并复制。"
+
+#: src/main.py:218
+#, python-brace-format
+msgid ""
+"\n"
+"{style}  Manual commands:{reset}"
+msgstr ""
+"\n"
+"{style}  手动命令：{reset}"
+
+#: src/main.py:223
+msgid "  - '/cancel', '/delete-word', '/nl'"
+msgstr "  - '/cancel'、'/delete-word'、'/nl'"
+
+#: src/main.py:229
+#, python-brace-format
+msgid ""
+"\n"
+"{style}  Punctuation commands:{reset}"
+msgstr ""
+"\n"
+"{style}  标点口令：{reset}"
+
+#: src/main.py:266
+msgid "Press Ctrl+C to exit the program."
+msgstr "按 Ctrl+C 退出程序。"
+
+#: src/main.py:288
+msgid ""
+"\n"
+"Program stopped cleanly."
+msgstr ""
+"\n"
+"程序已正常停止。"
+
+#: src/main.py:333
+msgid "A Vosk-based command-line dictation tool."
+msgstr "基于 Vosk 的命令行听写工具。"
+
+#: src/main.py:340
+msgid "Force the interface and model language."
+msgstr "强制指定界面语言和模型语言。"
+
+#: src/main.py:346
+msgid "print the version and exit"
+msgstr "显示版本号并退出"
+
+#: src/main.py:348
+msgid "control an already running session"
+msgstr "控制已在运行的会话"
+
+#: src/main.py:349
+msgid "toggle dictation on/off"
+msgstr "开启/关闭听写"
+
+#: src/main.py:350
+msgid "start dictation"
+msgstr "开始听写"
+
+#: src/main.py:352
+msgid "stop dictation, keep listening"
+msgstr "停止听写，继续监听"
+
+#: src/main.py:357
+msgid "finalize the session and copy the text"
+msgstr "结束会话并复制文字"
+
+#: src/main.py:360
+msgid "discard the current session buffer"
+msgstr "丢弃当前会话缓冲区"
+
+#: src/main.py:365
+msgid "enter deep sleep (release the microphone)"
+msgstr "进入深度休眠（释放麦克风）"
+
+#: src/main.py:367
+msgid "leave deep sleep"
+msgstr "退出深度休眠"
+
+#: src/main.py:368
+msgid "toggle deep sleep"
+msgstr "切换深度休眠"
+
+#: src/main.py:369
+msgid "print the current state"
+msgstr "显示当前状态"
+
+#: src/main.py:370
+msgid "stop the running session"
+msgstr "停止正在运行的会话"
+
+#: src/main.py:374
+msgid "print the full state of the running session as one JSON line"
+msgstr "以一行 JSON 输出正在运行的会话的完整状态"
+
+#: src/main.py:377
+msgid "check the environment and exit"
+msgstr "检查环境并退出"
+
+#: src/main.py:385
+msgid "download the model for LANG (or the current language) and exit"
+msgstr "下载 LANG（或当前语言）的模型并退出"
+
+#: src/main.py:391
+msgid "with --download-model: small (default) or big (full) model"
+msgstr "配合 --download-model：small（默认）或 big（完整）模型"
+
+#: src/main.py:411
+msgid "The dictation is starting; try again once the model is loaded."
+msgstr "听写正在启动；请在模型加载完成后再试。"
+
+#: src/main.py:417
+msgid "No running vosk-cli-dictation session."
+msgstr "没有正在运行的 vosk-cli-dictation 会话。"
+
+#: src/main.py:438
+msgid "A vosk-cli-dictation session is already running (see --status)."
+msgstr "已有一个 vosk-cli-dictation 会话在运行（见 --status）。"
+
+#: src/main.py:443
+msgid "Checking external dependencies..."
+msgstr "正在检查外部依赖……"
+
+#: src/main.py:446
+msgid "No text-injection backend available for this session."
+msgstr "本会话没有可用的文字注入后端。"
+
+#: src/main.py:451
+msgid ""
+"Install 'wtype' + 'wl-clipboard' (Wayland) or 'xdotool' (X11); 'ydotool' "
+"also works."
+msgstr "请安装 'wtype' 和 'wl-clipboard'（Wayland）或 'xdotool'（X11）；'ydotool' 也可用。"
+
+#: src/main.py:459
+msgid ""
+"On a Wayland session, 'xdotool' only types into XWayland windows; install"
+" 'ydotool' or 'wtype' for native Wayland windows."
+msgstr ""
+"在 Wayland 会话中，'xdotool' 只能向 XWayland 窗口输入；对原生 Wayland 窗口请安装 'ydotool' 或 "
+"'wtype'。"
+
+#: src/main.py:465
+msgid "'paplay' not found. Sound notifications will be disabled."
+msgstr "未找到 'paplay'。将禁用提示音。"
+
+#: src/main.py:468
+msgid "Dependencies checked."
+msgstr "依赖检查完成。"
+
+#: src/main.py:471
+#, python-brace-format
+msgid "Attempting to load model for language: {lang}"
+msgstr "正在尝试加载语言模型：{lang}"
+
+#: src/main.py:481
+#, python-brace-format
+msgid "Failed. Attempting to load default model: {model_name}"
+msgstr "失败。正在尝试加载默认模型：{model_name}"
+
+#: src/main.py:491
+#, python-brace-format
+msgid ""
+"No speech recognition model could be loaded. Download the small model for"
+" '{lang}' now? [y/N] "
+msgstr "无法加载任何语音识别模型。现在下载 '{lang}' 的小模型吗？[y/N] "
+
+#: src/main.py:502
+msgid "No speech recognition model could be loaded."
+msgstr "无法加载任何语音识别模型。"
+
+#: src/main.py:506
+#, python-brace-format
+msgid "Run 'vosk-cli-dictation --download-model {lang}' to download one."
+msgstr "运行 'vosk-cli-dictation --download-model {lang}' 下载一个。"
+
+#: src/main.py:511
+msgid "Please check the model paths and integrity in your config.yaml file."
+msgstr "请检查 config.yaml 中的模型路径和模型是否完整。"
+
+#: src/main.py:617
+#, python-brace-format
+msgid "Control socket: {path}"
+msgstr "控制套接字：{path}"
+
+#: src/main.py:623
+#, python-brace-format
+msgid "Could not open the control socket ({err}); CLI subcommands disabled."
+msgstr "无法打开控制套接字（{err}）；命令行子命令已禁用。"
+
+#: src/main.py:647
+#, python-brace-format
+msgid "Model directory: {path}"
+msgstr "模型目录：{path}"
+
+#: src/main.py:656
+#, python-brace-format
+msgid ""
+"Your config.yaml predates newer options (schema {current}); see the "
+"manual for what changed. File: {path}"
+msgstr "你的 config.yaml 早于较新的选项（结构版本 {current}）；变化内容见手册。文件：{path}"
+
+#: src/main.py:661
+#, python-brace-format
+msgid "The script is ready. Current model: {model_name}"
+msgstr "脚本已就绪。当前模型：{model_name}"
+
+#: src/main.py:676
+#, python-brace-format
+msgid "The {name} thread stopped; ending the session."
+msgstr "{name} 线程已停止；会话结束。"
+
+#: src/main.py:689
+msgid "Control queue full; command ignored."
+msgstr "控制队列已满；命令被忽略。"
+
+#: src/main.py:696
+msgid ""
+"\n"
+"Stop request received. Shutting down..."
+msgstr ""
+"\n"
+"收到停止请求。正在关闭……"
+
+#: src/model_download.py:127
+#, python-brace-format
+msgid "No download available for language: {lang}"
+msgstr "该语言没有可下载的模型：{lang}"
+
+#: src/model_download.py:128
+#, python-brace-format
+msgid "Available languages: {langs}"
+msgstr "可用语言：{langs}"
+
+#: src/model_download.py:134
+#, python-brace-format
+msgid "Model already installed: {path}"
+msgstr "模型已安装：{path}"
+
+#: src/model_download.py:139
+#, python-brace-format
+msgid "Downloading {url} ({size:.0f} MB)..."
+msgstr "正在下载 {url}（{size:.0f} MB）……"
+
+#: src/model_download.py:148
+#, python-brace-format
+msgid ""
+"Not enough disk space in {path}: {free:.0f} MB free, {needed:.0f} MB "
+"needed."
+msgstr "{path} 磁盘空间不足：剩余 {free:.0f} MB，需要 {needed:.0f} MB。"
+
+#: src/model_download.py:160
+#, python-brace-format
+msgid "Download failed: {error}"
+msgstr "下载失败：{error}"
+
+#: src/model_download.py:168
+msgid "Checksum mismatch; the download was discarded."
+msgstr "校验和不匹配；已丢弃下载的文件。"
+
+#: src/model_download.py:176
+msgid "Unexpected archive layout; aborting."
+msgstr "压缩包结构异常；已中止。"
+
+#: src/model_download.py:180
+#, python-brace-format
+msgid "Model installed: {path}"
+msgstr "模型已安装：{path}"
+
+#: src/recognition.py:140
+msgid "Text queue full; the UI thread is not consuming. Dropping a result."
+msgstr "文字队列已满；界面线程没有取走结果。丢弃一条结果。"
+
+#: src/recognition.py:181
+msgid "No model found for"
+msgstr "未找到模型"
+
+#: src/recognition.py:183
+msgid "Searched:"
+msgstr "已搜索："
+
+#: src/recognition.py:187
+msgid "Download Vosk models from:"
+msgstr "Vosk 模型下载地址："
+
+#: src/recognition.py:190
+msgid "Or run:"
+msgstr "或运行："
+
+#: src/recognition.py:199
+msgid "Error: Model folder not found:"
+msgstr "错误：未找到模型文件夹："
+
+#: src/recognition.py:202
+msgid "Please check your config.yaml and ensure the model is unzipped."
+msgstr "请检查 config.yaml，并确认模型已解压。"
+
+#: src/recognition.py:213
+msgid "Model loaded successfully:"
+msgstr "模型加载成功："
+
+#: src/recognition.py:217
+#, python-brace-format
+msgid "Fatal error while loading model '{model_name}': {error}"
+msgstr "加载模型 '{model_name}' 时发生致命错误：{error}"
+
+#: src/recognition.py:301 src/recognition.py:576
+msgid "[In progress]"
+msgstr "[识别中]"
+
+#: src/recognition.py:666 src/recognition.py:847
+msgid "Recognition error on a frame (recovering):"
+msgstr "某帧识别出错（正在恢复）："
+
+#: src/recognition.py:708
+#, python-brace-format
+msgid "Decoding is slower than real time (RTF {rtf}); latency may drift."
+msgstr "解码速度慢于实时（RTF {rtf}）；延迟可能增大。"
+
+#: src/recognition.py:838
+msgid "Malformed decoder output captured:"
+msgstr "已记录解码器的异常输出："
+
+#: src/recognition.py:854
+msgid ""
+"The recognition engine is not recovering; ending the session. Please "
+"restart the tool."
+msgstr "识别引擎无法恢复；会话结束。请重新启动本工具。"
+
+#: src/system_control.py:152
+#, python-brace-format
+msgid "'{tool}' timed out; falling back."
+msgstr "'{tool}' 超时；改用后备方式。"
+
+#: src/system_control.py:486
+msgid "Clipboard holds non-text content; it will not be restored."
+msgstr "剪贴板中是非文本内容；不会恢复。"
+
+#: src/system_control.py:489
+msgid "Could not write to the clipboard."
+msgstr "无法写入剪贴板。"
+
+#: src/system_control.py:493
+msgid "Clipboard did not take the text in time; skipping paste."
+msgstr "剪贴板未及时接收文字；跳过粘贴。"
+
+#: src/ui.py:116
+msgid "Waking from sleep; recording started."
+msgstr "从休眠中唤醒；开始录音。"
+
+#: src/ui.py:119
+msgid "Recording started."
+msgstr "开始录音。"
+
+#: src/ui.py:132
+msgid "Recording paused."
+msgstr "录音已暂停。"
+
+#: src/ui.py:163
+msgid "Clipboard unavailable — session text below:"
+msgstr "剪贴板不可用——本次会话文字如下："
+
+#: src/ui.py:167
+msgid "Recording finished. Text copied."
+msgstr "录音结束。文字已复制。"
+
+#: src/ui.py:169
+msgid "Recording finished. Clipboard unavailable — text printed above."
+msgstr "录音结束。剪贴板不可用——文字已在上方打印。"
+
+#: src/ui.py:185
+msgid "Sleep mode disabled — listening resumed."
+msgstr "深度休眠已关闭——恢复监听。"
+
+#: src/ui.py:201
+msgid "Sleep mode enabled — the microphone is released."
+msgstr "深度休眠已开启——麦克风已释放。"
+
+#: src/ui.py:217
+msgid "Microphone asleep — Alt+W or --wake to resume."
+msgstr "麦克风休眠中——按 Alt+W 或用 --wake 恢复。"
+
+#: src/ui.py:239
+msgid "Session canceled."
+msgstr "会话已取消。"
+
+#: src/ui.py:246
+msgid "Last word deleted (simulation)."
+msgstr "已删除最后一个词（模拟）。"
+
+#: src/ui.py:249
+msgid "No text to modify."
+msgstr "没有可修改的文字。"
+
+#: src/ui.py:259
+msgid "New paragraph inserted."
+msgstr "已插入新段落。"
+
+#: src/ui.py:265
+msgid "New paragraph added to buffer."
+msgstr "新段落已加入缓冲区。"
+
+#: src/ui.py:269
+msgid "Unknown command:"
+msgstr "未知命令："
+
+#: src/ui.py:281
+msgid ""
+"Heard the stop phrase but confidence was low. Repeat it, or use the stop "
+"hotkey / --finalize."
+msgstr "听到了停止口令，但置信度偏低。请重复一次，或使用停止热键 / --finalize。"
+
+#: src/ui.py:301
+msgid "Warning: typing failed; the text stays in the session buffer."
+msgstr "警告：输入失败；文字保留在会话缓冲区中。"
+
+#: src/ui.py:306
+msgid "Typed:"
+msgstr "已输入："
+
+#: src/ui.py:306
+msgid "[Degraded Mode] Added:"
+msgstr "[降级模式] 已添加："
+
+#: src/ui.py:434
+msgid "Stopping user interface..."
+msgstr "正在停止用户界面……"
+
+#: src/refine/control.py:59
+msgid ""
+"faster-whisper is not installed in this dictation (pip install faster-"
+"whisper)"
+msgstr "本听写环境未安装 faster-whisper（pip install faster-whisper）"
+
+#: src/refine/control.py:62
+msgid "device: cuda is set but no GPU is detected; use device: auto or cpu"
+msgstr "设置了 device: cuda，但未检测到 GPU；请用 device: auto 或 cpu"
+
+#: src/refine/control.py:65
+#, python-brace-format
+msgid ""
+"device: cuda is set but {lib} cannot be loaded; install it ({remedy}) or "
+"use device: cpu"
+msgstr "设置了 device: cuda，但无法加载 {lib}；请安装它（{remedy}）或改用 device: cpu"
+
+#: src/refine/control.py:68
+#, python-brace-format
+msgid "unknown Whisper size: {size}"
+msgstr "未知的 Whisper 规格：{size}"
+
+#: src/refine/control.py:70
+#, python-brace-format
+msgid "cannot load the Whisper model ({detail})"
+msgstr "无法加载 Whisper 模型（{detail}）"
+
+#: src/refine/control.py:78
+msgid ""
+"Refinement is off: no Whisper size keeps up on a processor. Choose one in"
+" refine.model or in the icon menu."
+msgstr "精修已关闭：处理器上没有任何 Whisper 规格跟得上。请在 refine.model 或图标菜单中选择一个。"
+
+#: src/refine/control.py:80
+msgid "refine.model is not a known Whisper size; refinement is off."
+msgstr "refine.model 不是已知的 Whisper 规格；精修已关闭。"
+
+#: src/refine/control.py:113
+#, python-brace-format
+msgid "Refinement failed, typing the Vosk text: {error}"
+msgstr "精修失败，输入 Vosk 的文字：{error}"
+
+#: src/refine/control.py:179
+#, python-brace-format
+msgid "Downloading the Whisper {size} model (first use, kept in {path})..."
+msgstr "正在下载 Whisper {size} 模型（首次使用，保存在 {path}）……"
+
+#: src/refine/control.py:185
+#, python-brace-format
+msgid "Loading the Whisper {size} model..."
+msgstr "正在加载 Whisper {size} 模型……"
+
+#: src/refine/control.py:196
+#, python-brace-format
+msgid "Refinement change failed, keeping the current setting: {error}"
+msgstr "更改精修设置失败，保留当前设置：{error}"
+
+#: src/refine/control.py:206
+#, python-brace-format
+msgid "Refinement ready: {spec} on {device}."
+msgstr "精修就绪：{spec}，运行于 {device}。"
+
+#: src/refine/control.py:212
+#, python-brace-format
+msgid ""
+"A GPU is present but {lib} cannot be loaded; using the processor "
+"({remedy})."
+msgstr "检测到 GPU，但无法加载 {lib}；改用处理器（{remedy}）。"
+
+#: src/refine/control.py:257
+msgid "Engine"
+msgstr "引擎"
+
+#: src/refine/control.py:259
+msgid "Note"
+msgstr "备注"
+
+#: src/refine/control.py:267
+msgid "missing (pip install faster-whisper)"
+msgstr "缺失（pip install faster-whisper）"
+
+#: src/refine/control.py:269
+msgid "not installed (optional)"
+msgstr "未安装（可选）"
+
+#: src/refine/control.py:280
+#, python-brace-format
+msgid "GPU present but {lib} cannot be loaded ({remedy})"
+msgstr "检测到 GPU，但无法加载 {lib}（{remedy}）"
+
+#: src/refine/control.py:283
+msgid "no GPU detected"
+msgstr "未检测到 GPU"
+
+#: src/refine/control.py:284
+msgid "Hardware"
+msgstr "硬件"
+
+#: src/refine/control.py:289
+msgid "Models directory"
+msgstr "模型目录"
+
+#: src/refine/control.py:291
+msgid "no model yet"
+msgstr "尚无模型"
+
+#: src/refine/control.py:295
+msgid "Typing delay limit"
+msgstr "输入延迟上限"
+
+#: tray/vosk_cli_dictation_tray/app.py:50
+msgid "The icon is already running."
+msgstr "图标已在运行。"
+
+#: tray/vosk_cli_dictation_tray/app.py:57
+msgid ""
+"No notification area found. On GNOME, enable the 'AppIndicator and "
+"KStatusNotifierItem Support' extension; desktop shortcuts on the control "
+"socket keep working."
+msgstr ""
+"找不到通知区域。在 GNOME 上请启用 'AppIndicator and KStatusNotifierItem Support' "
+"扩展；绑定到控制套接字的桌面快捷键仍然可用。"
+
+#: tray/vosk_cli_dictation_tray/tray.py:118
+msgid "French"
+msgstr "法语"
+
+#: tray/vosk_cli_dictation_tray/tray.py:119
+msgid "English"
+msgstr "英语"
+
+#: tray/vosk_cli_dictation_tray/tray.py:120
+msgid "German"
+msgstr "德语"
+
+#: tray/vosk_cli_dictation_tray/tray.py:121
+msgid "Spanish"
+msgstr "西班牙语"
+
+#: tray/vosk_cli_dictation_tray/tray.py:122
+msgid "Chinese"
+msgstr "中文"
+
+#: tray/vosk_cli_dictation_tray/tray.py:128
+msgid "Dictating"
+msgstr "听写中"
+
+#: tray/vosk_cli_dictation_tray/tray.py:129
+msgid "Listening"
+msgstr "监听中"
+
+#: tray/vosk_cli_dictation_tray/tray.py:130
+msgid "Deep sleep"
+msgstr "深度休眠"
+
+#: tray/vosk_cli_dictation_tray/tray.py:143
+msgid "Vosk full"
+msgstr "Vosk 完整模型"
+
+#: tray/vosk_cli_dictation_tray/tray.py:143
+msgid "Vosk light"
+msgstr "Vosk 轻量模型"
+
+#: tray/vosk_cli_dictation_tray/tray.py:153
+msgid "The dictation is not answering yet"
+msgstr "听写程序尚未响应"
+
+#: tray/vosk_cli_dictation_tray/tray.py:154
+msgid "Dictation not running"
+msgstr "听写未运行"
+
+#: tray/vosk_cli_dictation_tray/tray.py:166
+#, python-brace-format
+msgid "to download, {size}"
+msgstr "需下载，{size}"
+
+#: tray/vosk_cli_dictation_tray/tray.py:168
+msgid "to download"
+msgstr "需下载"
+
+#: tray/vosk_cli_dictation_tray/tray.py:174
+#, python-brace-format
+msgid "Memory after loading: about {size}"
+msgstr "加载后内存占用：约 {size}"
+
+#: tray/vosk_cli_dictation_tray/tray.py:180
+#, python-brace-format
+msgid "Memory after loading: more than {size}, not advised under 8 GB of memory"
+msgstr "加载后内存占用：超过 {size}，内存不足 8 GB 时不建议使用"
+
+#: tray/vosk_cli_dictation_tray/tray.py:192
+#, python-brace-format
+msgid "Follow the system ({language})"
+msgstr "跟随系统（{language}）"
+
+#: tray/vosk_cli_dictation_tray/tray.py:207
+msgid "Light model"
+msgstr "轻量模型"
+
+#: tray/vosk_cli_dictation_tray/tray.py:207
+msgid "Full model"
+msgstr "完整模型"
+
+#: tray/vosk_cli_dictation_tray/tray.py:215
+msgid "Revert to the configuration"
+msgstr "恢复为配置文件的设置"
+
+#: tray/vosk_cli_dictation_tray/tray.py:216
+msgid "Launch the icon at login"
+msgstr "登录时启动图标"
+
+#: tray/vosk_cli_dictation_tray/tray.py:217
+msgid "Quit the icon"
+msgstr "退出图标"
+
+#: tray/vosk_cli_dictation_tray/tray.py:243
+msgid "Loading model…"
+msgstr "正在加载模型……"
+
+#: tray/vosk_cli_dictation_tray/tray.py:255
+msgid "Turn dictation off"
+msgstr "关闭听写"
+
+#: tray/vosk_cli_dictation_tray/tray.py:255
+msgid "Turn dictation on"
+msgstr "开启听写"
+
+#: tray/vosk_cli_dictation_tray/tray.py:258
+msgid "Leave deep sleep"
+msgstr "退出深度休眠"
+
+#: tray/vosk_cli_dictation_tray/tray.py:258
+msgid "Enter deep sleep"
+msgstr "进入深度休眠"
+
+#: tray/vosk_cli_dictation_tray/tray.py:260
+msgid "Finish and copy the text"
+msgstr "结束并复制文字"
+
+#: tray/vosk_cli_dictation_tray/tray.py:261
+msgid "Cancel the session"
+msgstr "取消会话"
+
+#: tray/vosk_cli_dictation_tray/tray.py:298
+msgid "Correction"
+msgstr "纠错"
+
+#: tray/vosk_cli_dictation_tray/tray.py:306
+msgid "Quit dictation"
+msgstr "退出听写"
+
+#: tray/vosk_cli_dictation_tray/tray.py:308
+msgid "Launch dictation"
+msgstr "启动听写"
+
+#: tray/vosk_cli_dictation_tray/tray.py:314
+msgid "None"
+msgstr "无"
+
+#: tray/vosk_cli_dictation_tray/tray.py:340
+msgid "not available in this dictation"
+msgstr "本听写版本不支持"
+
+#: tray/vosk_cli_dictation_tray/tray.py:371
+#, python-brace-format
+msgid "Dictation error: {error}"
+msgstr "听写错误：{error}"
+
+#: tray/vosk_cli_dictation_tray/tray.py:385
+#, python-brace-format
+msgid ""
+"Downloading the Whisper {size} model (first use, this can take a few "
+"minutes)..."
+msgstr "正在下载 Whisper {size} 模型（首次使用，可能需要几分钟）……"
+
+#: tray/vosk_cli_dictation_tray/tray.py:390
+#, python-brace-format
+msgid "The Whisper {size} model is ready."
+msgstr "Whisper {size} 模型已就绪。"
+
+#: tray/vosk_cli_dictation_tray/tray.py:445
+msgid "The dictation does not answer."
+msgstr "听写程序没有响应。"
+
+#: tray/vosk_cli_dictation_tray/tray.py:449
+msgid "A model is loading, try again in a moment."
+msgstr "模型正在加载，请稍后再试。"
+
+#: tray/vosk_cli_dictation_tray/tray.py:450
+msgid "No model is installed for this choice."
+msgstr "该选择没有已安装的模型。"
+
+#: tray/vosk_cli_dictation_tray/tray.py:451
+msgid "This choice is not available in this dictation."
+msgstr "本听写版本不支持该选择。"
+
+#: tray/vosk_cli_dictation_tray/tray.py:454
+#, python-brace-format
+msgid "The dictation refused the request ({reason})."
+msgstr "听写程序拒绝了请求（{reason}）。"
+
+#: tray/vosk_cli_dictation_tray/tray.py:467
+msgid ""
+"The dictation is already running; wait for it to answer, or quit it from "
+"the menu."
+msgstr "听写已在运行；请等待它响应，或从菜单退出。"
+
+#: tray/vosk_cli_dictation_tray/tray.py:473
+#: tray/vosk_cli_dictation_tray/tray.py:489
+msgid "The dictation program was not found."
+msgstr "找不到听写程序。"
+
+#: tray/vosk_cli_dictation_tray/tray.py:479
+#, python-brace-format
+msgid "Could not launch the dictation: {error}"
+msgstr "无法启动听写：{error}"
+
+#: tray/vosk_cli_dictation_tray/tray.py:485
+msgid "A model download is already running."
+msgstr "已有一个模型下载正在进行。"
+
+#: tray/vosk_cli_dictation_tray/tray.py:514
+#, python-brace-format
+msgid "Downloading the model ({size}, {language})…"
+msgstr "正在下载模型（{size}，{language}）……"
+
+#: tray/vosk_cli_dictation_tray/tray.py:515
+#: tray/vosk_cli_dictation_tray/tray.py:529
+msgid "full"
+msgstr "完整"
+
+#: tray/vosk_cli_dictation_tray/tray.py:515
+#: tray/vosk_cli_dictation_tray/tray.py:529
+msgid "light"
+msgstr "轻量"
+
+#: tray/vosk_cli_dictation_tray/tray.py:528
+#, python-brace-format
+msgid "Model download finished ({size}, {language})."
+msgstr "模型下载完成（{size}，{language}）。"
+
+#: tray/vosk_cli_dictation_tray/tray.py:535
+#, python-brace-format
+msgid "Model download failed (see {log})."
+msgstr "模型下载失败（见 {log}）。"
+

@@ -1,4 +1,4 @@
-# Chargement réel des modèles des quatre langues et construction de la
+# Chargement réel des modèles des cinq langues et construction de la
 # grammaire restreinte avec le vrai vocabulaire.
 #
 # Ces tests exigent les modèles Vosk sur disque. Ils se sautent proprement
@@ -12,7 +12,7 @@ import pytest
 from config.config import config
 from src.recognition import load_model, build_recognizer, MODE_LISTENING, MODE_FULL
 
-LANGS = ["en", "fr", "de", "es"]
+LANGS = ["en", "fr", "de", "es", "zh"]
 
 
 def _model_present(lang):

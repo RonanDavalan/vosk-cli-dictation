@@ -1,4 +1,4 @@
-# Catalogue de src/model_download.py : huit archives, empreintes et option --model-size.
+# Catalogue de src/model_download.py : dix archives, empreintes et option --model-size.
 
 import hashlib
 import re
@@ -9,10 +9,10 @@ import pytest
 import src.model_download as md
 
 
-def test_catalog_has_eight_entries_four_languages_two_sizes():
-    assert len(md.CATALOG) == 8
+def test_catalog_has_ten_entries_five_languages_two_sizes():
+    assert len(md.CATALOG) == 10
     assert set(md.CATALOG) == {
-        (lang, s) for lang in ("en", "fr", "de", "es") for s in ("small", "big")
+        (lang, s) for lang in ("en", "fr", "de", "es", "zh") for s in ("small", "big")
     }
 
 
@@ -27,8 +27,8 @@ def test_each_entry_is_complete(key):
         assert info["size"] > 1_000_000_000
 
 
-def test_models_view_keeps_the_four_small_ones():
-    assert set(md.MODELS) == {"en", "fr", "de", "es"}
+def test_models_view_keeps_the_five_small_ones():
+    assert set(md.MODELS) == {"en", "fr", "de", "es", "zh"}
     assert md.MODELS["fr"]["folder"] == "vosk-model-small-fr-0.22"
 
 

@@ -33,7 +33,7 @@ def test_numero_de_version_bien_forme():
     assert re.fullmatch(r"\d+\.\d+\.\d+(-(alpha|beta))?", __version__)
 
 
-@pytest.mark.parametrize("lang", ["en", "fr", "de", "es"])
+@pytest.mark.parametrize("lang", ["en", "fr", "de", "es", "zh"])
 def test_aide_de_l_option_dans_chaque_langue(lang):
     r = _lancer("--lang", lang, "--help")
     assert r.returncode == 0

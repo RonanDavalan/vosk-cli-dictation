@@ -13,6 +13,7 @@ import threading
 import queue
 import atexit
 import argparse
+import re
 import select
 import signal
 import textwrap
@@ -25,6 +26,7 @@ sys.path.insert(0, PROJECT_ROOT)
 # recherche, nécessaire pour lancer le script depuis un clone.
 from config.config import config  # noqa: E402
 from config.selection import load_selection  # noqa: E402
+from src.cjk import is_wide  # noqa: E402
 from src.i18n import set_ui_language, get_translation  # noqa: E402
 from src.version import __version__  # noqa: E402
 from src.system_control import (  # noqa: E402
@@ -114,8 +116,24 @@ _WIDE_GLYPHS = set("„“”‘’«»—–…¡¿")
 
 
 def _display_width(text):
-    """Largeur d'affichage de `text` en cellules de terminal (voir _WIDE_GLYPHS)."""
-    return sum(2 if ch in _WIDE_GLYPHS else 1 for ch in text)
+    """Largeur d'affichage de `text` en cellules de terminal (voir _WIDE_GLYPHS ;
+    les idéogrammes et les signes pleine chasse en occupent deux)."""
+    return sum(2 if ch in _WIDE_GLYPHS or is_wide(ch) else 1 for ch in text)
+
+
+def _wrap_wide(text, width, indent):
+    """Repli d'une ligne en chinois, qui se coupe entre deux idéogrammes sans
+    commencer une ligne par un signe fermant."""
+    lines, line = [], ""
+    for unit in re.findall(r"\s+|[!-~]+|.", text):
+        closing = unit in "，。、；：？！）”》】"
+        if line.strip() and not closing and _display_width(line + unit) > width:
+            lines.append(line.rstrip())
+            line = indent
+            unit = unit.lstrip()
+        line += unit
+    lines.append(line.rstrip())
+    return "\n".join(lines)
 
 
 def _wrap_help_line(text, width=74):
@@ -123,6 +141,8 @@ def _wrap_help_line(text, width=74):
     80 colonnes, les lignes de continuation alignées sous le texte de la puce.
     `width` reste sous 80 pour absorber les glyphes larges que `textwrap` compte
     pour un (les chevrons « » des libellés fr/de)."""
+    if any(is_wide(ch) for ch in text):
+        return _wrap_wide(text, width, "    ")
     return textwrap.fill(
         text,
         width=width,

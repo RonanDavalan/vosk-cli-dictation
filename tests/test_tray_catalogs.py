@@ -1,4 +1,4 @@
-# Les libellés du programme de l'icône (tray/) sont dans les quatre catalogues
+# Les libellés du programme de l'icône (tray/) sont dans les cinq catalogues
 # compilés, et sa table de tailles suit le catalogue de modèles.
 
 import ast
@@ -39,7 +39,7 @@ def test_the_tray_has_translatable_strings():
     assert len(tray_msgids()) >= 40
 
 
-@pytest.mark.parametrize("lang", ["en", "fr", "de", "es"])
+@pytest.mark.parametrize("lang", ["en", "fr", "de", "es", "zh"])
 def test_every_tray_string_is_translated_in_the_compiled_catalog(lang):
     catalog = gettext.translation(
         "messages", localedir=str(ROOT / "locales"), languages=[lang]

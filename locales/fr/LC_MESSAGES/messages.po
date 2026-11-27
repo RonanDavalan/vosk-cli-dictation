@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Projet Vosk\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 01:04+0100\n"
+"POT-Creation-Date: 2026-11-27 17:40+0100\n"
 "PO-Revision-Date: 2026-09-04 23:16+0200\n"
 "Last-Translator: Ron & Claude\n"
 "Language: fr\n"
@@ -18,37 +18,37 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: src/audio_capture.py:61
+#: src/audio_capture.py:67
 msgid "Critical error during audio initialization:"
 msgstr "Erreur critique lors de l'initialisation audio :"
 
-#: src/audio_capture.py:63
+#: src/audio_capture.py:71
 msgid "TIP: This can happen if no microphone is connected or selected."
 msgstr ""
 "ASTUCE : cela peut arriver si aucun microphone n'est connecté ou "
 "sélectionné."
 
-#: src/audio_capture.py:64
+#: src/audio_capture.py:74
 msgid "Check your system audio settings (e.g., with pavucontrol)."
 msgstr "Vérifiez les paramètres audio du système (par ex. avec pavucontrol)."
 
-#: src/audio_capture.py:118
+#: src/audio_capture.py:131
 msgid "Could not reopen the audio device:"
 msgstr "Impossible de rouvrir le périphérique audio :"
 
-#: src/audio_capture.py:144
+#: src/audio_capture.py:159
 msgid "Recognition is falling behind; dropping audio."
 msgstr "La reconnaissance prend du retard ; audio abandonné."
 
-#: src/audio_capture.py:148
+#: src/audio_capture.py:165
 msgid "Audio read error (IOError):"
 msgstr "Erreur de lecture audio (IOError) :"
 
-#: src/audio_capture.py:153
+#: src/audio_capture.py:172
 msgid "Unexpected error in audio capture:"
 msgstr "Erreur inattendue dans la capture audio :"
 
-#: src/control_socket.py:68
+#: src/control_socket.py:82
 msgid ""
 "A desktop shortcut and the program’s own hotkey fired together; the "
 "second one was ignored. Set hotkeys.pynput_enabled to false if the "
@@ -58,139 +58,139 @@ msgstr ""
 "; le second a été ignoré. Mettez hotkeys.pynput_enabled à false si le "
 "bureau possède cette touche."
 
-#: src/diagnose.py:24
+#: src/diagnose.py:25
 msgid "Environment"
 msgstr "Environnement"
 
-#: src/diagnose.py:26
+#: src/diagnose.py:27
 msgid "Session type"
 msgstr "Type de session"
 
-#: src/diagnose.py:28
+#: src/diagnose.py:31
 msgid "Text-injection backend"
 msgstr "Moteur d'injection de texte"
 
-#: src/diagnose.py:28
+#: src/diagnose.py:32
 msgid "none"
 msgstr "aucun"
 
-#: src/diagnose.py:31
+#: src/diagnose.py:36
 msgid "Tools"
 msgstr "Outils"
 
-#: src/diagnose.py:38 src/refine/control.py:240
+#: src/diagnose.py:46 src/refine/control.py:273
 msgid "found"
 msgstr "trouvé"
 
-#: src/diagnose.py:38
+#: src/diagnose.py:46
 msgid "missing"
 msgstr "manquant"
 
-#: src/diagnose.py:43
+#: src/diagnose.py:53
 #, python-brace-format
 msgid "Access to {path}"
 msgstr "Accès à {path}"
 
-#: src/diagnose.py:44
+#: src/diagnose.py:54
 msgid "no rw access (add your user to the 'input' group)"
 msgstr ""
 "pas d'accès en lecture/écriture (ajoutez votre utilisateur au groupe « "
 "input »)"
 
-#: src/diagnose.py:47
+#: src/diagnose.py:58
 msgid "Models"
 msgstr "Modèles"
 
-#: src/diagnose.py:51 src/diagnose.py:64
+#: src/diagnose.py:62 src/diagnose.py:78
 msgid "not found"
 msgstr "introuvable"
 
-#: src/diagnose.py:54
+#: src/diagnose.py:65
 msgid "Selected values (value, origin)"
 msgstr "Valeurs retenues (valeur, origine)"
 
-#: src/diagnose.py:57 tray/vosk_cli_dictation_tray/tray.py:152
+#: src/diagnose.py:69 tray/vosk_cli_dictation_tray/tray.py:190
 msgid "Language"
 msgstr "Langue"
 
-#: src/diagnose.py:60 src/diagnose.py:63
-#: tray/vosk_cli_dictation_tray/tray.py:162
+#: src/diagnose.py:72 src/diagnose.py:77
+#: tray/vosk_cli_dictation_tray/tray.py:204
 msgid "Model"
 msgstr "Modèle"
 
-#: src/diagnose.py:65
+#: src/diagnose.py:80
 msgid "Selection file"
 msgstr "Fichier de sélection"
 
-#: src/diagnose.py:68 tray/vosk_cli_dictation_tray/tray.py:233
+#: src/diagnose.py:83 tray/vosk_cli_dictation_tray/tray.py:289
 msgid "Refinement"
 msgstr "Finition"
 
-#: src/diagnose.py:74
+#: src/diagnose.py:90
 msgid "Audio input"
 msgstr "Entrée audio"
 
-#: src/diagnose.py:91 src/diagnose.py:93
+#: src/diagnose.py:110 src/diagnose.py:114
 msgid "Open an input stream"
 msgstr "Ouvrir un flux d'entrée"
 
-#: src/diagnose.py:98
+#: src/diagnose.py:120
 msgid "Clipboard"
 msgstr "Presse-papiers"
 
-#: src/diagnose.py:106 src/diagnose.py:110
+#: src/diagnose.py:130 src/diagnose.py:135
 msgid "Read / write round-trip"
 msgstr "Aller-retour lecture / écriture"
 
-#: src/diagnose.py:107
+#: src/diagnose.py:131
 msgid "failed (install wl-clipboard or xclip)"
 msgstr "échec (installez wl-clipboard ou xclip)"
 
-#: src/diagnose.py:113
+#: src/diagnose.py:138
 msgid "Interaction mode"
 msgstr "Mode d'interaction"
 
-#: src/diagnose.py:115
+#: src/diagnose.py:140
 msgid "Active mode"
 msgstr "Mode actif"
 
-#: src/diagnose.py:118
+#: src/diagnose.py:143
 msgid "Silence timeout"
 msgstr "Délai de silence"
 
-#: src/diagnose.py:120
+#: src/diagnose.py:147
 msgid "Push-to-talk key"
 msgstr "Touche appui-maintenu"
 
-#: src/diagnose.py:120
+#: src/diagnose.py:148
 msgid "not set"
 msgstr "non définie"
 
-#: src/diagnose.py:123
+#: src/diagnose.py:152
 msgid "Control socket"
 msgstr "Socket de contrôle"
 
-#: src/diagnose.py:127
+#: src/diagnose.py:157
 msgid "Socket path"
 msgstr "Chemin de la socket"
 
-#: src/diagnose.py:128
+#: src/diagnose.py:158
 msgid "Session running"
 msgstr "Session en cours"
 
-#: src/diagnose.py:128
+#: src/diagnose.py:158
 msgid "yes"
 msgstr "oui"
 
-#: src/diagnose.py:128
+#: src/diagnose.py:158
 msgid "no"
 msgstr "non"
 
-#: src/diagnose.py:139
+#: src/diagnose.py:172
 msgid "Refinement counters"
 msgstr "Compteurs de finition"
 
-#: src/diagnose.py:140
+#: src/diagnose.py:174
 #, python-brace-format
 msgid ""
 "{done} refined, {timeout} too slow, {error} errors, {rejected} rejected, "
@@ -199,46 +199,46 @@ msgstr ""
 "{done} affinés, {timeout} trop lents, {error} erreurs, {rejected} "
 "rejetés, {skipped} commandes, {ms} ms en moyenne"
 
-#: src/diagnose.py:146
+#: src/diagnose.py:186
 msgid "Runtime dir writable"
 msgstr "Répertoire d'exécution accessible en écriture"
 
-#: src/diagnose.py:149 src/main.py:412
+#: src/diagnose.py:189 src/main.py:649
 #, python-brace-format
 msgid "Config file in use: {path}"
 msgstr "Fichier de configuration utilisé : {path}"
 
-#: src/diagnose.py:154
+#: src/diagnose.py:195
 msgid "All checks passed."
 msgstr "Toutes les vérifications ont réussi."
 
-#: src/diagnose.py:154
+#: src/diagnose.py:195
 msgid "Some checks failed (see !! above)."
 msgstr "Certaines vérifications ont échoué (voir !! ci-dessus)."
 
-#: src/engine_switch.py:158 src/recognition.py:157
+#: src/engine_switch.py:186 src/recognition.py:208
 msgid "Attempting to load model:"
 msgstr "Tentative de chargement du modèle :"
 
-#: src/engine_switch.py:166
+#: src/engine_switch.py:196
 #, python-brace-format
 msgid "Model change failed, keeping the current model: {error}"
 msgstr "Échec du changement de modèle, le modèle actuel est conservé : {error}"
 
-#: src/engine_switch.py:196
+#: src/engine_switch.py:230
 #, python-brace-format
 msgid "Model switched: {model_name}"
 msgstr "Modèle changé : {model_name}"
 
-#: src/i18n.py:42
+#: src/i18n.py:48
 msgid "i18n"
 msgstr "i18n"
 
-#: src/i18n.py:42
+#: src/i18n.py:48
 msgid "UI Language set to"
 msgstr "Langue de l'interface définie sur"
 
-#: src/keyboard_listener.py:39
+#: src/keyboard_listener.py:44
 msgid ""
 "Global hotkeys via pynput are disabled on this session; use the CLI "
 "subcommands bound to your desktop shortcuts."
@@ -246,8 +246,8 @@ msgstr ""
 "Les raccourcis globaux via pynput sont désactivés sur cette session ; "
 "utilisez les sous-commandes CLI liées à vos raccourcis de bureau."
 
-#: src/keyboard_listener.py:44 src/keyboard_listener.py:51
-#: src/keyboard_listener.py:129
+#: src/keyboard_listener.py:53 src/keyboard_listener.py:64
+#: src/keyboard_listener.py:156
 msgid ""
 "Global hotkeys via pynput are not available on this session; use the CLI "
 "subcommands bound to your desktop shortcuts."
@@ -256,7 +256,7 @@ msgstr ""
 "session ; utilisez les sous-commandes CLI liées à vos raccourcis de "
 "bureau."
 
-#: src/keyboard_listener.py:57
+#: src/keyboard_listener.py:74
 msgid ""
 "Global hotkeys via pynput only reach windows running through XWayland; "
 "bind the CLI subcommands to your desktop shortcuts for native Wayland "
@@ -266,11 +266,11 @@ msgstr ""
 "par XWayland ; liez les sous-commandes CLI à vos raccourcis de bureau "
 "pour les fenêtres Wayland natives."
 
-#: src/keyboard_listener.py:72 src/recognition.py:311 src/recognition.py:336
+#: src/keyboard_listener.py:92 src/recognition.py:391 src/recognition.py:419
 msgid "Control queue full; the UI thread is not responding."
 msgstr "File de contrôle pleine ; le thread d'interface ne répond pas."
 
-#: src/keyboard_listener.py:143
+#: src/keyboard_listener.py:174
 msgid ""
 "interaction.mode is \"maintenue\" but hotkeys.push_to_talk is missing or "
 "invalid; push-to-talk disabled."
@@ -278,11 +278,11 @@ msgstr ""
 "interaction.mode vaut « maintenue » mais hotkeys.push_to_talk est absente"
 " ou invalide ; appui maintenu désactivé."
 
-#: src/keyboard_listener.py:164
+#: src/keyboard_listener.py:197
 msgid "Push-to-talk listener could not start:"
 msgstr "Le listener d'appui maintenu n'a pas pu démarrer :"
 
-#: src/main.py:57
+#: src/main.py:90
 #, python-brace-format
 msgid ""
 "Refinement: {engine} ({device}), {done} refined, {fallbacks} fell back to"
@@ -293,14 +293,14 @@ msgstr ""
 "repris tels que Vosk les a entendus ({timeout} trop lents), {skipped} "
 "commandes laissées telles quelles, {ms} ms en moyenne"
 
-#: src/main.py:112
+#: src/main.py:177
 #, python-brace-format
 msgid "  - Hold [{key}] to dictate; release to stop and copy."
 msgstr ""
 "  - Maintenez [{key}] enfoncée pour dicter ; relâchez pour arrêter et "
 "copier."
 
-#: src/main.py:113
+#: src/main.py:181
 #, python-brace-format
 msgid ""
 "  - Say '{stop_phrase}' or run 'vosk-cli-dictation --finalize' to stop "
@@ -309,7 +309,7 @@ msgstr ""
 "  - Dites « {stop_phrase} » ou lancez « vosk-cli-dictation --finalize » "
 "pour arrêter plus tôt."
 
-#: src/main.py:114 src/main.py:121 src/main.py:127
+#: src/main.py:184 src/main.py:199 src/main.py:211
 msgid ""
 "  - Hotkeys reach the focused window and miss native-Wayland windows; use"
 " --finalize."
@@ -317,12 +317,12 @@ msgstr ""
 "  - Les raccourcis atteignent la fenêtre active et manquent les fenêtres "
 "Wayland natives ; utilisez --finalize."
 
-#: src/main.py:119
+#: src/main.py:190
 #, python-brace-format
 msgid "  - Say '{wake_phrase}' or press {hotkey} to start."
 msgstr "  - Dites « {wake_phrase} » ou appuyez sur {hotkey} pour démarrer."
 
-#: src/main.py:120
+#: src/main.py:194
 #, python-brace-format
 msgid ""
 "  - Stops and copies on its own after {timeout_ms} ms of silence, or say "
@@ -333,12 +333,12 @@ msgstr ""
 " « {stop_phrase} » / appuyez sur {hotkey} / lancez « vosk-cli-dictation "
 "--finalize » pour arrêter plus tôt."
 
-#: src/main.py:125
+#: src/main.py:204
 #, python-brace-format
 msgid "  - Say '{wake_phrase}' or press {hotkey} to start/stop."
 msgstr "  - Dites « {wake_phrase} » ou appuyez sur {hotkey} pour démarrer/arrêter."
 
-#: src/main.py:126
+#: src/main.py:208
 #, python-brace-format
 msgid ""
 "  - Say '{stop_phrase}', press {hotkey}, or run 'vosk-cli-dictation "
@@ -347,7 +347,7 @@ msgstr ""
 "  - Dites « {stop_phrase} », appuyez sur {hotkey}, ou lancez « vosk-cli-"
 "dictation --finalize » pour arrêter et copier."
 
-#: src/main.py:132
+#: src/main.py:218
 #, python-brace-format
 msgid ""
 "\n"
@@ -356,11 +356,11 @@ msgstr ""
 "\n"
 "{style}  Commandes manuelles :{reset}"
 
-#: src/main.py:133
+#: src/main.py:223
 msgid "  - '/cancel', '/delete-word', '/nl'"
 msgstr "  - '/cancel', '/delete-word', '/nl'"
 
-#: src/main.py:138
+#: src/main.py:229
 #, python-brace-format
 msgid ""
 "\n"
@@ -369,11 +369,11 @@ msgstr ""
 "\n"
 "{style}  Commandes de ponctuation :{reset}"
 
-#: src/main.py:171
+#: src/main.py:266
 msgid "Press Ctrl+C to exit the program."
 msgstr "Appuyez sur Ctrl+C pour quitter le programme."
 
-#: src/main.py:193
+#: src/main.py:288
 msgid ""
 "\n"
 "Program stopped cleanly."
@@ -381,99 +381,99 @@ msgstr ""
 "\n"
 "Programme arrêté proprement."
 
-#: src/main.py:231
+#: src/main.py:333
 msgid "A Vosk-based command-line dictation tool."
 msgstr "Outil de dictée en ligne de commande basé sur Vosk."
 
-#: src/main.py:232
+#: src/main.py:340
 msgid "Force the interface and model language."
 msgstr "Forcer la langue de l'interface et du modèle."
 
-#: src/main.py:234
+#: src/main.py:346
 msgid "print the version and exit"
 msgstr "afficher la version et quitter"
 
-#: src/main.py:235
+#: src/main.py:348
 msgid "control an already running session"
 msgstr "contrôler une session déjà en cours"
 
-#: src/main.py:236
+#: src/main.py:349
 msgid "toggle dictation on/off"
 msgstr "basculer la dictée activée/désactivée"
 
-#: src/main.py:237
+#: src/main.py:350
 msgid "start dictation"
 msgstr "démarrer la dictée"
 
-#: src/main.py:238
+#: src/main.py:352
 msgid "stop dictation, keep listening"
 msgstr "arrêter la dictée, continuer à écouter"
 
-#: src/main.py:239
+#: src/main.py:357
 msgid "finalize the session and copy the text"
 msgstr "finaliser la session et copier le texte"
 
-#: src/main.py:240
+#: src/main.py:360
 msgid "discard the current session buffer"
 msgstr "annuler le tampon de la session en cours"
 
-#: src/main.py:241
+#: src/main.py:365
 msgid "enter deep sleep (release the microphone)"
 msgstr "entrer en veille prolongée (libérer le microphone)"
 
-#: src/main.py:242
+#: src/main.py:367
 msgid "leave deep sleep"
 msgstr "sortir de la veille prolongée"
 
-#: src/main.py:243
+#: src/main.py:368
 msgid "toggle deep sleep"
 msgstr "basculer la veille prolongée"
 
-#: src/main.py:244
+#: src/main.py:369
 msgid "print the current state"
 msgstr "afficher l'état actuel"
 
-#: src/main.py:245
+#: src/main.py:370
 msgid "stop the running session"
 msgstr "arrêter la session en cours"
 
-#: src/main.py:246
+#: src/main.py:374
 msgid "print the full state of the running session as one JSON line"
 msgstr "affiche tout l'état de la session en cours sur une ligne JSON"
 
-#: src/main.py:247
+#: src/main.py:377
 msgid "check the environment and exit"
 msgstr "vérifier l'environnement et quitter"
 
-#: src/main.py:249
+#: src/main.py:385
 msgid "download the model for LANG (or the current language) and exit"
 msgstr "télécharge le modèle pour LANG (ou la langue courante) puis quitte"
 
-#: src/main.py:251
+#: src/main.py:391
 msgid "with --download-model: small (default) or big (full) model"
 msgstr "avec --download-model : modèle small (par défaut) ou big (complet)"
 
-#: src/main.py:267
+#: src/main.py:411
 msgid "The dictation is starting; try again once the model is loaded."
 msgstr "La dictée démarre ; réessayez quand le modèle sera chargé."
 
-#: src/main.py:270
+#: src/main.py:417
 msgid "No running vosk-cli-dictation session."
 msgstr "Aucune session vosk-cli-dictation en cours."
 
-#: src/main.py:289
+#: src/main.py:438
 msgid "A vosk-cli-dictation session is already running (see --status)."
 msgstr "Une session vosk-cli-dictation est déjà en cours (voir --status)."
 
-#: src/main.py:292
+#: src/main.py:443
 msgid "Checking external dependencies..."
 msgstr "Vérification des dépendances externes..."
 
-#: src/main.py:294
+#: src/main.py:446
 msgid "No text-injection backend available for this session."
 msgstr "Aucun moteur d'injection de texte disponible pour cette session."
 
-#: src/main.py:295
+#: src/main.py:451
 msgid ""
 "Install 'wtype' + 'wl-clipboard' (Wayland) or 'xdotool' (X11); 'ydotool' "
 "also works."
@@ -481,7 +481,7 @@ msgstr ""
 "Installez 'wtype' + 'wl-clipboard' (Wayland) ou 'xdotool' (X11) ; "
 "'ydotool' fonctionne aussi."
 
-#: src/main.py:298
+#: src/main.py:459
 msgid ""
 "On a Wayland session, 'xdotool' only types into XWayland windows; install"
 " 'ydotool' or 'wtype' for native Wayland windows."
@@ -490,25 +490,25 @@ msgstr ""
 "XWayland ; installez « ydotool » ou « wtype » pour les fenêtres Wayland "
 "natives."
 
-#: src/main.py:300
+#: src/main.py:465
 msgid "'paplay' not found. Sound notifications will be disabled."
 msgstr "'paplay' non trouvé. Les notifications sonores seront désactivées."
 
-#: src/main.py:301
+#: src/main.py:468
 msgid "Dependencies checked."
 msgstr "Dépendances vérifiées."
 
-#: src/main.py:303
+#: src/main.py:471
 #, python-brace-format
 msgid "Attempting to load model for language: {lang}"
 msgstr "Tentative de chargement du modèle pour la langue : {lang}"
 
-#: src/main.py:310
+#: src/main.py:481
 #, python-brace-format
 msgid "Failed. Attempting to load default model: {model_name}"
 msgstr "Échec. Tentative de chargement du modèle par défaut : {model_name}"
 
-#: src/main.py:314
+#: src/main.py:491
 #, python-brace-format
 msgid ""
 "No speech recognition model could be loaded. Download the small model for"
@@ -517,41 +517,41 @@ msgstr ""
 "Aucun modèle de reconnaissance vocale n'a pu être chargé. Télécharger le "
 "petit modèle pour '{lang}' maintenant ? [o/N] "
 
-#: src/main.py:321
+#: src/main.py:502
 msgid "No speech recognition model could be loaded."
 msgstr "Aucun modèle de reconnaissance vocale n'a pu être chargé."
 
-#: src/main.py:322
+#: src/main.py:506
 #, python-brace-format
 msgid "Run 'vosk-cli-dictation --download-model {lang}' to download one."
 msgstr ""
 "Lancez « vosk-cli-dictation --download-model {lang} » pour en télécharger"
 " un."
 
-#: src/main.py:323
+#: src/main.py:511
 msgid "Please check the model paths and integrity in your config.yaml file."
 msgstr ""
 "Veuillez vérifier les chemins et l'intégrité des modèles dans votre "
 "fichier config.yaml."
 
-#: src/main.py:389
+#: src/main.py:617
 #, python-brace-format
 msgid "Control socket: {path}"
 msgstr "Socket de contrôle : {path}"
 
-#: src/main.py:391
+#: src/main.py:623
 #, python-brace-format
 msgid "Could not open the control socket ({err}); CLI subcommands disabled."
 msgstr ""
 "Impossible d'ouvrir la socket de contrôle ({err}) ; sous-commandes CLI "
 "désactivées."
 
-#: src/main.py:411
+#: src/main.py:647
 #, python-brace-format
 msgid "Model directory: {path}"
 msgstr "Répertoire du modèle : {path}"
 
-#: src/main.py:419
+#: src/main.py:656
 #, python-brace-format
 msgid ""
 "Your config.yaml predates newer options (schema {current}); see the "
@@ -560,21 +560,21 @@ msgstr ""
 "Votre config.yaml précède des options plus récentes (schéma {current}) ; "
 "consultez le manuel pour savoir ce qui a changé. Fichier : {path}"
 
-#: src/main.py:424
+#: src/main.py:661
 #, python-brace-format
 msgid "The script is ready. Current model: {model_name}"
 msgstr "Le script est prêt. Modèle actuel : {model_name}"
 
-#: src/main.py:436
+#: src/main.py:676
 #, python-brace-format
 msgid "The {name} thread stopped; ending the session."
 msgstr "Le thread {name} s'est arrêté ; fin de la session."
 
-#: src/main.py:446
+#: src/main.py:689
 msgid "Control queue full; command ignored."
 msgstr "File de contrôle pleine ; commande ignorée."
 
-#: src/main.py:451
+#: src/main.py:696
 msgid ""
 "\n"
 "Stop request received. Shutting down..."
@@ -582,27 +582,27 @@ msgstr ""
 "\n"
 "Demande d'arrêt reçue. Arrêt en cours..."
 
-#: src/model_download.py:113
+#: src/model_download.py:127
 #, python-brace-format
 msgid "No download available for language: {lang}"
 msgstr "Aucun téléchargement disponible pour la langue : {lang}"
 
-#: src/model_download.py:114
+#: src/model_download.py:128
 #, python-brace-format
 msgid "Available languages: {langs}"
 msgstr "Langues disponibles : {langs}"
 
-#: src/model_download.py:120
+#: src/model_download.py:134
 #, python-brace-format
 msgid "Model already installed: {path}"
 msgstr "Modèle déjà installé : {path}"
 
-#: src/model_download.py:125
+#: src/model_download.py:139
 #, python-brace-format
 msgid "Downloading {url} ({size:.0f} MB)..."
 msgstr "Téléchargement de {url} ({size:.0f} Mo)..."
 
-#: src/model_download.py:132
+#: src/model_download.py:148
 #, python-brace-format
 msgid ""
 "Not enough disk space in {path}: {free:.0f} MB free, {needed:.0f} MB "
@@ -611,85 +611,85 @@ msgstr ""
 "Espace disque insuffisant dans {path} : {free:.0f} Mo libres, "
 "{needed:.0f} Mo nécessaires."
 
-#: src/model_download.py:141
+#: src/model_download.py:160
 #, python-brace-format
 msgid "Download failed: {error}"
 msgstr "Échec du téléchargement : {error}"
 
-#: src/model_download.py:149
+#: src/model_download.py:168
 msgid "Checksum mismatch; the download was discarded."
 msgstr "Somme de contrôle incorrecte ; le téléchargement a été abandonné."
 
-#: src/model_download.py:157
+#: src/model_download.py:176
 msgid "Unexpected archive layout; aborting."
 msgstr "Structure d'archive inattendue ; abandon."
 
-#: src/model_download.py:161
+#: src/model_download.py:180
 #, python-brace-format
 msgid "Model installed: {path}"
 msgstr "Modèle installé : {path}"
 
-#: src/recognition.py:108
+#: src/recognition.py:140
 msgid "Text queue full; the UI thread is not consuming. Dropping a result."
 msgstr ""
 "File de texte pleine ; le thread d'interface ne consomme pas. Résultat "
 "abandonné."
 
-#: src/recognition.py:140
+#: src/recognition.py:181
 msgid "No model found for"
 msgstr "Aucun modèle trouvé pour"
 
-#: src/recognition.py:141
+#: src/recognition.py:183
 msgid "Searched:"
 msgstr "Recherché :"
 
-#: src/recognition.py:144
+#: src/recognition.py:187
 msgid "Download Vosk models from:"
 msgstr "Téléchargez les modèles Vosk depuis :"
 
-#: src/recognition.py:145
+#: src/recognition.py:190
 msgid "Or run:"
 msgstr "Ou lancez :"
 
-#: src/recognition.py:152
+#: src/recognition.py:199
 msgid "Error: Model folder not found:"
 msgstr "Erreur : Dossier du modèle introuvable :"
 
-#: src/recognition.py:153
+#: src/recognition.py:202
 msgid "Please check your config.yaml and ensure the model is unzipped."
 msgstr ""
 "Veuillez vérifier votre config.yaml et vous assurer que le modèle est "
 "décompressé."
 
-#: src/recognition.py:160
+#: src/recognition.py:213
 msgid "Model loaded successfully:"
 msgstr "Modèle chargé avec succès :"
 
-#: src/recognition.py:163
+#: src/recognition.py:217
 #, python-brace-format
 msgid "Fatal error while loading model '{model_name}': {error}"
 msgstr "Erreur fatale lors du chargement du modèle '{model_name}' : {error}"
 
-#: src/recognition.py:232 src/recognition.py:441
+#: src/recognition.py:301 src/recognition.py:576
 msgid "[In progress]"
 msgstr "[En cours]"
 
-#: src/recognition.py:538
+#: src/recognition.py:666 src/recognition.py:847
+msgid "Recognition error on a frame (recovering):"
+msgstr "Erreur de reconnaissance sur une trame (récupération en cours) :"
+
+#: src/recognition.py:708
 #, python-brace-format
 msgid "Decoding is slower than real time (RTF {rtf}); latency may drift."
 msgstr ""
 "Le décodage est plus lent que le temps réel (RTF {rtf}) ; la latence peut"
 " dériver."
 
-#: src/recognition.py:642
+#: src/recognition.py:838
 msgid "Malformed decoder output captured:"
 msgstr "Sortie du décodeur non conforme capturée :"
 
-#: src/recognition.py:649
-msgid "Recognition error on a frame (recovering):"
-msgstr "Erreur de reconnaissance sur une trame (récupération en cours) :"
-
-#: src/recognition.py:654
+#: src/recognition.py:854
 msgid ""
 "The recognition engine is not recovering; ending the session. Please "
 "restart the tool."
@@ -697,88 +697,88 @@ msgstr ""
 "Le moteur de reconnaissance ne se rétablit pas ; fin de la session. "
 "Relancez l'outil."
 
-#: src/system_control.py:145
+#: src/system_control.py:152
 #, python-brace-format
 msgid "'{tool}' timed out; falling back."
 msgstr "'{tool}' a expiré ; repli en cours."
 
-#: src/system_control.py:460
+#: src/system_control.py:486
 msgid "Clipboard holds non-text content; it will not be restored."
 msgstr ""
 "Le presse-papiers contient un contenu non textuel ; il ne sera pas "
 "restauré."
 
-#: src/system_control.py:463
+#: src/system_control.py:489
 msgid "Could not write to the clipboard."
 msgstr "Impossible d'écrire dans le presse-papiers."
 
-#: src/system_control.py:467
+#: src/system_control.py:493
 msgid "Clipboard did not take the text in time; skipping paste."
 msgstr "Le presse-papiers n'a pas pris le texte à temps ; collage ignoré."
 
-#: src/ui.py:81
+#: src/ui.py:116
 msgid "Waking from sleep; recording started."
 msgstr "Réveil depuis la veille ; enregistrement démarré."
 
-#: src/ui.py:83
+#: src/ui.py:119
 msgid "Recording started."
 msgstr "Enregistrement démarré."
 
-#: src/ui.py:96
+#: src/ui.py:132
 msgid "Recording paused."
 msgstr "Enregistrement en pause."
 
-#: src/ui.py:127
+#: src/ui.py:163
 msgid "Clipboard unavailable — session text below:"
 msgstr "Presse-papiers indisponible — texte de la session ci-dessous :"
 
-#: src/ui.py:129
+#: src/ui.py:167
 msgid "Recording finished. Text copied."
 msgstr "Enregistrement terminé. Texte copié."
 
-#: src/ui.py:130
+#: src/ui.py:169
 msgid "Recording finished. Clipboard unavailable — text printed above."
 msgstr ""
 "Enregistrement terminé. Presse-papiers indisponible — texte affiché ci-"
 "dessus."
 
-#: src/ui.py:144
+#: src/ui.py:185
 msgid "Sleep mode disabled — listening resumed."
 msgstr "Veille désactivée — écoute reprise."
 
-#: src/ui.py:158
+#: src/ui.py:201
 msgid "Sleep mode enabled — the microphone is released."
 msgstr "Veille activée — le microphone est libéré."
 
-#: src/ui.py:172
+#: src/ui.py:217
 msgid "Microphone asleep — Alt+W or --wake to resume."
 msgstr "Micro en veille — Alt+W ou --wake pour reprendre."
 
-#: src/ui.py:190
+#: src/ui.py:239
 msgid "Session canceled."
 msgstr "Session annulée."
 
-#: src/ui.py:198
+#: src/ui.py:246
 msgid "Last word deleted (simulation)."
 msgstr "Dernier mot supprimé (simulation)."
 
-#: src/ui.py:200
+#: src/ui.py:249
 msgid "No text to modify."
 msgstr "Aucun texte à modifier."
 
-#: src/ui.py:209
+#: src/ui.py:259
 msgid "New paragraph inserted."
 msgstr "Nouveau paragraphe inséré."
 
-#: src/ui.py:213
+#: src/ui.py:265
 msgid "New paragraph added to buffer."
 msgstr "Nouveau paragraphe ajouté au tampon."
 
-#: src/ui.py:215
+#: src/ui.py:269
 msgid "Unknown command:"
 msgstr "Commande inconnue :"
 
-#: src/ui.py:225
+#: src/ui.py:281
 msgid ""
 "Heard the stop phrase but confidence was low. Repeat it, or use the stop "
 "hotkey / --finalize."
@@ -786,23 +786,25 @@ msgstr ""
 "Phrase d'arrêt entendue, mais confiance trop faible. Répétez-la, ou "
 "utilisez le raccourci d'arrêt / --finalize."
 
-#: src/ui.py:244
+#: src/ui.py:301
 msgid "Warning: typing failed; the text stays in the session buffer."
-msgstr "Attention : la frappe a échoué ; le texte reste dans le tampon de la session."
+msgstr ""
+"Attention : la frappe a échoué ; le texte reste dans le tampon de la "
+"session."
 
-#: src/ui.py:250
+#: src/ui.py:306
 msgid "Typed:"
 msgstr "Tapé :"
 
-#: src/ui.py:253
+#: src/ui.py:306
 msgid "[Degraded Mode] Added:"
 msgstr "[Mode Dégradé] Ajouté :"
 
-#: src/ui.py:350
+#: src/ui.py:434
 msgid "Stopping user interface..."
 msgstr "Arrêt de l'interface utilisateur..."
 
-#: src/refine/control.py:51
+#: src/refine/control.py:59
 msgid ""
 "faster-whisper is not installed in this dictation (pip install faster-"
 "whisper)"
@@ -810,13 +812,13 @@ msgstr ""
 "faster-whisper n'est pas installé dans cette dictée (pip install faster-"
 "whisper)"
 
-#: src/refine/control.py:53
+#: src/refine/control.py:62
 msgid "device: cuda is set but no GPU is detected; use device: auto or cpu"
 msgstr ""
 "device: cuda est demandé mais aucun GPU n'est détecté ; utilisez device: "
 "auto ou cpu"
 
-#: src/refine/control.py:55
+#: src/refine/control.py:65
 #, python-brace-format
 msgid ""
 "device: cuda is set but {lib} cannot be loaded; install it ({remedy}) or "
@@ -825,17 +827,17 @@ msgstr ""
 "device: cuda est demandé mais {lib} ne se charge pas ; installez-la "
 "({remedy}) ou utilisez device: cpu"
 
-#: src/refine/control.py:58
+#: src/refine/control.py:68
 #, python-brace-format
 msgid "unknown Whisper size: {size}"
 msgstr "taille de Whisper inconnue : {size}"
 
-#: src/refine/control.py:60
+#: src/refine/control.py:70
 #, python-brace-format
 msgid "cannot load the Whisper model ({detail})"
 msgstr "impossible de charger le modèle Whisper ({detail})"
 
-#: src/refine/control.py:67
+#: src/refine/control.py:78
 msgid ""
 "Refinement is off: no Whisper size keeps up on a processor. Choose one in"
 " refine.model or in the icon menu."
@@ -844,40 +846,40 @@ msgstr ""
 "un processeur. Choisissez-en une dans refine.model ou dans le menu de "
 "l'icône."
 
-#: src/refine/control.py:68
+#: src/refine/control.py:80
 msgid "refine.model is not a known Whisper size; refinement is off."
 msgstr ""
 "refine.model n'est pas une taille de Whisper connue ; la finition est "
 "coupée."
 
-#: src/refine/control.py:100
+#: src/refine/control.py:113
 #, python-brace-format
 msgid "Refinement failed, typing the Vosk text: {error}"
 msgstr "Finition en échec, le texte de Vosk est tapé : {error}"
 
-#: src/refine/control.py:162
+#: src/refine/control.py:179
 #, python-brace-format
 msgid "Downloading the Whisper {size} model (first use, kept in {path})..."
 msgstr ""
 "Téléchargement du modèle Whisper {size} (première utilisation, conservé "
 "dans {path})..."
 
-#: src/refine/control.py:166
+#: src/refine/control.py:185
 #, python-brace-format
 msgid "Loading the Whisper {size} model..."
 msgstr "Chargement du modèle Whisper {size}..."
 
-#: src/refine/control.py:175
+#: src/refine/control.py:196
 #, python-brace-format
 msgid "Refinement change failed, keeping the current setting: {error}"
 msgstr "Changement de finition en échec, le réglage actuel reste : {error}"
 
-#: src/refine/control.py:183
+#: src/refine/control.py:206
 #, python-brace-format
 msgid "Refinement ready: {spec} on {device}."
 msgstr "Finition prête : {spec} sur {device}."
 
-#: src/refine/control.py:187
+#: src/refine/control.py:212
 #, python-brace-format
 msgid ""
 "A GPU is present but {lib} cannot be loaded; using the processor "
@@ -886,52 +888,52 @@ msgstr ""
 "Un GPU est présent mais {lib} ne se charge pas ; le processeur sert "
 "({remedy})."
 
-#: src/refine/control.py:231
+#: src/refine/control.py:257
 msgid "Engine"
 msgstr "Moteur"
 
-#: src/refine/control.py:233
+#: src/refine/control.py:259
 msgid "Note"
 msgstr "Remarque"
 
-#: src/refine/control.py:238
+#: src/refine/control.py:267
 msgid "missing (pip install faster-whisper)"
 msgstr "absent (pip install faster-whisper)"
 
-#: src/refine/control.py:238
+#: src/refine/control.py:269
 msgid "not installed (optional)"
 msgstr "non installé (facultatif)"
 
-#: src/refine/control.py:246
+#: src/refine/control.py:280
 #, python-brace-format
 msgid "GPU present but {lib} cannot be loaded ({remedy})"
 msgstr "GPU présent mais {lib} ne se charge pas ({remedy})"
 
-#: src/refine/control.py:249
+#: src/refine/control.py:283
 msgid "no GPU detected"
 msgstr "aucun GPU détecté"
 
-#: src/refine/control.py:250
+#: src/refine/control.py:284
 msgid "Hardware"
 msgstr "Matériel"
 
-#: src/refine/control.py:252
+#: src/refine/control.py:289
 msgid "Models directory"
 msgstr "Dossier des modèles"
 
-#: src/refine/control.py:253
+#: src/refine/control.py:291
 msgid "no model yet"
 msgstr "aucun modèle encore"
 
-#: src/refine/control.py:254
+#: src/refine/control.py:295
 msgid "Typing delay limit"
 msgstr "Délai avant repli sur Vosk"
 
-#: tray/vosk_cli_dictation_tray/app.py:43
+#: tray/vosk_cli_dictation_tray/app.py:50
 msgid "The icon is already running."
 msgstr "L'icône est déjà lancée."
 
-#: tray/vosk_cli_dictation_tray/app.py:48
+#: tray/vosk_cli_dictation_tray/app.py:57
 msgid ""
 "No notification area found. On GNOME, enable the 'AppIndicator and "
 "KStatusNotifierItem Support' extension; desktop shortcuts on the control "
@@ -941,150 +943,154 @@ msgstr ""
 "AppIndicator and KStatusNotifierItem Support » ; les raccourcis du bureau"
 " sur la socket de contrôle continuent de fonctionner."
 
-#: tray/vosk_cli_dictation_tray/tray.py:102
+#: tray/vosk_cli_dictation_tray/tray.py:118
 msgid "French"
 msgstr "Français"
 
-#: tray/vosk_cli_dictation_tray/tray.py:102
+#: tray/vosk_cli_dictation_tray/tray.py:119
 msgid "English"
 msgstr "Anglais"
 
-#: tray/vosk_cli_dictation_tray/tray.py:103
+#: tray/vosk_cli_dictation_tray/tray.py:120
 msgid "German"
 msgstr "Allemand"
 
-#: tray/vosk_cli_dictation_tray/tray.py:103
+#: tray/vosk_cli_dictation_tray/tray.py:121
 msgid "Spanish"
 msgstr "Espagnol"
 
-#: tray/vosk_cli_dictation_tray/tray.py:107
+#: tray/vosk_cli_dictation_tray/tray.py:122
+msgid "Chinese"
+msgstr "Chinois"
+
+#: tray/vosk_cli_dictation_tray/tray.py:128
 msgid "Dictating"
 msgstr "Dictée"
 
-#: tray/vosk_cli_dictation_tray/tray.py:107
+#: tray/vosk_cli_dictation_tray/tray.py:129
 msgid "Listening"
 msgstr "Écoute"
 
-#: tray/vosk_cli_dictation_tray/tray.py:108
+#: tray/vosk_cli_dictation_tray/tray.py:130
 msgid "Deep sleep"
 msgstr "Veille"
 
-#: tray/vosk_cli_dictation_tray/tray.py:114
+#: tray/vosk_cli_dictation_tray/tray.py:143
 msgid "Vosk full"
 msgstr "Vosk complet"
 
-#: tray/vosk_cli_dictation_tray/tray.py:114
+#: tray/vosk_cli_dictation_tray/tray.py:143
 msgid "Vosk light"
 msgstr "Vosk léger"
 
-#: tray/vosk_cli_dictation_tray/tray.py:124
+#: tray/vosk_cli_dictation_tray/tray.py:153
 msgid "The dictation is not answering yet"
 msgstr "La dictée ne répond pas encore"
 
-#: tray/vosk_cli_dictation_tray/tray.py:125
+#: tray/vosk_cli_dictation_tray/tray.py:154
 msgid "Dictation not running"
 msgstr "Dictée éteinte"
 
-#: tray/vosk_cli_dictation_tray/tray.py:132
+#: tray/vosk_cli_dictation_tray/tray.py:166
 #, python-brace-format
 msgid "to download, {size}"
 msgstr "à télécharger, {size}"
 
-#: tray/vosk_cli_dictation_tray/tray.py:133
+#: tray/vosk_cli_dictation_tray/tray.py:168
 msgid "to download"
 msgstr "à télécharger"
 
-#: tray/vosk_cli_dictation_tray/tray.py:138
+#: tray/vosk_cli_dictation_tray/tray.py:174
 #, python-brace-format
 msgid "Memory after loading: about {size}"
 msgstr "Mémoire après chargement : environ {size}"
 
-#: tray/vosk_cli_dictation_tray/tray.py:142
+#: tray/vosk_cli_dictation_tray/tray.py:180
 #, python-brace-format
 msgid "Memory after loading: more than {size}, not advised under 8 GB of memory"
 msgstr ""
 "Mémoire après chargement : plus de {size}, déconseillé sous 8 Go de "
 "mémoire"
 
-#: tray/vosk_cli_dictation_tray/tray.py:154
+#: tray/vosk_cli_dictation_tray/tray.py:192
 #, python-brace-format
 msgid "Follow the system ({language})"
 msgstr "Suivre le système ({language})"
 
-#: tray/vosk_cli_dictation_tray/tray.py:165
+#: tray/vosk_cli_dictation_tray/tray.py:207
 msgid "Light model"
 msgstr "Modèle léger"
 
-#: tray/vosk_cli_dictation_tray/tray.py:165
+#: tray/vosk_cli_dictation_tray/tray.py:207
 msgid "Full model"
 msgstr "Modèle complet"
 
-#: tray/vosk_cli_dictation_tray/tray.py:171
+#: tray/vosk_cli_dictation_tray/tray.py:215
 msgid "Revert to the configuration"
 msgstr "Revenir à la configuration"
 
-#: tray/vosk_cli_dictation_tray/tray.py:172
+#: tray/vosk_cli_dictation_tray/tray.py:216
 msgid "Launch the icon at login"
 msgstr "Lancer l'icône à l'ouverture de session"
 
-#: tray/vosk_cli_dictation_tray/tray.py:173
+#: tray/vosk_cli_dictation_tray/tray.py:217
 msgid "Quit the icon"
 msgstr "Quitter l'icône"
 
-#: tray/vosk_cli_dictation_tray/tray.py:199
+#: tray/vosk_cli_dictation_tray/tray.py:243
 msgid "Loading model…"
 msgstr "chargement du modèle…"
 
-#: tray/vosk_cli_dictation_tray/tray.py:210
+#: tray/vosk_cli_dictation_tray/tray.py:255
 msgid "Turn dictation off"
 msgstr "Arrêter la dictée"
 
-#: tray/vosk_cli_dictation_tray/tray.py:211
+#: tray/vosk_cli_dictation_tray/tray.py:255
 msgid "Turn dictation on"
 msgstr "Démarrer la dictée"
 
-#: tray/vosk_cli_dictation_tray/tray.py:212
+#: tray/vosk_cli_dictation_tray/tray.py:258
 msgid "Leave deep sleep"
 msgstr "Réveiller"
 
-#: tray/vosk_cli_dictation_tray/tray.py:212
+#: tray/vosk_cli_dictation_tray/tray.py:258
 msgid "Enter deep sleep"
 msgstr "Mettre en veille"
 
-#: tray/vosk_cli_dictation_tray/tray.py:213
+#: tray/vosk_cli_dictation_tray/tray.py:260
 msgid "Finish and copy the text"
 msgstr "Terminer et copier le texte"
 
-#: tray/vosk_cli_dictation_tray/tray.py:214
+#: tray/vosk_cli_dictation_tray/tray.py:261
 msgid "Cancel the session"
 msgstr "Annuler la session"
 
-#: tray/vosk_cli_dictation_tray/tray.py:236
+#: tray/vosk_cli_dictation_tray/tray.py:298
 msgid "Correction"
 msgstr "Correction"
 
-#: tray/vosk_cli_dictation_tray/tray.py:240
+#: tray/vosk_cli_dictation_tray/tray.py:306
 msgid "Quit dictation"
 msgstr "Quitter la dictée"
 
-#: tray/vosk_cli_dictation_tray/tray.py:241
+#: tray/vosk_cli_dictation_tray/tray.py:308
 msgid "Launch dictation"
 msgstr "Activer la dictée vocale"
 
-#: tray/vosk_cli_dictation_tray/tray.py:246
+#: tray/vosk_cli_dictation_tray/tray.py:314
 msgid "None"
 msgstr "Aucune"
 
-#: tray/vosk_cli_dictation_tray/tray.py:264
+#: tray/vosk_cli_dictation_tray/tray.py:340
 msgid "not available in this dictation"
 msgstr "indisponible dans cette dictée"
 
-#: tray/vosk_cli_dictation_tray/tray.py:291
+#: tray/vosk_cli_dictation_tray/tray.py:371
 #, python-brace-format
 msgid "Dictation error: {error}"
 msgstr "Erreur de la dictée : {error}"
 
-#: tray/vosk_cli_dictation_tray/tray.py:303
+#: tray/vosk_cli_dictation_tray/tray.py:385
 #, python-brace-format
 msgid ""
 "Downloading the Whisper {size} model (first use, this can take a few "
@@ -1093,33 +1099,33 @@ msgstr ""
 "Téléchargement du modèle Whisper {size} (première utilisation, cela peut "
 "prendre quelques minutes)..."
 
-#: tray/vosk_cli_dictation_tray/tray.py:305
+#: tray/vosk_cli_dictation_tray/tray.py:390
 #, python-brace-format
 msgid "The Whisper {size} model is ready."
 msgstr "Le modèle Whisper {size} est prêt."
 
-#: tray/vosk_cli_dictation_tray/tray.py:355
+#: tray/vosk_cli_dictation_tray/tray.py:445
 msgid "The dictation does not answer."
 msgstr "La dictée ne répond pas."
 
-#: tray/vosk_cli_dictation_tray/tray.py:358
+#: tray/vosk_cli_dictation_tray/tray.py:449
 msgid "A model is loading, try again in a moment."
 msgstr "Un modèle est en cours de chargement, réessayez dans un instant."
 
-#: tray/vosk_cli_dictation_tray/tray.py:359
+#: tray/vosk_cli_dictation_tray/tray.py:450
 msgid "No model is installed for this choice."
 msgstr "Aucun modèle n'est installé pour ce choix."
 
-#: tray/vosk_cli_dictation_tray/tray.py:360
+#: tray/vosk_cli_dictation_tray/tray.py:451
 msgid "This choice is not available in this dictation."
 msgstr "Ce choix n'est pas disponible dans cette dictée."
 
-#: tray/vosk_cli_dictation_tray/tray.py:361
+#: tray/vosk_cli_dictation_tray/tray.py:454
 #, python-brace-format
 msgid "The dictation refused the request ({reason})."
 msgstr "La dictée a refusé la demande ({reason})."
 
-#: tray/vosk_cli_dictation_tray/tray.py:369
+#: tray/vosk_cli_dictation_tray/tray.py:467
 msgid ""
 "The dictation is already running; wait for it to answer, or quit it from "
 "the menu."
@@ -1127,41 +1133,41 @@ msgstr ""
 "La dictée est déjà lancée ; attendez qu'elle réponde, ou quittez-la "
 "depuis le menu."
 
-#: tray/vosk_cli_dictation_tray/tray.py:373
-#: tray/vosk_cli_dictation_tray/tray.py:387
+#: tray/vosk_cli_dictation_tray/tray.py:473
+#: tray/vosk_cli_dictation_tray/tray.py:489
 msgid "The dictation program was not found."
 msgstr "Le programme de dictée est introuvable."
 
-#: tray/vosk_cli_dictation_tray/tray.py:378
+#: tray/vosk_cli_dictation_tray/tray.py:479
 #, python-brace-format
 msgid "Could not launch the dictation: {error}"
 msgstr "Impossible de lancer la dictée : {error}"
 
-#: tray/vosk_cli_dictation_tray/tray.py:383
+#: tray/vosk_cli_dictation_tray/tray.py:485
 msgid "A model download is already running."
 msgstr "Un téléchargement de modèle est déjà en cours."
 
-#: tray/vosk_cli_dictation_tray/tray.py:405
+#: tray/vosk_cli_dictation_tray/tray.py:514
 #, python-brace-format
 msgid "Downloading the model ({size}, {language})…"
 msgstr "Téléchargement du modèle ({size}, {language})…"
 
-#: tray/vosk_cli_dictation_tray/tray.py:406
-#: tray/vosk_cli_dictation_tray/tray.py:417
+#: tray/vosk_cli_dictation_tray/tray.py:515
+#: tray/vosk_cli_dictation_tray/tray.py:529
 msgid "full"
 msgstr "complet"
 
-#: tray/vosk_cli_dictation_tray/tray.py:406
-#: tray/vosk_cli_dictation_tray/tray.py:417
+#: tray/vosk_cli_dictation_tray/tray.py:515
+#: tray/vosk_cli_dictation_tray/tray.py:529
 msgid "light"
 msgstr "léger"
 
-#: tray/vosk_cli_dictation_tray/tray.py:416
+#: tray/vosk_cli_dictation_tray/tray.py:528
 #, python-brace-format
 msgid "Model download finished ({size}, {language})."
 msgstr "Téléchargement du modèle terminé ({size}, {language})."
 
-#: tray/vosk_cli_dictation_tray/tray.py:420
+#: tray/vosk_cli_dictation_tray/tray.py:535
 #, python-brace-format
 msgid "Model download failed (see {log})."
 msgstr "Échec du téléchargement du modèle (voir {log})."

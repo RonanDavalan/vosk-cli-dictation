@@ -45,7 +45,7 @@ def info(**kw):
         "state": "ÉCOUTE",
         "lang": "en",
         "lang_source": "config",
-        "langs": ["fr", "en", "de", "es"],
+        "langs": ["fr", "en", "de", "es", "zh"],
         "model": "vosk-model-small-fr-0.22",
         "models": [
             {"folder": "vosk-model-small-fr-0.22", "size": "small"},

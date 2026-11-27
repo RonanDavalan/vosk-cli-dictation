@@ -11,7 +11,7 @@ import tempfile
 import yaml
 
 SYSTEM = "system"
-SUPPORTED_LANGS = ("en", "fr", "de", "es")
+SUPPORTED_LANGS = ("en", "fr", "de", "es", "zh")
 SELECTION_KEYS = ("lang", "model", "refine")
 
 

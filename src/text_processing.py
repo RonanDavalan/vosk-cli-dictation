@@ -8,6 +8,7 @@
 import re
 import unicodedata
 from config.config import config
+from src.cjk import IDEOGRAPH, UNSPACED, join_unspaced
 
 
 def _strip_accents(s: str) -> str:
@@ -41,6 +42,7 @@ class TextProcessor:
         self.space_before = set(self.typography["space_before"])
         self.thin_space = self.typography["thin_space"]
         self.capitalize_sentence_start = self.typography["capitalize_sentence_start"]
+        self.word_spacing = self.typography["word_spacing"]
         # Fusionne toutes les commandes de ponctuation pour une recherche
         # simple. Les clés `mode` / `trigger` sont des scalaires, pas des
         # tables de commandes : seules les sections dict contribuent (mode de
@@ -107,6 +109,8 @@ class TextProcessor:
 
         if keep_case:
             final_string = self._restore_space_before(final_string)
+        if not self.word_spacing:
+            final_string = join_unspaced(final_string)
         return final_string
 
     def _restore_space_before(self, text: str) -> str:
@@ -168,10 +172,9 @@ class TextProcessor:
         while i < len(words):
             matched = False
             for key in keys_by_len:
-                key_norm = self._key_norm_words[key]
-                n = len(key_norm)
-                if norm[i : i + n] == key_norm:
-                    key_words = key.split()
+                n = self._match_length(norm, i, self._key_norm_words[key])
+                if n:
+                    key_words = words[i : i + n] if not self.word_spacing else key.split()
                     if explicit:
                         if (
                             tokens
@@ -189,13 +192,37 @@ class TextProcessor:
                                 )
                     else:
                         tokens.append(key)
-                    i += len(key_words)
+                    i += n
                     matched = True
                     break
             if not matched:
                 tokens.append(words[i])
                 i += 1
         return tokens
+
+    def _match_length(self, norm: list, start: int, key_words: list) -> int:
+        """Nombre de mots de l'énoncé, à partir de `start`, qui font la commande ;
+        0 si elle n'est pas là. Sans espacement des mots, ce sont les caractères
+        qui comptent, à condition de finir sur une fin de mot."""
+        if self.word_spacing:
+            n = len(key_words)
+            return n if norm[start : start + n] == key_words else 0
+        target, heard = "".join(key_words), ""
+        for end in range(start, len(norm)):
+            heard += norm[end]
+            if len(heard) >= len(target):
+                return end - start + 1 if heard == target else 0
+        return 0
+
+    def drop_last_word(self, log: str) -> tuple:
+        """Retire le dernier mot tapé : (texte restant, nombre de retours
+        arrière). Sans espacement des mots, un idéogramme à la fois."""
+        if not self.word_spacing and IDEOGRAPH.match(log.rstrip()[-1:]):
+            kept = log.rstrip()[:-1]
+            return kept, len(log) - len(kept)
+        parts = log.rstrip().split(" ")
+        word = parts.pop()
+        return " ".join(parts) + (" " if parts else ""), len(word) + 1
 
     def _lead_separator(self) -> str:
         """Séparateur placé avant un symbole listé dans typography.space_before."""
@@ -210,6 +237,10 @@ class TextProcessor:
         if previous.endswith(tuple(self.no_space_after)):
             return ""
         first = text[:1]
+        if not self.word_spacing and (
+            UNSPACED.match(previous[-1]) or UNSPACED.match(first or " ")
+        ):
+            return ""
         if first in self.space_before:
             return self._lead_separator()
         if first in self.no_space_before or first in ("\n", " ", "\u202f"):

@@ -4,7 +4,7 @@ import gettext
 import os
 from pathlib import Path
 
-LANGS = ("en", "fr", "de", "es")
+LANGS = ("en", "fr", "de", "es", "zh")
 
 
 def locale_dirs() -> list[Path]:

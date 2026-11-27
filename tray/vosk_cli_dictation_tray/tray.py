@@ -23,7 +23,7 @@ from vosk_cli_dictation_tray.sizes import (
 )
 
 APP_TITLE = "vosk-cli-dictation"
-LANGS = ("fr", "en", "de", "es")
+LANGS = ("fr", "en", "de", "es", "zh")
 SYSTEM = "system"
 
 
@@ -119,6 +119,7 @@ class DictationTray(QSystemTrayIcon):
             "en": t("English"),
             "de": t("German"),
             "es": t("Spanish"),
+            "zh": t("Chinese"),
         }.get(code, code)
 
     def _state_label(self, state) -> str:
