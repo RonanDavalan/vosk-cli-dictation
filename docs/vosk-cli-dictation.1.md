@@ -83,7 +83,7 @@ settings for control that works everywhere.
 
 **\--model-size** *small*|*big*
 :   With **\--download-model**: the small model (default) or the full model
-    (1.4 to 1.9 GB depending on the language, about three times that in free
+    (1.3 to 1.9 GB depending on the language, about three times that in free
     disk space while it unpacks).
 
 # CONTROLLING A RUNNING SESSION
