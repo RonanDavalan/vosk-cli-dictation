@@ -9,7 +9,7 @@ import yaml
 from config.config import Config, config
 from config.selection import SUPPORTED_LANGS, system_language
 from src.main import _display_width, _wrap_help_line
-from src.recognition import punctuation_words
+from src.recognition import only_punctuation, punctuation_words
 from src.text_processing import TextProcessor
 from src.voice_commands import (
     find_phrase,
@@ -206,3 +206,11 @@ def test_explicit_trigger_matches_any_segmentation(heard):
     processor = TextProcessor("zh")
     processor.punctuation_mode = "explicit"
     assert processor.process(heard) == "你好。"
+
+
+@pytest.mark.parametrize(
+    "heard,expected",
+    [("一起", False), ("中", False), ("句号", True), ("逗 号 句号", True)],
+)
+def test_only_whole_chinese_commands_count_as_punctuation(heard, expected):
+    assert only_punctuation(heard, "zh") is expected

@@ -55,15 +55,37 @@ REFINE_PREROLL_S = 0.8
 ENDPOINT_HOLD_MS = 750
 
 
-def punctuation_words(lang: str) -> set:
-    """Mots dont sont faites les commandes de ponctuation de la langue, lectures
-    isolées comprises."""
+def punctuation_phrases(lang: str) -> list:
+    """Commandes de ponctuation de la langue, lectures isolées comprises."""
     settings = config.language_settings.get(lang, {})
     phrases = list(settings.get("isolated_aliases") or {})
     for section in (settings.get("punctuation") or {}).values():
         if isinstance(section, dict):
             phrases.extend(section)
-    return {token for phrase in phrases for token in normalize_tokens(phrase)}
+    return phrases
+
+
+def punctuation_words(lang: str) -> set:
+    """Mots dont sont faites les commandes de ponctuation de la langue."""
+    return {t for phrase in punctuation_phrases(lang) for t in normalize_tokens(phrase)}
+
+
+def only_punctuation(text: str, lang: str) -> bool:
+    """`text` est-il fait des seuls mots de ponctuation ? Sans espacement des
+    mots, un idéogramme d'une commande est aussi un mot courant (« 一起 ») :
+    seule une suite de commandes entières compte."""
+    tokens = normalize_tokens(text)
+    if config.typography(lang)["word_spacing"]:
+        words = punctuation_words(lang)
+        return all(token in words for token in tokens)
+    commands = [normalize_tokens(p) for p in punctuation_phrases(lang)]
+    reached = {0}
+    for i in range(len(tokens)):
+        if i in reached:
+            reached.update(
+                i + len(c) for c in commands if c and tokens[i : i + len(c)] == c
+            )
+    return len(tokens) in reached
 
 
 def force_c_numeric_locale():
@@ -325,7 +347,7 @@ def recognition_thread(
     )
     # Blocs consécutifs pour lesquels Vosk annonce la fin de l'énoncé.
     endpoint_chunks = 0
-    command_words = punctuation_words(config.current_lang)
+    command_lang = config.current_lang
     silence_flush = SilenceFlush(chunk_audio_s)
     # Détecteur d'arrêt à grammaire restreinte en DICTÉE.
     stop_tokens = phrase_tokens(config.STOP_PHRASE)
@@ -532,7 +554,7 @@ def recognition_thread(
     def worth_holding() -> bool:
         """L'énoncé en cours porte-t-il autre chose que de la ponctuation ?"""
         partial = json.loads(recognizer.PartialResult()).get("partial", "")
-        return any(t not in command_words for t in normalize_tokens(partial))
+        return not only_punctuation(partial, command_lang)
 
     def finish_utterance():
         """Décode l'audio déjà en file et rend l'énoncé en cours."""
@@ -565,7 +587,7 @@ def recognition_thread(
         relus, les recognizers refaits sur le nouveau modèle."""
         nonlocal model, recognizer, current_mode, stop_rec, pending_wake, pending_stop
         nonlocal _, in_progress_label, conf_threshold, wake_tokens, wake_discard_ms
-        nonlocal endpoint_hold_s, endpoint_chunks, command_words
+        nonlocal endpoint_hold_s, endpoint_chunks, command_lang
         nonlocal \
             stop_tokens, \
             restricted_stop_enabled, \
@@ -589,7 +611,7 @@ def recognition_thread(
             config.recognition_setting("endpoint_hold_ms", ENDPOINT_HOLD_MS) / 1000.0
         )
         endpoint_chunks = 0
-        command_words = punctuation_words(config.current_lang)
+        command_lang = config.current_lang
         interaction_mode = config.interaction_mode
         silence_timeout_s = (
             config.interaction_setting("silence_timeout_ms", 700) / 1000.0
