@@ -155,7 +155,7 @@ Jede Sprache hat eine **Weckphrase** und eine **Stopp-Phrase** aus zwei Wörtern
 
 ### Chinesisch
 
-Chinesisch (Mandarin, vereinfachte Zeichen) nutzt die chinesischen Vosk-Modelle (Apache 2.0): 44 MB für das leichte, 1,4 GB für das vollständige. Sagen Sie `开始 输入` zum Starten und `停止 输入` zum Beenden; das Leerzeichen in `config.yaml` trennt die beiden Wörter des Modellvokabulars. Der Text wird ohne Leerzeichen zwischen den Zeichen getippt, mit vollbreiten Satzzeichen: `逗号` ，, `句号` 。, `问号` ？, `感叹号` ！, `冒号` ：, `分号` ；, `换行` (neue Zeile) sowie die weiteren Befehle unter `language_settings.zh.punctuation` in `config.yaml`. Ein allein, nach einer Pause gesprochenes Satzzeichenwort kann als gleich klingendes Wort verstanden werden (`问好` statt `问号`): Sprechen Sie es direkt nach dem Satz. Die Prüfungen erfolgten mit synthetischen Stimmen.
+Chinesisch (Mandarin, vereinfachte Zeichen) nutzt die chinesischen Vosk-Modelle (Apache 2.0): 44 MB für das leichte, 1,4 GB für das vollständige. Sagen Sie `开始 输入` zum Starten und `停止 输入` zum Beenden; das Leerzeichen in `config.yaml` trennt die beiden Wörter des Modellvokabulars. Der Text wird ohne Leerzeichen zwischen den Zeichen getippt, mit vollbreiten Satzzeichen: `逗号` ，, `句号` 。, `问号` ？, `感叹号` ！, `冒号` ：, `分号` ；, `换行` (neue Zeile) sowie die weiteren Befehle unter `language_settings.zh.punctuation` in `config.yaml`. Ein Satzzeichenwort kann als gleich klingendes Wort verstanden werden (`问好` statt `问号`), häufiger, wenn es allein nach einer Pause gesprochen wird. Die Prüfungen erfolgten mit synthetischen Stimmen.
 
 ### Auslösemodi
 

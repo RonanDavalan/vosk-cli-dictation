@@ -155,7 +155,7 @@ Cada idioma tiene una **frase de activación** y una **frase de parada** de dos 
 
 ### El chino
 
-El chino (mandarín, caracteres simplificados) usa los modelos chinos de Vosk (Apache 2.0): 44 MB el ligero, 1,4 GB el completo. Diga `开始 输入` para empezar y `停止 输入` para terminar; el espacio en `config.yaml` separa las dos palabras del vocabulario del modelo. El texto se escribe sin espacios entre caracteres, con puntuación de ancho completo: `逗号` ，, `句号` 。, `问号` ？, `感叹号` ！, `冒号` ：, `分号` ；, `换行` (nueva línea), y las demás órdenes de `language_settings.zh.punctuation` en `config.yaml`. Una palabra de puntuación dicha sola, tras una pausa, puede oírse como un homófono (`问好` por `问号`): dígala a continuación de la frase. Las comprobaciones se hicieron con voces sintéticas.
+El chino (mandarín, caracteres simplificados) usa los modelos chinos de Vosk (Apache 2.0): 44 MB el ligero, 1,4 GB el completo. Diga `开始 输入` para empezar y `停止 输入` para terminar; el espacio en `config.yaml` separa las dos palabras del vocabulario del modelo. El texto se escribe sin espacios entre caracteres, con puntuación de ancho completo: `逗号` ，, `句号` 。, `问号` ？, `感叹号` ！, `冒号` ：, `分号` ；, `换行` (nueva línea), y las demás órdenes de `language_settings.zh.punctuation` en `config.yaml`. Una palabra de puntuación puede oírse como un homófono (`问好` por `问号`), más a menudo cuando se dice sola tras una pausa. Las comprobaciones se hicieron con voces sintéticas.
 
 ### Modos de activación
 

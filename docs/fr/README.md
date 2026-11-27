@@ -155,7 +155,7 @@ Chaque langue a une **phrase de réveil** et une **phrase d'arrêt** de deux mot
 
 ### Le chinois
 
-Le chinois (mandarin, caractères simplifiés) utilise les modèles chinois de Vosk (Apache 2.0) : 44 Mo pour le léger, 1,4 Go pour le complet. Dites `开始 输入` pour commencer et `停止 输入` pour terminer ; l'espace dans `config.yaml` sépare les deux mots du vocabulaire du modèle. Le texte s'écrit sans espace entre les caractères, avec la ponctuation pleine chasse : `逗号` ，, `句号` 。, `问号` ？, `感叹号` ！, `冒号` ：, `分号` ；, `换行` (nouvelle ligne), et les autres commandes de `language_settings.zh.punctuation` dans `config.yaml`. Un mot de ponctuation dit seul, après une pause, peut être entendu comme un homophone (`问好` pour `问号`) : dites-le à la suite de la phrase. Les essais ont été faits avec des voix de synthèse.
+Le chinois (mandarin, caractères simplifiés) utilise les modèles chinois de Vosk (Apache 2.0) : 44 Mo pour le léger, 1,4 Go pour le complet. Dites `开始 输入` pour commencer et `停止 输入` pour terminer ; l'espace dans `config.yaml` sépare les deux mots du vocabulaire du modèle. Le texte s'écrit sans espace entre les caractères, avec la ponctuation pleine chasse : `逗号` ，, `句号` 。, `问号` ？, `感叹号` ！, `冒号` ：, `分号` ；, `换行` (nouvelle ligne), et les autres commandes de `language_settings.zh.punctuation` dans `config.yaml`. Un mot de ponctuation peut être entendu comme un homophone (`问好` pour `问号`), plus souvent quand il est dit seul après une pause. Les essais ont été faits avec des voix de synthèse.
 
 ### Modes de déclenchement
 

@@ -155,7 +155,7 @@ Each language has a two-word **wake phrase** and **stop phrase** (factory defaul
 
 ### Chinese
 
-Chinese (Mandarin, simplified characters) uses the Vosk Chinese models (Apache 2.0): 44 MB for the light one, 1.4 GB for the full one. Say `开始 输入` to start and `停止 输入` to finish; the space in `config.yaml` separates the two words of the model's vocabulary. Text is typed without spaces between Chinese characters, with full-width punctuation: `逗号` ，, `句号` 。, `问号` ？, `感叹号` ！, `冒号` ：, `分号` ；, `换行` (new line), and the other commands listed under `language_settings.zh.punctuation` in `config.yaml`. A punctuation word said alone, after a pause, may be heard as a homophone (`问好` for `问号`): say it right after the sentence. The checks were run on synthetic voices.
+Chinese (Mandarin, simplified characters) uses the Vosk Chinese models (Apache 2.0): 44 MB for the light one, 1.4 GB for the full one. Say `开始 输入` to start and `停止 输入` to finish; the space in `config.yaml` separates the two words of the model's vocabulary. Text is typed without spaces between Chinese characters, with full-width punctuation: `逗号` ，, `句号` 。, `问号` ？, `感叹号` ！, `冒号` ：, `分号` ；, `换行` (new line), and the other commands listed under `language_settings.zh.punctuation` in `config.yaml`. A punctuation word may be heard as a homophone (`问好` for `问号`), more often when said alone after a pause. The checks were run on synthetic voices.
 
 ### Trigger Modes
 
