@@ -56,6 +56,8 @@ vosk_models:
     path_relative: "vosk-model/vosk-model-small-de-0.15"
   - name: "es"
     path_relative: "vosk-model/vosk-model-small-es-0.42"
+  - name: "zh"
+    path_relative: "vosk-model/vosk-model-small-cn-0.22"
 ```
 
 Un modèle qui est déclaré mais qui n'est pas présent sur le disque est signalé au démarrage et ignoré ; le démarrage échoue uniquement si aucun modèle ne peut être chargé.
@@ -154,7 +156,7 @@ injection:
 
 ### `language_settings`
 
-Cette section contient des paramètres spécifiques à une langue. La configuration par défaut comprend quatre options : `en`, `fr`, `de`, `es`.
+Cette section contient des paramètres spécifiques à une langue. La configuration par défaut comprend cinq blocs : `en`, `fr`, `de`, `es`, `zh`. Un fichier de configuration écrit par une version antérieure reçoit du fichier livré le bloc d'une langue qui lui manque ; le fichier lui-même n'est jamais réécrit.
 
 -   **`voice_commands`**: les deux mots `wake_phrase` et `stop_phrase` pour cette langue. Deux mots de sorte qu'une phrase ordinaire ne les déclenche jamais. Les accents ne comptent pas dans la comparaison avec ce qui est entendu : `demarre` reconnaît « démarre ». (Les anciennes clés à un seul mot `start_word` / `stop_word` sont toujours lues si elles sont présentes, pour assurer la compatibilité descendante.)
 -   **`punctuation`**: Un dictionnaire pour insérer automatiquement la ponctuation, organisé en groupes logiques. Les caractères `¿` et `¡` espagnols ne sont insérés que par des commandes explicites (`"abrir interrogación"`, `"abrir exclamación"`), et jamais automatiquement.
@@ -196,10 +198,15 @@ language_settings:
 Remplace une branche française codée en dur. Pour chaque langue :
 
 -   **`thin_space`** (booléen) : insère un espace insécable étroit (U+202F) avant les symboles listés dans `space_before`. Utilisez `true` pour le français, et `false` ailleurs. Désactivez cette option si l'espace étroit perturbe `grep` ou votre terminal.
--   **`space_before`** (liste) : symboles qui nécessitent un séparateur initial (un espace étroit lorsque `thin_space`, sinon un espace simple). Vide pour l'anglais, l'allemand et l'espagnol.
+-   **`space_before`** (liste) : symboles qui nécessitent un séparateur initial (un espace étroit lorsque `thin_space`, sinon un espace simple). Vide pour l'anglais, l'allemand, l'espagnol et le chinois.
 -   **`space_after`** (liste) : symboles suivis d'un espace.
 -   **`capitalize_sentence_start`** (booléen) : met en majuscule le premier mot de chaque phrase. En allemand, seules les phrases commencent par une majuscule ; les noms communs restent tels quels, car une capitalisation fiable des noms nécessiterait un analyseur morphologique.
--   **`quote_open`** / **`quote_close`** : guillemets ouvrants et fermants (utilisez `« »` pour le français, `„ "` pour l'allemand).
+-   **`quote_open`** / **`quote_close`** : guillemets ouvrants et fermants (utilisez `« »` pour le français, `„ "` pour l'allemand, `“ ”` pour le chinois).
+-   **`word_spacing`** (booléen, `true` par défaut) : `false` pour le chinois. Les espaces que le modèle met entre les mots sont retirées à la frappe (celles entre deux mots latins restent), et les commandes de ponctuation sont comparées caractère par caractère, quel que soit le découpage du modèle.
+
+#### Le chinois
+
+Les phrases de réveil et d'arrêt de `language_settings.zh` gardent une espace entre les mots du vocabulaire du modèle (`开始 输入`, `停止 输入`) : la grammaire restreinte de l'écoute en a besoin, et la phrase est reconnue quel que soit le découpage de ce qui est entendu. `isolated_aliases` est vide pour le chinois : un mot de ponctuation dit seul peut être entendu comme un homophone (`问好` pour `问号`, `都好` pour `逗号`), et ces mots sont du chinois ordinaire ; ajoutez-y une correction si votre voix l'exige.
 
 ### `interaction`
 

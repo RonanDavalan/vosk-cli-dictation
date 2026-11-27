@@ -55,6 +55,8 @@ vosk_models:
     path_relative: "vosk-model/vosk-model-small-de-0.15"
   - name: "es"
     path_relative: "vosk-model/vosk-model-small-es-0.42"
+  - name: "zh"
+    path_relative: "vosk-model/vosk-model-small-cn-0.22"
 ```
 
 Un modelo que se declara pero no está presente en el disco se informa al inicio y se omite; el inicio solo falla si no se puede cargar ningún modelo.
@@ -153,7 +155,7 @@ injection:
 
 ### `language_settings`
 
-Esta sección contiene configuraciones específicas para un idioma. La configuración de fábrica incluye cuatro: `en`, `fr`, `de`, `es`.
+Esta sección contiene configuraciones específicas para un idioma. La configuración de fábrica incluye cinco: `en`, `fr`, `de`, `es`, `zh`. Un archivo de configuración escrito por una versión anterior recibe del archivo incluido el bloque de un idioma que le falte; el archivo en sí nunca se reescribe.
 
 -   **`voice_commands`**: Las dos palabras `wake_phrase` y `stop_phrase` para este idioma. Dos palabras para que una oración normal nunca las active. Los acentos no cuentan al compararlas con lo que se oye: `demarre` reconoce «démarre». (Las antiguas claves de una sola palabra `start_word` / `stop_word` se siguen leyendo si están presentes, para compatibilidad con versiones anteriores.)
 -   **`punctuation`**: Un diccionario para insertar automáticamente la puntuación, organizado en grupos lógicos. Los signos `¿` y `¡` en español solo se insertan mediante comandos explícitos (`"abrir interrogación"`, `"abrir exclamación"`), nunca automáticamente.
@@ -195,10 +197,15 @@ language_settings:
 Reemplaza lo que antes era una rama francesa codificada de forma rígida. Por idioma:
 
 -   **`thin_space`** (booleano): inserta un espacio delgado sin ruptura (U+202F) antes de los símbolos listados en `space_before`. Usa `true` para francés, y `false` en otros casos. Desactívalo si el espacio delgado causa problemas en `grep` o en tu terminal.
--   **`space_before`** (lista): símbolos que tienen un separador al principio (un espacio delgado cuando se usa `thin_space`, de lo contrario, un espacio normal). Vacío para inglés, alemán y español.
+-   **`space_before`** (lista): símbolos que tienen un separador al principio (un espacio delgado cuando se usa `thin_space`, de lo contrario, un espacio normal). Vacío para inglés, alemán, español y chino.
 -   **`space_after`** (lista): símbolos seguidos de un espacio.
 -   **`capitalize_sentence_start`** (booleano): capitaliza la primera palabra de cada oración. En alemán, solo se capitalizan los inicios de las oraciones; los sustantivos comunes se dejan como están, ya que la capitalización de sustantivos confiable requeriría un analizador morfológico.
--   **`quote_open`** / **`quote_close`**: comillas de apertura y cierre (usa `« »` para francés, `„ "` para alemán).
+-   **`quote_open`** / **`quote_close`**: comillas de apertura y cierre (usa `« »` para francés, `„ "` para alemán, `“ ”` para chino).
+-   **`word_spacing`** (booleano, `true` por defecto): `false` para chino. Los espacios que el modelo pone entre palabras se quitan al escribir (los espacios entre dos palabras latinas se conservan), y las órdenes de puntuación se comparan carácter a carácter, sea cual sea la división del modelo.
+
+#### El chino
+
+Las frases de activación y de parada de `language_settings.zh` conservan un espacio entre las palabras del vocabulario del modelo (`开始 输入`, `停止 输入`): la gramática restringida de la escucha lo necesita, y la frase se reconoce sea cual sea la división de lo oído. `isolated_aliases` está vacío para el chino: una palabra de puntuación dicha sola puede oírse como un homófono (`问好` por `问号`, `都好` por `逗号`), y esas palabras son chino corriente; añada allí una corrección si su voz lo requiere.
 
 ### `interaction`
 

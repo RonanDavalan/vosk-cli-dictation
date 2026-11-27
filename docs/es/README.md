@@ -8,7 +8,7 @@
   <a href="#"><img src="https://img.shields.io/badge/Contribuciones-Bienvenidas-brightgreen.svg" alt="Contribuciones bienvenidas"></a>
 </p>
 
-[English](../../README.md) | [Français](../fr/README.md) | [Deutsch](../de/README.md) | **Español**
+[English](../../README.md) | [Français](../fr/README.md) | [Deutsch](../de/README.md) | **Español** | [中文](../zh/README.md)
 
 <p align="center">
   <a href="https://vosk.davalan.fr/"><strong>¡Visita la página de inicio oficial para un recorrido completo!</strong></a>
@@ -29,7 +29,7 @@ Esta herramienta nació de la necesidad de un sistema de dictado robusto, ejecut
 ## Características principales
 
 *   **Integración en todo el sistema:** dicta en cualquier aplicación activa (terminal, navegador, editor de código, etc.).
-*   **Compatibilidad con varios idiomas:** funciona desde la instalación con **inglés**, **francés**, **alemán** y **español**.
+*   **Compatibilidad con varios idiomas:** funciona desde la instalación con **inglés**, **francés**, **alemán**, **español** y **chino** (mandarín, escrito sin espacios entre caracteres).
 *   **Control universal:** una sesión en curso se maneja por un socket Unix privado; el mismo comando vinculado a un atajo del escritorio (`vosk-cli-dictation --toggle`, `--sleep`, `--status`) la controla en cualquier escritorio, Wayland nativo incluido. Los atajos globales de `pynput` siguen siendo una comodidad de mejor esfuerzo: bajo Wayland solo llegan a las ventanas de XWayland, no a las ventanas nativas de Wayland.
 *   **Totalmente personalizable:** configura los colores de la interfaz, los atajos, las frases de activación por voz, la tipografía por idioma y los alias de reconocimiento en un sencillo archivo `config.yaml`.
 *   **Puntuación completa:** dicta toda la gama de signos de puntuación con órdenes de voz naturales.
@@ -68,11 +68,11 @@ La primera vez que se configura el paquete, construye un entorno virtual privado
 Después descarga un modelo de voz y empieza a dictar:
 
 ```bash
-vosk-cli-dictation --download-model fr   # también: en, de, es
+vosk-cli-dictation --download-model fr   # también: en, de, es, zh
 vosk-cli-dictation -l fr
 ```
 
-Añade `--model-size big` para el modelo completo (`vosk-cli-dictation --download-model fr --model-size big`): de 1,4 a 1,9 GB según el idioma, y unas tres veces ese tamaño de espacio libre en disco mientras se descomprime.
+Añade `--model-size big` para el modelo completo (`vosk-cli-dictation --download-model fr --model-size big`): de 1,3 a 1,9 GB según el idioma, y unas tres veces ese tamaño de espacio libre en disco mientras se descomprime.
 
 Si inicias la herramienta sin ningún modelo instalado, ofrece la descarga de forma interactiva. Un modelo ausente se señala sin ser fatal, mientras se cargue un idioma. Los modelos descargados se verifican con SHA256 y se guardan en `~/.local/share/vosk-models/`.
 
@@ -105,7 +105,7 @@ pip install -r requirements.txt
 Descarga un modelo y ejecuta el script:
 
 ```bash
-python3 src/main.py --download-model fr   # también: en, de, es
+python3 src/main.py --download-model fr   # también: en, de, es, zh
 python3 src/main.py -l fr                 # el idioma por defecto viene de config.yaml
 python3 src/main.py --diagnose            # comprobar el entorno sin iniciar una sesión
 ```
@@ -145,13 +145,17 @@ Para acceder con más facilidad, puedes añadir una función al archivo de confi
 
 El modelo de idioma se elige según el orden de prioridad siguiente:
 
-1.  **Opción de línea de comandos (prioridad más alta):** usa `-l en`, `-l fr`, `-l de` o `-l es` para imponer un idioma en la sesión.
+1.  **Opción de línea de comandos (prioridad más alta):** usa `-l en`, `-l fr`, `-l de`, `-l es` o `-l zh` para imponer un idioma en la sesión.
 2.  **Elección recordada:** un idioma o modelo elegido mientras una sesión está en marcha (`set-lang`, `set-model`, véase más abajo) se guarda en `~/.local/state/vosk-cli-dictation/selection.yaml` y se reutiliza en el siguiente arranque.
 3.  **`default_model` de `config.yaml`:** un código de idioma, o `system` —el valor de fábrica, que también se usa si falta la clave—, que sigue el idioma de la sesión (`LC_ALL`, `LC_MESSAGES` y luego `LANG`) si hay un modelo instalado para él, y el inglés en caso contrario.
 
 ### Frases de activación por voz
 
 Cada idioma tiene una **frase de activación** y una **frase de parada** de dos palabras (valores de fábrica: `start dictation` / `stop dictation` en inglés). Dos palabras en lugar de una, para que una frase corriente nunca las dispare por accidente. Di la frase de activación para empezar a dictar y la frase de parada para terminar y copiar el resultado. Decir una frase dos veces seguidas (`stop dictation stop dictation`) la escribe literalmente en lugar de dispararla. Si la frase de parada se oye con una confianza de reconocimiento baja, se descarta en lugar de escribirse en tu documento: repítela o usa `--finalize`. Las frases se configuran por idioma en `language_settings.<lang>.voice_commands`.
+
+### El chino
+
+El chino (mandarín, caracteres simplificados) usa los modelos chinos de Vosk (Apache 2.0): 44 MB el ligero, 1,4 GB el completo. Diga `开始 输入` para empezar y `停止 输入` para terminar; el espacio en `config.yaml` separa las dos palabras del vocabulario del modelo. El texto se escribe sin espacios entre caracteres, con puntuación de ancho completo: `逗号` ，, `句号` 。, `问号` ？, `感叹号` ！, `冒号` ：, `分号` ；, `换行` (nueva línea), y las demás órdenes de `language_settings.zh.punctuation` en `config.yaml`. Una palabra de puntuación dicha sola, tras una pausa, puede oírse como un homófono (`问好` por `问号`): dígala a continuación de la frase. Las comprobaciones se hicieron con voces sintéticas.
 
 ### Modos de activación
 
@@ -174,7 +178,7 @@ Vincula estos comandos a los ajustes de atajos de teclado de tu escritorio (KDE,
 
 ### Cambiar de idioma y de modelo sin reiniciar
 
-Una sesión en curso cambia de idioma o de modelo sin reiniciar, y el texto ya escrito se conserva. Dos peticiones lo hacen: `set-lang fr|en|de|es|system` y `set-model <carpeta del modelo>` (un nombre de carpeta de la lista `models` que muestra `--info`). El modelo nuevo se carga en segundo plano mientras el actual sigue sirviendo, y lo reemplaza entre dos enunciados; si la carga falla, se mantiene el modelo actual y `last_error` en `--info` dice por qué. La elección se recuerda en `selection.yaml` (véase la selección del idioma). Las peticiones van directamente al socket; sirve cualquier herramienta que escriba una línea en un socket Unix, aquí `socat`:
+Una sesión en curso cambia de idioma o de modelo sin reiniciar, y el texto ya escrito se conserva. Dos peticiones lo hacen: `set-lang fr|en|de|es|zh|system` y `set-model <carpeta del modelo>` (un nombre de carpeta de la lista `models` que muestra `--info`). El modelo nuevo se carga en segundo plano mientras el actual sigue sirviendo, y lo reemplaza entre dos enunciados; si la carga falla, se mantiene el modelo actual y `last_error` en `--info` dice por qué. La elección se recuerda en `selection.yaml` (véase la selección del idioma). Las peticiones van directamente al socket; sirve cualquier herramienta que escriba una línea en un socket Unix, aquí `socat`:
 
 ```bash
 printf 'set-lang en\n' | socat - UNIX-CONNECT:$XDG_RUNTIME_DIR/vosk-cli-dictation.sock   # -> OK ÉCOUTE
@@ -221,7 +225,7 @@ Mientras el script se ejecuta en un terminal, también puedes escribir estos com
 *   **micrófono azul bajo una luna creciente**: `VEILLE`, el micrófono está liberado;
 *   **micrófono verde en contorno**: no hay ningún dictado en marcha; un clic lo inicia.
 
-Un clic izquierdo inicia el dictado si está apagado y lo alterna en caso contrario. El menú del clic derecho inicia o detiene el dictado, lo pone en reposo profundo o lo despierta, termina y copia el texto, cancela la sesión, y elige el idioma (seguir el sistema o uno de los cuatro; un idioma sin modelo se marca «por descargar»), el modelo (ligero o completo, con su tamaño si falta; la descarga arranca desde el menú y una notificación avisa cuando termina), el refinado por Whisper (ofrecido cuando `faster-whisper` está instalado, en gris con su motivo si no; el primer uso de un tamaño descarga sus pesos y una notificación avisa del principio y del final) y la corrección (en gris, con su motivo, mientras el dictado en curso no la anuncie), luego «Volver a la configuración», activar el dictado por voz o salir de él, «Iniciar el icono al abrir la sesión» (una entrada XDG Autostart) y salir del icono. El dictado iniciado desde el icono corre separado de cualquier terminal; su salida va a `~/.local/state/vosk-cli-dictation/instance.log`. En un escritorio sin área de notificación (GNOME sin extensión), el icono dice una vez, con una notificación de escritorio, cómo activar «AppIndicator and KStatusNotifierItem Support»; los subcomandos de control de arriba siguen funcionando.
+Un clic izquierdo inicia el dictado si está apagado y lo alterna en caso contrario. El menú del clic derecho inicia o detiene el dictado, lo pone en reposo profundo o lo despierta, termina y copia el texto, cancela la sesión, y elige el idioma (seguir el sistema o uno de los cinco; un idioma sin modelo se marca «por descargar»), el modelo (ligero o completo, con su tamaño si falta; la descarga arranca desde el menú y una notificación avisa cuando termina), el refinado por Whisper (ofrecido cuando `faster-whisper` está instalado, en gris con su motivo si no; el primer uso de un tamaño descarga sus pesos y una notificación avisa del principio y del final) y la corrección (en gris, con su motivo, mientras el dictado en curso no la anuncie), luego «Volver a la configuración», activar el dictado por voz o salir de él, «Iniciar el icono al abrir la sesión» (una entrada XDG Autostart) y salir del icono. El dictado iniciado desde el icono corre separado de cualquier terminal; su salida va a `~/.local/state/vosk-cli-dictation/instance.log`. En un escritorio sin área de notificación (GNOME sin extensión), el icono dice una vez, con una notificación de escritorio, cómo activar «AppIndicator and KStatusNotifierItem Support»; los subcomandos de control de arriba siguen funcionando.
 
 <p align="center">
   <img src="../../assets/images/menu-icone-es.png" alt="Menú del clic derecho del icono del área de notificación: estado del dictado, idioma, modelo, refinado con Whisper, terminar y copiar el texto." width="560">

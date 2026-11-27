@@ -87,6 +87,8 @@ vosk_models:
     path_relative: "vosk-model/vosk-model-small-de-0.15"
   - name: "es"
     path_relative: "vosk-model/vosk-model-small-es-0.42"
+  - name: "zh"
+    path_relative: "vosk-model/vosk-model-small-cn-0.22"
 ```
 
 A model that is declared but not present on disk is reported at startup and skipped; startup only fails if no model at all can be loaded.
@@ -186,7 +188,7 @@ injection:
 ### `language_settings`
 
 This section contains settings that are specific to a language. The factory
-configuration ships four: `en`, `fr`, `de`, `es`.
+configuration ships five: `en`, `fr`, `de`, `es`, `zh`. A configuration file written by an earlier version receives the block of a language it lacks from the shipped file; the file itself is never rewritten.
 
 -   **`voice_commands`**: the two-word `wake_phrase` and `stop_phrase` for this language. Two words so an ordinary sentence never triggers them. Accents do not count when the phrase is compared with what is heard: `demarre` matches "démarre". (The former single-word `start_word` / `stop_word` keys are still read if present, for backward compatibility.)
 -   **`punctuation`**: A dictionary to automatically insert punctuation, organized into logical groups. Spanish `¿` and `¡` are inserted only by explicit commands (`"abrir interrogación"`, `"abrir exclamación"`), never automatically. Two optional keys, set per language under `language_settings.<lang>.punctuation`, control the recognition mode: **`mode`** (`"inline"` by default, or `"explicit"`) and **`trigger`** (the word that gates punctuation in `explicit` mode, e.g. `"ponctuation"` for French, `"punctuation"` for English). In `explicit` mode a punctuation command is only converted when the `trigger` immediately precedes it — the trigger is then consumed and never typed; otherwise the words are typed literally (`"ponctuation virgule"` → `,`, but a bare `"virgule"` stays a word). The trigger word is only consumed when a known command follows it, so it can still be dictated as an ordinary word elsewhere. Use `explicit` when you dictate prose that mentions punctuation by name; keep `inline` for fast formal dictation.
@@ -253,10 +255,15 @@ language_settings:
 Replaces what used to be a hard-coded French branch. Per language:
 
 -   **`thin_space`** (boolean): insert a narrow no-break space (U+202F) before the symbols listed in `space_before`. `true` for French, `false` elsewhere. Disable it if the thin space breaks `grep` or your terminal.
--   **`space_before`** (list): symbols that take a leading separator (a thin space when `thin_space`, otherwise a plain space). Empty for English, German and Spanish.
+-   **`space_before`** (list): symbols that take a leading separator (a thin space when `thin_space`, otherwise a plain space). Empty for English, German, Spanish and Chinese.
 -   **`space_after`** (list): symbols followed by a space.
 -   **`capitalize_sentence_start`** (boolean): capitalize the first word of each sentence. German capitalizes only sentence starts — common nouns are left as recognized, since reliable noun capitalization would need a morphological analyzer.
--   **`quote_open`** / **`quote_close`**: opening and closing quotation marks (`« »` for French, `„ "` for German).
+-   **`quote_open`** / **`quote_close`**: opening and closing quotation marks (`« »` for French, `„ "` for German, `“ ”` for Chinese).
+-   **`word_spacing`** (boolean, default `true`): `false` for Chinese. The spaces the model puts between words are removed at typing (spaces between two Latin words stay), and punctuation commands are compared character by character, whatever the way the model split them.
+
+#### Chinese
+
+The wake and stop phrases of `language_settings.zh` keep a space between the words of the model's vocabulary (`开始 输入`, `停止 输入`): the restricted grammar used while listening needs it, and the phrase is recognized however the model splits what it hears. `isolated_aliases` is empty for Chinese: a punctuation word said alone may be heard as a homophone (`问好` for `问号`, `都好` for `逗号`), and those words are ordinary Chinese; add a correction there if your voice calls for it.
 
 
 ### `interaction`

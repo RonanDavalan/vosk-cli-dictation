@@ -42,7 +42,7 @@ raccourcis de votre environnement de bureau pour un contrôle qui marche partout
 
 **-l** *LANG*, **\--lang** *LANG*
 :   Force la langue de l'interface et de la reconnaissance vocale pour cette session
-    (`en`, `fr`, `de` ou `es`), en remplaçant le choix mémorisé et la valeur de
+    (`en`, `fr`, `de`, `es` ou `zh`), en remplaçant le choix mémorisé et la valeur de
     `default_model` du fichier de configuration. *LANG* doit correspondre au nom d'un des
     modèles déclarés sous `vosk_models` dans le fichier de configuration.
 
@@ -62,7 +62,7 @@ raccourcis de votre environnement de bureau pour un contrôle qui marche partout
 
 **\--model-size** *small*|*big*
 :   Avec **\--download-model** : le petit modèle (par défaut) ou le modèle
-    complet (de 1,4 à 1,9 Go selon la langue, environ trois fois plus d'espace
+    complet (de 1,3 à 1,9 Go selon la langue, environ trois fois plus d'espace
     disque libre pendant la décompression).
 
 # GESTION D'UNE SESSION EN COURS
@@ -103,7 +103,7 @@ Quatre requêtes de plus s'écrivent directement dans la socket (par exemple
 `printf 'set-lang en\n' | socat - UNIX-CONNECT:$XDG_RUNTIME_DIR/vosk-cli-dictation.sock`). Elles changent une
 session en cours sans la relancer :
 
-`set-lang` *fr*|*en*|*de*|*es*|*system*
+`set-lang` *fr*|*en*|*de*|*es*|*zh*|*system*
 :   Change la langue. Le modèle de cette langue, à la taille actuelle s'il est
     installé, se charge en arrière-plan et remplace l'actuel entre deux énoncés.
 
@@ -141,6 +141,10 @@ Allemand
 
 Espagnol
 :   **"iniciar dictado"** / **"terminar dictado"**.
+
+Chinois
+:   **"开始 输入"** / **"停止 输入"**. Le texte chinois s'écrit sans espace entre
+    les caractères, avec la ponctuation pleine chasse (`逗号` ，, `句号` 。, `问号` ？).
 
 Une phrase de déclenchement n'est activée que lorsque la moyenne de la confiance de reconnaissance de ses mots dépasse `recognition.confidence_threshold` (valeur par défaut `0.55`, surchargeable par langue). Une phrase d'arrêt entendue sous le seuil est absorbée — ni exécutée, ni écrite dans le document — et un indice est affiché ; répétez-la, ou utilisez `--finalize`. Pendant la dictée, un second reconnaisseur léger restreint à la phrase d'arrêt fournit un arrêt de haute confiance indépendant de ce seuil (`recognition.restricted_stop_in_dictation`, inactif par défaut, surchargeable par langue). Prononcer une phrase deux fois de suite la transcrit littéralement plutôt que de déclencher une action.
 

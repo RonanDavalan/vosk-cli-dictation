@@ -42,7 +42,7 @@ funktioniert.
 
 **-l** *LANG*, **\--lang** *LANG*
 :   Erzwingt die Schnittstellen- und Spracherkennungsprache für diese Sitzung
-    (`en`, `fr`, `de` oder `es`), wobei die gemerkte Auswahl und der Wert `default_model` aus
+    (`en`, `fr`, `de`, `es` oder `zh`), wobei die gemerkte Auswahl und der Wert `default_model` aus
     der Konfigurationsdatei überschrieben werden. *LANG* muss mit dem Namen eines
     der unter `vosk_models` in der Konfigurationsdatei definierten Modelle übereinstimmen.
 
@@ -62,7 +62,7 @@ funktioniert.
 
 **\--model-size** *small*|*big*
 :   Mit **\--download-model**: das kleine Modell (Standard) oder das
-    vollständige Modell (je nach Sprache 1,4 bis 1,9 GB, beim Entpacken etwa
+    vollständige Modell (je nach Sprache 1,3 bis 1,9 GB, beim Entpacken etwa
     das Dreifache an freiem Speicherplatz).
 
 # STEUERUNG EINER LAUFENDEN SITZUNG
@@ -103,7 +103,7 @@ Vier weitere Anfragen werden direkt in den Socket geschrieben (zum Beispiel
 `printf 'set-lang en\n' | socat - UNIX-CONNECT:$XDG_RUNTIME_DIR/vosk-cli-dictation.sock`). Sie ändern eine
 laufende Sitzung ohne Neustart:
 
-`set-lang` *fr*|*en*|*de*|*es*|*system*
+`set-lang` *fr*|*en*|*de*|*es*|*zh*|*system*
 :   Wechselt die Sprache. Das Modell dieser Sprache, in der aktuellen Größe,
     wenn installiert, wird im Hintergrund geladen und ersetzt das aktuelle
     zwischen zwei Äußerungen.
@@ -143,6 +143,11 @@ Deutsch
 
 Spanisch
 :   **"iniciar dictado"** / **"terminar dictado"**.
+
+Chinesisch
+:   **"开始 输入"** / **"停止 输入"**. Chinesischer Text wird ohne Leerzeichen
+    zwischen den Zeichen getippt, mit vollbreiten Satzzeichen (`逗号` ，, `句号` 。,
+    `问号` ？).
 
 Eine Auslösephrase wird nur berücksichtigt, wenn die durchschnittliche
 Erkennungsgenauigkeit ihrer Wörter `recognition.confidence_threshold` überschreitet

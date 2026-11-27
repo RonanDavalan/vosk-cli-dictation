@@ -63,7 +63,7 @@ settings for control that works everywhere.
 
 **-l** *LANG*, **\--lang** *LANG*
 :   Force the interface and speech recognition language for this session
-    (`en`, `fr`, `de` or `es`), overriding the remembered choice and the
+    (`en`, `fr`, `de`, `es` or `zh`), overriding the remembered choice and the
     `default_model` value of the configuration file. *LANG* must match the name of one of the
     models declared under `vosk_models` in the configuration file.
 
@@ -125,7 +125,7 @@ Four further requests are written to the socket directly (for example
 `printf 'set-lang en\n' | socat - UNIX-CONNECT:$XDG_RUNTIME_DIR/vosk-cli-dictation.sock`). They change a
 running session without restarting it:
 
-`set-lang` *fr*|*en*|*de*|*es*|*system*
+`set-lang` *fr*|*en*|*de*|*es*|*zh*|*system*
 :   Change the language. The model of that language, at the current size when
     it is installed, loads in the background and replaces the current one
     between two utterances.
@@ -167,6 +167,10 @@ German
 
 Spanish
 :   **"iniciar dictado"** / **"terminar dictado"**.
+
+Chinese
+:   **"开始 输入"** / **"停止 输入"**. Chinese text is typed without spaces between
+    characters, with full-width punctuation (`逗号` ，, `句号` 。, `问号` ？).
 
 A trigger phrase is only acted on when the average recognition confidence
 of its words clears `recognition.confidence_threshold` (default `0.55`,

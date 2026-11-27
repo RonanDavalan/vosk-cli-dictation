@@ -60,7 +60,7 @@ Le menu du clic droit, dans cet ordre :
 
 1.  une ligne d'état : état, langue, moteur ;
 2.  démarrer ou arrêter la dictée ; mettre en veille ou réveiller ; terminer et copier le texte ; annuler la session ;
-3.  **Langue** : suivre le système, ou français, anglais, allemand, espagnol ; une langue sans modèle installé se lit « à télécharger » ;
+3.  **Langue** : suivre le système, ou français, anglais, allemand, espagnol, chinois ; une langue sans modèle installé se lit « à télécharger » ;
 4.  **Modèle** : léger ou complet ; un modèle absent montre sa taille, et le choisir lance son téléchargement, avec une notification à la fin ;
 5.  **Finition** : *Aucune* et les tailles de Whisper, chacune marquée `GPU` ou `CPU` ; grisée avec sa raison quand `faster-whisper` manque ; le premier usage d'une taille télécharge ses poids, avec une notification au début et à la fin. **Correction** : grisée avec sa raison tant que la dictée en cours n'annonce pas d'options ;
 6.  revenir à la configuration (oublier le choix mémorisé) ;

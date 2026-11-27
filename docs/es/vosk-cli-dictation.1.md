@@ -43,7 +43,7 @@ funcione en todas partes.
 
 **-l** *LANG*, **--lang** *LANG*
 :   Fuerza el idioma de la interfaz y el reconocimiento de voz para esta sesión
-    (`en`, `fr`, `de` o `es`), sobrescribiendo la elección recordada y el valor de
+    (`en`, `fr`, `de`, `es` o `zh`), sobrescribiendo la elección recordada y el valor de
     `default_model` del archivo de configuración. *LANG* debe coincidir con el nombre de uno de los
     modelos declarados en `vosk_models` en el archivo de configuración.
 
@@ -63,7 +63,7 @@ funcione en todas partes.
 
 **\--model-size** *small*|*big*
 :   Con **\--download-model**: el modelo pequeño (por defecto) o el modelo
-    completo (de 1,4 a 1,9 GB según el idioma, unas tres veces ese tamaño de
+    completo (de 1,3 a 1,9 GB según el idioma, unas tres veces ese tamaño de
     espacio libre en disco mientras se descomprime).
 
 # CONTROLANDO UNA SESIÓN EN CURSO
@@ -105,7 +105,7 @@ Cuatro peticiones más se escriben directamente en el socket (por ejemplo
 `printf 'set-lang en\n' | socat - UNIX-CONNECT:$XDG_RUNTIME_DIR/vosk-cli-dictation.sock`). Cambian una
 sesión en curso sin reiniciarla:
 
-`set-lang` *fr*|*en*|*de*|*es*|*system*
+`set-lang` *fr*|*en*|*de*|*es*|*zh*|*system*
 :   Cambia el idioma. El modelo de ese idioma, del tamaño actual si está
     instalado, se carga en segundo plano y reemplaza al actual entre dos
     enunciados.
@@ -143,6 +143,10 @@ Alemán
 
 Español
 :   **"iniciar dictado"** / **"terminar dictado"**.
+
+Chino
+:   **"开始 输入"** / **"停止 输入"**. El texto chino se escribe sin espacios entre
+    caracteres, con puntuación de ancho completo (`逗号` ，, `句号` 。, `问号` ？).
 
 Una frase disparadora solo se activa cuando la confianza promedio de reconocimiento
 de sus palabras supera el umbral `recognition.confidence_threshold` (valor predeterminado

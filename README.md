@@ -8,7 +8,7 @@
   <a href="#"><img src="https://img.shields.io/badge/Contributions-Welcome-brightgreen.svg" alt="Contributions Welcome"></a>
 </p>
 
-**English** | [Français](docs/fr/README.md) | [Deutsch](docs/de/README.md) | [Español](docs/es/README.md)
+**English** | [Français](docs/fr/README.md) | [Deutsch](docs/de/README.md) | [Español](docs/es/README.md) | [中文](docs/zh/README.md)
 
 <p align="center">
   <a href="https://vosk.davalan.fr/"><strong>Visit the Official Homepage for a full tour!</strong></a>
@@ -29,7 +29,7 @@ This tool was born from the need for a robust, locally-run dictation system on G
 ## Key Features
 
 *   **System-Wide Integration:** Dictate into any active application (terminal, browser, code editor, etc.).
-*   **Multi-Language Support:** Works out-of-the-box with **English**, **French**, **German** and **Spanish**.
+*   **Multi-Language Support:** Works out-of-the-box with **English**, **French**, **German**, **Spanish** and **Chinese** (Mandarin, typed without spaces between characters).
 *   **Universal Control:** A running session is driven through a private Unix socket, so the same command bound to a desktop shortcut (`vosk-cli-dictation --toggle`, `--sleep`, `--status`) controls it on any desktop — native Wayland included. Global hotkeys via `pynput` remain as a best-effort convenience: under Wayland they reach only XWayland windows, not native-Wayland ones.
 *   **Fully Customizable:** Configure UI colors, shortcuts, voice trigger phrases, per-language typography and recognition aliases in a simple `config.yaml` file.
 *   **Full Punctuation:** Dictate a complete range of punctuation with natural voice commands.
@@ -68,11 +68,11 @@ The first time the package is configured it builds a private virtual environment
 Then fetch a speech model and start dictating:
 
 ```bash
-vosk-cli-dictation --download-model fr   # also: en, de, es
+vosk-cli-dictation --download-model fr   # also: en, de, es, zh
 vosk-cli-dictation -l fr
 ```
 
-Add `--model-size big` for the full model (`vosk-cli-dictation --download-model fr --model-size big`): from 1.4 to 1.9 GB depending on the language, and about three times that in free disk space while it unpacks.
+Add `--model-size big` for the full model (`vosk-cli-dictation --download-model fr --model-size big`): from 1.3 to 1.9 GB depending on the language, and about three times that in free disk space while it unpacks.
 
 If you start the tool with no model installed, it offers the download interactively. A missing model is reported, not fatal, as long as one language loads. Downloaded models are verified by SHA256 and stored under `~/.local/share/vosk-models/`.
 
@@ -105,7 +105,7 @@ pip install -r requirements.txt
 Fetch a model and run the script:
 
 ```bash
-python3 src/main.py --download-model fr   # also: en, de, es
+python3 src/main.py --download-model fr   # also: en, de, es, zh
 python3 src/main.py -l fr                 # default language comes from config.yaml
 python3 src/main.py --diagnose            # check the environment without starting a session
 ```
@@ -145,13 +145,17 @@ For easier access, you can add a function to your shell's configuration file (e.
 
 The language model is chosen based on the following priority:
 
-1.  **Command-Line Flag (Highest Priority):** Use `-l en`, `-l fr`, `-l de` or `-l es` to force a specific language for the session.
+1.  **Command-Line Flag (Highest Priority):** Use `-l en`, `-l fr`, `-l de`, `-l es` or `-l zh` to force a specific language for the session.
 2.  **Remembered choice:** a language or model chosen while a session runs (`set-lang`, `set-model`, see below) is stored in `~/.local/state/vosk-cli-dictation/selection.yaml` and reused at the next start.
 3.  **`default_model` in `config.yaml`:** a language code, or `system` — the factory value, also used when the key is missing — which follows the session language (`LC_ALL`, `LC_MESSAGES`, then `LANG`) when a model for that language is installed, and English otherwise.
 
 ### Voice Trigger Phrases
 
 Each language has a two-word **wake phrase** and **stop phrase** (factory defaults: `start dictation` / `stop dictation` in English). Two words rather than one so an ordinary sentence never triggers them by accident. Say the wake phrase to start dictating, the stop phrase to finish and copy the result. Saying a phrase twice in a row (`stop dictation stop dictation`) types it literally instead of triggering. If the stop phrase is heard but recognition confidence is low, it is swallowed rather than typed into your document — repeat it, or use `--finalize`. The phrases are configurable per language under `language_settings.<lang>.voice_commands`.
+
+### Chinese
+
+Chinese (Mandarin, simplified characters) uses the Vosk Chinese models (Apache 2.0): 44 MB for the light one, 1.4 GB for the full one. Say `开始 输入` to start and `停止 输入` to finish; the space in `config.yaml` separates the two words of the model's vocabulary. Text is typed without spaces between Chinese characters, with full-width punctuation: `逗号` ，, `句号` 。, `问号` ？, `感叹号` ！, `冒号` ：, `分号` ；, `换行` (new line), and the other commands listed under `language_settings.zh.punctuation` in `config.yaml`. A punctuation word said alone, after a pause, may be heard as a homophone (`问好` for `问号`): say it right after the sentence. The checks were run on synthetic voices.
 
 ### Trigger Modes
 
@@ -174,7 +178,7 @@ Bind these to your desktop's keyboard-shortcut settings (KDE, GNOME, Sway, labwc
 
 ### Changing Language and Model Without Restarting
 
-A running session changes language or model without restarting, and the text already typed stays. Two requests do it: `set-lang fr|en|de|es|system` and `set-model <model folder>` (a folder name from the `models` list that `--info` prints). The new model loads in the background while the current one keeps serving, and replaces it between two utterances; if loading fails, the current model stays and `last_error` in `--info` says why. The choice is remembered in `selection.yaml` (see Language Selection). The requests go straight to the socket; any tool that writes one line to a Unix socket will do, here `socat`:
+A running session changes language or model without restarting, and the text already typed stays. Two requests do it: `set-lang fr|en|de|es|zh|system` and `set-model <model folder>` (a folder name from the `models` list that `--info` prints). The new model loads in the background while the current one keeps serving, and replaces it between two utterances; if loading fails, the current model stays and `last_error` in `--info` says why. The choice is remembered in `selection.yaml` (see Language Selection). The requests go straight to the socket; any tool that writes one line to a Unix socket will do, here `socat`:
 
 ```bash
 printf 'set-lang en\n' | socat - UNIX-CONNECT:$XDG_RUNTIME_DIR/vosk-cli-dictation.sock   # -> OK ÉCOUTE
@@ -221,7 +225,7 @@ While the script is running in a terminal, you can also type these commands and 
 *   **blue microphone under a crescent moon**: `VEILLE`, the microphone is released;
 *   **green outlined microphone**: no dictation is running; a click launches it.
 
-A left click launches the dictation when it is off and toggles it otherwise. The right-click menu starts or stops dictation, sleeps or wakes it, finishes and copies the text, cancels the session, and chooses the language (follow the system or one of the four; a language without a model is marked "to download"), the model (light or full, with its size when it is missing; the download starts from the menu and a notification tells when it ends), the refinement by Whisper (offered when `faster-whisper` is installed, greyed with its reason otherwise; the first use of a size downloads its weights and a notification tells when it starts and ends) and the correction (greyed, with its reason, until the running dictation announces it), then "Revert to the configuration", activating voice dictation or quitting it, "Launch the icon at login" (an XDG Autostart entry) and quitting the icon. The dictation launched from the icon runs detached from any terminal; its output goes to `~/.local/state/vosk-cli-dictation/instance.log`. On a desktop with no notification area (GNOME without an extension), the icon says once, as a desktop notification, how to enable "AppIndicator and KStatusNotifierItem Support"; the control subcommands above keep working.
+A left click launches the dictation when it is off and toggles it otherwise. The right-click menu starts or stops dictation, sleeps or wakes it, finishes and copies the text, cancels the session, and chooses the language (follow the system or one of the five; a language without a model is marked "to download"), the model (light or full, with its size when it is missing; the download starts from the menu and a notification tells when it ends), the refinement by Whisper (offered when `faster-whisper` is installed, greyed with its reason otherwise; the first use of a size downloads its weights and a notification tells when it starts and ends) and the correction (greyed, with its reason, until the running dictation announces it), then "Revert to the configuration", activating voice dictation or quitting it, "Launch the icon at login" (an XDG Autostart entry) and quitting the icon. The dictation launched from the icon runs detached from any terminal; its output goes to `~/.local/state/vosk-cli-dictation/instance.log`. On a desktop with no notification area (GNOME without an extension), the icon says once, as a desktop notification, how to enable "AppIndicator and KStatusNotifierItem Support"; the control subcommands above keep working.
 
 <p align="center">
   <img src="assets/images/menu-icone-en.png" alt="Right-click menu of the notification-area icon: dictation state, language, model, Whisper refinement, finish and copy the text." width="560">

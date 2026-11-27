@@ -55,6 +55,8 @@ vosk_models:
     path_relative: "vosk-model/vosk-model-small-de-0.15"
   - name: "es"
     path_relative: "vosk-model/vosk-model-small-es-0.42"
+  - name: "zh"
+    path_relative: "vosk-model/vosk-model-small-cn-0.22"
 ```
 
 Ein Modell, das deklariert, aber nicht auf der Festplatte vorhanden ist, wird beim Start gemeldet und übersprungen; der Startvorgang schlägt nur fehl, wenn überhaupt kein Modell geladen werden kann.
@@ -153,7 +155,7 @@ injection:
 
 ### `language_settings`
 
-Dieser Abschnitt enthält Einstellungen, die für eine bestimmte Sprache gelten. Die Werkskonfiguration enthält vier: `en`, `fr`, `de`, `es`.
+Dieser Abschnitt enthält Einstellungen, die für eine bestimmte Sprache gelten. Die Werkskonfiguration enthält fünf: `en`, `fr`, `de`, `es`, `zh`. Eine von einer früheren Version geschriebene Konfigurationsdatei erhält den Block einer fehlenden Sprache aus der mitgelieferten Datei; die Datei selbst wird nie neu geschrieben.
 
 -   **`voice_commands`**: die zwei Wörter `wake_phrase` und `stop_phrase` für diese Sprache. Zwei Wörter, sodass ein normaler Satz sie nie auslöst. Akzente zählen beim Vergleich mit dem Gehörten nicht: `demarre` erkennt „démarre“. (Die vorherigen, einwortigen Schlüssel `start_word` / `stop_word` werden weiterhin gelesen, falls vorhanden, zur Abwärtskompatibilität.)
 -   **`punctuation`**: Ein Wörterbuch, um automatisch Satzzeichen einzufügen, das in logische Gruppen organisiert ist. Spanische Satzzeichen `¿` und `¡` werden nur durch explizite Befehle (`"abrir interrogación"`, `"abrir exclamación"`) eingefügt, niemals automatisch.
@@ -195,10 +197,15 @@ language_settings:
 Ersetzt eine bisher fest codierte französische Version. Pro Sprache:
 
 -   **`thin_space`** (boolean): Fügt einen schmalen, nicht-umbruchbaren Abstand (U+202F) vor den in `space_before` aufgeführten Symbolen ein. `true` für Französisch, `false` ansonsten. Deaktivieren Sie diese Option, wenn der schmale Abstand `grep` oder Ihr Terminal beeinträchtigt.
--   **`space_before`** (liste): Symbole, die einen führenden Trenner (einen schmalen Abstand, wenn `thin_space`, andernfalls ein normales Leerzeichen) benötigen. Leer für Englisch, Deutsch und Spanisch.
+-   **`space_before`** (liste): Symbole, die einen führenden Trenner (einen schmalen Abstand, wenn `thin_space`, andernfalls ein normales Leerzeichen) benötigen. Leer für Englisch, Deutsch, Spanisch und Chinesisch.
 -   **`space_after`** (liste): Symbole, denen ein Leerzeichen folgt.
 -   **`capitalize_sentence_start`** (boolean): Setzt den ersten Wort jedes Satzes groß. Im Deutschen werden nur Satzanfänge großgeschrieben; Eigennamen bleiben unverändert, da eine zuverlässige Großschreibung von Substantiven einen morphologischen Analysator erfordern würde.
--   **`quote_open`** / **`quote_close`**: öffnende und schließende Anführungszeichen (`« »` für Französisch, `„ "` für Deutsch).
+-   **`quote_open`** / **`quote_close`**: öffnende und schließende Anführungszeichen (`« »` für Französisch, `„ "` für Deutsch, `“ ”` für Chinesisch).
+-   **`word_spacing`** (boolean, Standardwert `true`): `false` für Chinesisch. Die Leerzeichen, die das Modell zwischen Wörter setzt, werden beim Tippen entfernt (Leerzeichen zwischen zwei lateinischen Wörtern bleiben), und Satzzeichenbefehle werden Zeichen für Zeichen verglichen, unabhängig davon, wie das Modell sie trennt.
+
+#### Chinesisch
+
+Aktivierungs- und Stoppphrase von `language_settings.zh` behalten ein Leerzeichen zwischen den Wörtern des Modellvokabulars (`开始 输入`, `停止 输入`): Die eingeschränkte Grammatik beim Lauschen braucht es, und die Phrase wird erkannt, wie auch immer das Gehörte getrennt wird. `isolated_aliases` ist für Chinesisch leer: Ein allein gesprochenes Satzzeichenwort kann als gleich klingendes Wort verstanden werden (`问好` statt `问号`, `都好` statt `逗号`), und das sind gewöhnliche chinesische Wörter; ergänzen Sie dort eine Korrektur, wenn Ihre Stimme es erfordert.
 
 ### `interaction`
 
