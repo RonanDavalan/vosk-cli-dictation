@@ -83,8 +83,11 @@ def test_wake_phrase_matches_any_segmentation(heard):
 
 
 def test_confidence_follows_the_words_that_carry_the_characters():
-    words = [{"word": "好的", "conf": 0.1}, {"word": "开始", "conf": 0.9},
-             {"word": "输入", "conf": 0.7}]
+    words = [
+        {"word": "好的", "conf": 0.1},
+        {"word": "开始", "conf": 0.9},
+        {"word": "输入", "conf": 0.7},
+    ]
     tokens = normalize_tokens("好的 开始 输入")
     needle = phrase_tokens("开始输入")
     idx = find_phrase(tokens, needle)
@@ -93,9 +96,12 @@ def test_confidence_follows_the_words_that_carry_the_characters():
 
 def test_text_before_the_stop_phrase_is_kept():
     needle = phrase_tokens("停止输入")
-    assert TextProcessor("zh").process(
-        remove_phrase_and_after("今天 很 好 停止 输入", needle)
-    ) == "今天很好"
+    assert (
+        TextProcessor("zh").process(
+            remove_phrase_and_after("今天 很 好 停止 输入", needle)
+        )
+        == "今天很好"
+    )
     assert remove_phrase_and_after("停止输入", needle) == ""
 
 
@@ -132,9 +138,10 @@ def test_an_older_user_file_receives_the_chinese_block():
     zh = data["language_settings"]["zh"]
     assert zh["voice_commands"]["wake_phrase"] == "开始 输入"
     assert zh["typography"]["word_spacing"] is False
-    assert {"name": "zh", "path_relative": "vosk-model/vosk-model-small-cn-0.22"} in data[
-        "vosk_models"
-    ]
+    assert {
+        "name": "zh",
+        "path_relative": "vosk-model/vosk-model-small-cn-0.22",
+    } in data["vosk_models"]
     assert data["language_settings"]["en"] == {"punctuation": {"mode": "explicit"}}
 
 
@@ -146,7 +153,9 @@ def test_a_user_block_is_never_replaced():
     before = copy.deepcopy(data)
     Config._fill_missing_languages(data, template_dirs=(None,))
     assert data["language_settings"]["zh"] == before["language_settings"]["zh"]
-    assert [m for m in data["vosk_models"] if m["name"] == "zh"] == before["vosk_models"]
+    assert [m for m in data["vosk_models"] if m["name"] == "zh"] == before[
+        "vosk_models"
+    ]
 
 
 def test_every_template_carries_the_same_chinese_block():
@@ -178,4 +187,6 @@ def test_delete_word_removes_one_chinese_character():
 def test_the_loaded_template_carries_the_chinese_phrases():
     # Les phrases gardent une espace entre les mots du vocabulaire du modèle :
     # la grammaire restreinte de Vosk les attend ainsi.
-    assert config.language_settings["zh"]["voice_commands"]["stop_phrase"] == "停止 输入"
+    assert (
+        config.language_settings["zh"]["voice_commands"]["stop_phrase"] == "停止 输入"
+    )

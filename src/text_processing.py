@@ -174,7 +174,9 @@ class TextProcessor:
             for key in keys_by_len:
                 n = self._match_length(norm, i, self._key_norm_words[key])
                 if n:
-                    key_words = words[i : i + n] if not self.word_spacing else key.split()
+                    key_words = (
+                        words[i : i + n] if not self.word_spacing else key.split()
+                    )
                     if explicit:
                         if (
                             tokens
