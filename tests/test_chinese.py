@@ -199,3 +199,10 @@ def test_delete_word_never_removes_more_than_it_counts():
     en = TextProcessor("en")
     assert en.drop_last_word("hello") == ("", 5)
     assert en.drop_last_word("one two three") == ("one two", 6)
+
+
+@pytest.mark.parametrize("heard", ["你 好 标点 句号", "你 好 标 点 句 号"])
+def test_explicit_trigger_matches_any_segmentation(heard):
+    processor = TextProcessor("zh")
+    processor.punctuation_mode = "explicit"
+    assert processor.process(heard) == "你好。"

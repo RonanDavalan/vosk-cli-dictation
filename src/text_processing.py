@@ -178,12 +178,9 @@ class TextProcessor:
                         words[i : i + n] if not self.word_spacing else key.split()
                     )
                     if explicit:
-                        if (
-                            tokens
-                            and _strip_accents(str(tokens[-1])) == self._trigger_norm
-                            and not isinstance(tokens[-1], tuple)
-                        ):
-                            tokens[-1] = key
+                        trigger_length = self._trigger_length(tokens)
+                        if trigger_length:
+                            tokens[-trigger_length:] = [key]
                         else:
                             # Commande non déclenchée : émettre les mots littéralement.
                             # Un mot qui est aussi une clé de commande est enveloppé
@@ -201,6 +198,21 @@ class TextProcessor:
                 tokens.append(words[i])
                 i += 1
         return tokens
+
+    def _trigger_length(self, tokens: list) -> int:
+        """Nombre de tokens, en fin de `tokens`, qui font le mot déclencheur ;
+        0 s'il ne précède pas. Sans espacement des mots, le découpage du
+        modèle varie : ce sont les caractères qui comptent."""
+        heard = ""
+        for count, token in enumerate(reversed(tokens), 1):
+            if not isinstance(token, str):
+                return 0
+            heard = _strip_accents(token) + heard
+            if heard == self._trigger_norm:
+                return count
+            if self.word_spacing or len(heard) >= len(self._trigger_norm):
+                return 0
+        return 0
 
     def _match_length(self, norm: list, start: int, key_words: list) -> int:
         """Nombre de mots de l'énoncé, à partir de `start`, qui font la commande ;
