@@ -92,7 +92,7 @@ class TextProcessor:
         # ÉTAPE 0 : prétraitement des erreurs d'espacement courantes de Vosk.
         text = re.sub(r"\s+([,.?)!\];»…])", r"\1", raw_text)
 
-        if not keep_case:
+        if not keep_case and self.punctuation_mode != "explicit":
             text = self.isolated_aliases.get(_strip_accents(text.strip()), text)
 
         # ÉTAPE 1 : appliquer les alias de reconnaissance

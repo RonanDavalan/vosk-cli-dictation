@@ -322,3 +322,10 @@ def test_isolated_alias_lone_d_interrogation_back_and_forth_in_one_series():
     assert fmt("fr", "un point d'interrogation").rstrip().endswith("?")
     assert fmt("fr", "une marque d'interrogation") == "Une marque d'interrogation"
     assert fmt("fr", "d'interrogation").strip() == "?"
+
+
+def test_isolated_aliases_leave_the_word_alone_in_explicit_mode():
+    processor = TextProcessor("fr")
+    processor.isolated_aliases = {"poids": "point"}
+    processor.punctuation_mode = "explicit"
+    assert processor.process("poids") == "Poids"
