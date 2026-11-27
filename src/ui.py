@@ -68,6 +68,8 @@ def ui_thread(
     recording = False
     full_text_log = ""
     typing_failure_reported = False
+    # Caractères en fin de `full_text_log` que la frappe n'a pas écrits.
+    untyped = 0
 
     # Détection tokenisée de la phrase d'arrêt. Le réveil (phrase de réveil en
     # ÉCOUTE) est piloté par le thread de reconnaissance, qui a accès aux
@@ -88,7 +90,7 @@ def ui_thread(
         conf_threshold = config.recognition_setting("confidence_threshold", 0.55)
 
     def start_recording():
-        nonlocal recording, full_text_log, typing_failure_reported
+        nonlocal recording, full_text_log, typing_failure_reported, untyped
         _ = get_translation()
         # Une demande de dictée pendant la VEILLE sort d'abord de veille
         # (rouvre le micro) AVANT de démarrer, sinon on ouvre une DICTÉE
@@ -106,6 +108,7 @@ def ui_thread(
         display_partials_event.set()
         full_text_log = ""
         typing_failure_reported = False
+        untyped = 0
         processor.reset_state()
         # Couleurs du thème depuis la configuration
         # Sur une sortie de veille implicite, une seule ligne cohérente au lieu
@@ -133,7 +136,7 @@ def ui_thread(
         play_sound()
 
     def finalize_session():
-        nonlocal recording, full_text_log
+        nonlocal recording, full_text_log, untyped
         _ = get_translation()
 
         if not recording and not full_text_log.strip():
@@ -171,6 +174,7 @@ def ui_thread(
         # Couleurs du thème depuis la configuration
         print(f"\n{config.color_error}{msg}{config.RESET}")
         full_text_log = ""
+        untyped = 0
         processor.reset_state()
         play_sound()
 
@@ -219,7 +223,7 @@ def ui_thread(
             )
 
     def execute_manual_command(command: str):
-        nonlocal full_text_log, recording
+        nonlocal full_text_log, recording, untyped
         _ = get_translation()
 
         command = command.strip()
@@ -235,13 +239,16 @@ def ui_thread(
             if recording:
                 stop_recording()
             full_text_log = ""
+            untyped = 0
             processor.reset_state()
             print(f"{config.color_warning}{_('Session canceled.')}{config.RESET}")
         elif cmd_name == "delete-word":
             if full_text_log.strip():
                 full_text_log, strokes = processor.drop_last_word(full_text_log)
-                for __ in range(strokes):
+                # Rien à effacer à l'écran pour la part jamais écrite.
+                for __ in range(max(0, strokes - untyped)):
                     press_key("BackSpace")
+                untyped = max(0, untyped - strokes)
                 print(
                     f"{config.color_warning}{_('Last word deleted (simulation).')}{config.RESET}"
                 )
@@ -260,6 +267,7 @@ def ui_thread(
                 )
             else:
                 full_text_log += to_add
+                untyped += len(to_add)
                 processor.capitalize_next_word = True
                 print(
                     f"{config.color_warning}{_('New paragraph added to buffer.')}{config.RESET}"
@@ -283,7 +291,7 @@ def ui_thread(
             print(f"\n{config.color_warning}{msg}{config.RESET}")
 
     def process_and_type(raw_text: str, keep_case: bool = False):
-        nonlocal full_text_log, typing_failure_reported
+        nonlocal full_text_log, typing_failure_reported, untyped
         _ = get_translation()
 
         processed_text = processor.process(raw_text, keep_case)
@@ -302,6 +310,7 @@ def ui_thread(
             print(f"\n{config.color_warning}{msg}{config.RESET}")
 
         full_text_log += string_to_type
+        untyped = 0 if typed else untyped + len(string_to_type)
         display_repr = repr(string_to_type.strip())
         msg = _("Typed:") if typed else _("[Degraded Mode] Added:")
         print(f"\r{config.color_success}{msg} {display_repr}{config.RESET}{' ' * 20}")

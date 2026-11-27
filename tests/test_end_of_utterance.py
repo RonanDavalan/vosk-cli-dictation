@@ -263,3 +263,19 @@ def test_stop_on_silence_still_returns_a_word_the_preview_never_showed(monkeypat
     stop.set()
     t.join(timeout=2.0)
     assert texts == ["bonjour", "point"]
+
+
+def test_delete_word_sends_no_backspace_for_text_never_typed(interface, monkeypatch):
+    text_q, ctrl_q, _flush, _typed, _copied, failures = interface
+    pressed = []
+    monkeypatch.setattr(ui, "press_key", pressed.append)
+    failures.append(" deux")
+    text_q.put_nowait(("un", []))
+    text_q.put_nowait(("deux", []))
+    time.sleep(0.3)
+    ctrl_q.put_nowait("/delete-word")
+    time.sleep(0.3)
+    assert pressed == []
+    ctrl_q.put_nowait("/delete-word")
+    time.sleep(0.3)
+    assert pressed == ["BackSpace"] * 2
